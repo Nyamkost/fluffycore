@@ -5,6 +5,9 @@ const API_BASE = 'https://discord.com/api/v10';
 
 function loadEnv(envPath) {
   if (!fs.existsSync(envPath)) {
+    if (process.env.DISCORD_BOT_TOKEN && process.env.DISCORD_GUILD_ID) {
+      return;
+    }
     console.error('Ошибка: файл .env не найден.');
     console.error('Скопируй .env.example в .env и заполни DISCORD_BOT_TOKEN и DISCORD_GUILD_ID.');
     process.exit(1);
