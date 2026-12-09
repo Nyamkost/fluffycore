@@ -26,7 +26,6 @@ import { PartnersPage } from './pages/PartnersPage';
 import { StatsPage } from './pages/StatsPage';
 import { NyamkaPage } from './pages/NyamkaPage';
 import { InteractiveBackground } from './components/InteractiveBackground';
-import { BootScreen } from './components/BootScreen';
 import { ChocoDripSvg } from './components/EffectsPrimitives';
 import { NyamkaCompanion } from './components/NyamkaCompanion';
 import { sound } from './utils/sound';
@@ -82,13 +81,6 @@ export default function App() {
       return localStorage.getItem('fc_theme_dark') !== '0';
     } catch {
       return true;
-    }
-  });
-  const [booting, setBooting] = useState(() => {
-    try {
-      return sessionStorage.getItem('fc_booted') !== '1';
-    } catch {
-      return false;
     }
   });
   const [sfxMuted, setSfxMuted] = useState(() => sound.isSfxMuted());
@@ -223,27 +215,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const bootRescanTimerRef = React.useRef<number | null>(null);
-  useEffect(() => {
-    return () => {
-      if (bootRescanTimerRef.current !== null) {
-        window.clearTimeout(bootRescanTimerRef.current);
-        bootRescanTimerRef.current = null;
-      }
-    };
-  }, []);
-
-  const finishBoot = () => {
-    setBooting(false);
-    try {
-      sessionStorage.setItem('fc_booted', '1');
-    } catch {}
-    if (bootRescanTimerRef.current !== null) {
-      window.clearTimeout(bootRescanTimerRef.current);
-    }
-    bootRescanTimerRef.current = window.setTimeout(() => NewYearMode.rescan(), 60);
-  };
-
   const newYearTooltip = newYearOn
     ? 'Выключить новогодний режим'
     : 'Включить новогодний режим';
@@ -259,8 +230,6 @@ export default function App() {
 
   return (
     <div data-page={page} className="app-shell">
-      {booting && <BootScreen onFinish={finishBoot} />}
-
       <InteractiveBackground
         dark={dark}
         partyMode={partyMode}
@@ -423,7 +392,7 @@ export default function App() {
 
       {/* Interactive Pixel Nyamka Companion */}
       <NyamkaCompanion
-        enabled={!booting}
+        enabled
         dark={dark}
         pageKey={page}
         treatSignal={treatSignal}
