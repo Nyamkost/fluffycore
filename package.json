@@ -1,0 +1,36 @@
+{
+  "name": "fluffycore-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "fonts": "node scripts/font-preview-server.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sync:discord": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-discord.ps1",
+    "sync:partners": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/fetch-partners.ps1",
+    "sync:data": "node scripts/build-site-data.mjs",
+    "sync:messages:fetch": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-messages.ps1",
+    "sync:messages:fresh": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-messages.ps1 -Fresh",
+    "sync:messages:all": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-messages.ps1 -All -Fresh",
+    "sync:messages": "node scripts/build-message-stats.mjs",
+    "sync": "npm run sync:discord && npm run sync:partners && npm run sync:data",
+    "update": "npm run sync:messages:fetch && npm run sync && npm run sync:messages && npm run build",
+    "restore:pre-upgrade": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/restore-pre-upgrade.ps1"
+  },
+  "dependencies": {
+    "@types/three": "^0.187.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

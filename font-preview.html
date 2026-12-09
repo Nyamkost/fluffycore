@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FluffyCore — Подбор шрифтов (RU + EN)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Tektur:wght@500;700;900&family=Exo+2:wght@500;700;800&family=Jura:wght@500;700&family=Days+One&family=Prosto+One&family=Dela+Gothic+One&family=Unbounded:wght@500;700;800&family=Russo+One&family=Play:wght@400;700&family=Kelly+Slab&family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700;800&family=Rubik+Mono+One&family=Seymour+One&family=Comfortaa:wght@500;700&family=Manrope:wght@400;600;800&family=Nunito:wght@400;600;700&family=Onest:wght@400;600;800&family=Geologica:wght@400;600;800&family=Golos+Text:wght@400;600;700&family=Inter:wght@400;600&family=Montserrat+Alternates:wght@600;800&family=Shantell+Sans:wght@500;700&family=Balsamiq+Sans:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Fira+Code:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  @font-face {
+    font-family: 'Bowler';
+    src:
+      url('/fonts/Bowler.woff2') format('woff2'),
+      url('./public/fonts/Bowler.woff2') format('woff2'),
+      url('https://static.tildacdn.com/tild3263-3661-4135-b233-663937306534/BOWLER.woff') format('woff');
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #fff8f1;
+    --bg-grid: rgba(214, 118, 96, 0.16);
+    --card: #fffdf9;
+    --card-alt: #fdf3e7;
+    --border: #4a2416;
+    --shadow: rgba(59, 29, 18, 0.85);
+    --text: #34190f;
+    --muted: #78503d;
+    --accent: #a85b31;
+    --accent-underline: #c83535;
+    --tag-bg: #6b361f;
+    --tag-fg: #f7d5b9;
+    --tag-star-bg: #c83535;
+    --tag-star-fg: #fff8f1;
+    --mono-bg: #f9ecdf;
+    --btn-bg: #fff8f1;
+    --btn-hover: #f7e4d0;
+    --ok-bg: #e2f5e6;
+    --ok-fg: #1f6b36;
+    --warn-bg: #ffe7dc;
+    --warn-fg: #a3341b;
+    --nav-border: rgba(74, 36, 22, 0.14);
+  }
+
+  [data-theme="dark"] {
+    --bg: #131624;
+    --bg-grid: rgba(130, 152, 220, 0.08);
+    --card: #1b2033;
+    --card-alt: #222840;
+    --border: #3a446b;
+    --shadow: rgba(5, 7, 15, 0.85);
+    --text: #f1f4ff;
+    --muted: #9aa7cc;
+    --accent: #ff7a8a;
+    --accent-underline: #e62e3d;
+    --tag-bg: #2e3759;
+    --tag-fg: #e2e8ff;
+    --tag-star-bg: #e62e3d;
+    --tag-star-fg: #ffffff;
+    --mono-bg: #141827;
+    --btn-bg: #242b45;
+    --btn-hover: #2f3859;
+    --ok-bg: rgba(46, 204, 113, 0.16);
+    --ok-fg: #72ebaa;
+    --warn-bg: rgba(255, 107, 107, 0.18);
+    --warn-fg: #ff9c9c;
+    --nav-border: rgba(255, 255, 255, 0.1);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 20px 18px 64px;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', 'Nunito', sans-serif;
+    background-image:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .wrap {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  /* Header & Controls */
+  .topbar {
+    background: var(--card);
+    border: 3px solid var(--border);
+    box-shadow: 5px 5px 0 var(--shadow);
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+  }
+
+  .topbar-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand-title {
+    font-family: 'Bowler', 'Unbounded', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.03em;
+    margin: 0;
+  }
+
+  .brand-sub {
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--card-alt);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-weight: 600;
+  }
+
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button, select, input {
+    font-family: inherit;
+    color: var(--text);
+  }
+
+  .btn {
+    cursor: pointer;
+    background: var(--btn-bg);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.08s ease, background 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); }
+  .btn.active {
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+  }
+
+  .btn-sm {
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+
+  .editor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .field label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .field input, .field select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+  }
+
+  .field input:focus, .field select:focus {
+    border-color: var(--accent);
+  }
+
+  .presets-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 2px dashed var(--nav-border);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .pill {
+    cursor: pointer;
+    border: 2px solid var(--border);
+    background: var(--btn-bg);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.15s ease;
+  }
+
+  .pill:hover { background: var(--btn-hover); }
+  .pill.active {
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+  }
+
+  /* Custom Mixer Panel */
+  .mixer {
+    background: var(--card);
+    border: 3px solid var(--border);
+    box-shadow: 5px 5px 0 var(--shadow);
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+  }
+
+  .mixer-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .mixer-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mixer-controls {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .range-val {
+    color: var(--accent);
+    font-weight: 800;
+    margin-left: 4px;
+  }
+
+  .mixer-preview {
+    background: var(--card-alt);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+
+  /* Grid of Cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 3px solid var(--border);
+    box-shadow: 5px 5px 0 var(--shadow);
+    border-radius: 18px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.12s ease;
+  }
+
+  .card.full { grid-column: 1 / -1; }
+  .card.featured {
+    border-color: var(--tag-star-bg);
+    box-shadow: 6px 6px 0 var(--tag-star-bg);
+  }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font: 700 13px 'Manrope', sans-serif;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .tag.star-tag {
+    background: var(--tag-star-bg);
+    color: var(--tag-star-fg);
+  }
+
+  .lang-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+  }
+
+  .lang-badge.warn {
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+  }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .names {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .note {
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.9;
+    margin-bottom: 12px;
+  }
+
+  .mini-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 9px;
+    margin-bottom: 14px;
+    border-bottom: 1.5px solid var(--nav-border);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .mini-nav span {
+    position: relative;
+    padding-bottom: 3px;
+  }
+
+  .mini-nav span:first-child {
+    color: var(--accent);
+  }
+
+  .mini-nav span:first-child::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2.5px;
+    background: var(--accent-underline);
+    border-radius: 2px;
+  }
+
+  body.hide-nav .mini-nav { display: none; }
+  body.force-upper .pv-h1,
+  body.force-upper .pv-h2 { text-transform: uppercase; }
+
+  .pv-h1 {
+    margin: 0 0 8px;
+    font-size: 36px;
+    line-height: 1.12;
+    word-break: break-word;
+  }
+
+  .pv-h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    line-height: 1.25;
+    color: var(--accent);
+    word-break: break-word;
+  }
+
+  .pv-p {
+    margin: 0 0 14px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .mono {
+    background: var(--mono-bg);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    border: 2px solid var(--border);
+    box-shadow: 4px 4px 0 var(--shadow);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 999;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--card);
+    border: 3px dashed var(--border);
+    border-radius: 18px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  @media (max-width: 1024px) {
+    .editor-grid { grid-template-columns: repeat(2, 1fr); }
+    .mixer-controls { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; }
+    .card.full { grid-column: auto; }
+    .pv-h1 { font-size: 28px; }
+  }
+
+  @media (max-width: 540px) {
+    body { padding: 12px 10px 48px; }
+    .editor-grid { grid-template-columns: 1fr; }
+    .mixer-controls { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- TOPBAR -->
+  <section class="topbar">
+    <div class="topbar-head">
+      <div class="brand">
+        <h1 class="brand-title">FLUFFYCORE · ПОДБОР ШРИФТОВ</h1>
+        <span class="brand-sub">Bowler с lemistan.ru + 20 проверенных пар RU &amp; EN</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="btnTheme" title="Переключить светлую/тёмную тему">🌙 Тёмная (как Lemistan)</button>
+        <button class="btn" id="btnUpper">AA КАПС</button>
+        <button class="btn active" id="btnNav">Меню-бар</button>
+        <button class="btn" id="btnToggleMixer">🎛 Конструктор пары</button>
+      </div>
+    </div>
+
+    <div class="editor-grid">
+      <div class="field">
+        <label for="inH1">Заголовок (H1)</label>
+        <input id="inH1" type="text" value="FluffyCore | NyamKa.exe" />
+      </div>
+      <div class="field">
+        <label for="inH2">Подзаголовок (H2)</label>
+        <input id="inH2" type="text" value="Ядро сервера — пушистое сообщество" />
+      </div>
+      <div class="field">
+        <label for="inP">Основной текст</label>
+        <input id="inP" type="text" value="Добро пожаловать на сервер! Здесь можно найти правила, иерархию, статистику и партнёров. Жми на кнопки и заходи играть вместе с нами." />
+      </div>
+      <div class="field">
+        <label for="inMono">Моно-строка (статус)</label>
+        <input id="inMono" type="text" value="online: 128 / 200 · ping 24ms · v1.21.4 · статус: онлайн" />
+      </div>
+    </div>
+
+    <div class="presets-row">
+      <div class="filters" id="categoryFilters">
+        <button class="pill active" data-cat="all">Все (21)</button>
+        <button class="pill" data-cat="lemistan">🔥 Lemistan / Sci-Fi</button>
+        <button class="pill" data-cat="bold">⚡ Широкие и дерзкие</button>
+        <button class="pill" data-cat="pixel">🎮 Пиксель / Гейминг</button>
+        <button class="pill" data-cat="cozy">🐾 Мягкие / Ламповые</button>
+        <button class="pill" data-cat="fav">⭐ Избранное (<span id="favCount">0</span>)</button>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-sm" data-preset="fluffy">Текст: FluffyCore</button>
+        <button class="btn btn-sm" data-preset="lemistan">Текст: Lemistan</button>
+        <button class="btn btn-sm" data-preset="mix">Текст: RU + EN тест</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM MIXER -->
+  <section class="mixer" id="mixerPanel" style="display:none;">
+    <div class="mixer-header">
+      <h2 class="mixer-title">🎛 Собери свою пару шрифтов</h2>
+      <div class="top-actions">
+        <button class="btn btn-sm" id="btnCopyMixer">📋 Скопировать CSS пары</button>
+      </div>
+    </div>
+    <div class="mixer-controls">
+      <div class="field">
+        <label for="mxHead">Заголовок</label>
+        <select id="mxHead"></select>
+      </div>
+      <div class="field">
+        <label for="mxBody">Основной текст</label>
+        <select id="mxBody"></select>
+      </div>
+      <div class="field">
+        <label for="mxMono">Моно / Статус</label>
+        <select id="mxMono"></select>
+      </div>
+      <div class="field">
+        <label for="mxSize">Размер H1 <span class="range-val" id="mxSizeVal">36px</span></label>
+        <input id="mxSize" type="range" min="22" max="58" value="36" />
+      </div>
+      <div class="field">
+        <label for="mxTrack">Межбуквенный <span class="range-val" id="mxTrackVal">0px</span></label>
+        <input id="mxTrack" type="range" min="-2" max="6" step="0.5" value="0" />
+      </div>
+      <div class="field">
+        <label for="mxWeight">Жирность H1</label>
+        <select id="mxWeight">
+          <option value="500">500 (Medium)</option>
+          <option value="700" selected>700 (Bold)</option>
+          <option value="800">800 (ExtraBold)</option>
+          <option value="900">900 (Black)</option>
+        </select>
+      </div>
+    </div>
+    <div class="mixer-preview" id="mixerPreview">
+      <div class="mini-nav" id="mxNav"></div>
+      <h1 class="pv-h1" id="mxH1"></h1>
+      <h2 class="pv-h2" id="mxH2"></h2>
+      <p class="pv-p" id="mxP"></p>
+      <div class="mono" id="mxMonoEl"></div>
+    </div>
+  </section>
+
+  <!-- CARDS GRID -->
+  <main class="grid" id="cardsGrid"></main>
+</div>
+
+<div class="toast" id="toast">Скопировано!</div>
+
+<script>
+const HEAD_FONTS = [
+  'Bowler', 'Tektur', 'Days One', 'Prosto One', 'Exo 2', 'Jura', 'Play', 'Kelly Slab',
+  'Unbounded', 'Dela Gothic One', 'Russo One', 'Seymour One', 'Rubik Mono One',
+  'Pixelify Sans', 'Press Start 2P',
+  'Rubik', 'Comfortaa', 'Manrope', 'Onest', 'Geologica', 'Montserrat Alternates', 'Shantell Sans', 'Balsamiq Sans',
+  'Fredoka'
+];
+
+const BODY_FONTS = [
+  'Manrope', 'Nunito', 'Onest', 'Golos Text', 'Inter', 'Geologica', 'Rubik', 'Exo 2', 'Jura', 'Play', 'Balsamiq Sans'
+];
+
+const MONO_FONTS = [
+  'JetBrains Mono', 'Fira Code', 'IBM Plex Mono', 'Ubuntu Mono'
+];
+
+const NAV_PRESETS = {
+  fluffy: ['ГЛАВНАЯ', 'ПРАВИЛА', 'ИЕРАРХИЯ', 'ПАРТНЁРЫ', 'FLUFFYCORE'],
+  lemistan: ['ГЛАВНАЯ', 'МАГАЗИН', 'ВЕСТНИК', 'О НАС', 'LEMICRAFT'],
+  mix: ['HOME · ГЛАВНАЯ', 'RULES · ПРАВИЛА', 'STATS · СТАТА', 'NYAMKA.EXE']
+};
+
+const TEXT_PRESETS = {
+  fluffy: {
+    h1: 'FluffyCore | NyamKa.exe',
+    h2: 'Ядро сервера — пушистое сообщество',
+    p: 'Добро пожаловать на сервер! Здесь можно найти правила, иерархию, статистику и партнёров. Жми на кнопки и заходи играть вместе с нами.',
+    mono: 'online: 128 / 200 · ping 24ms · v1.21.4 · статус: онлайн',
+    nav: NAV_PRESETS.fluffy
+  },
+  lemistan: {
+    h1: 'ДОБРО ПОЖАЛОВАТЬ В ЛЕМИСТАН!',
+    h2: 'Мы — воплощение прикола, вышедшего из-под контроля',
+    p: 'Мы приветствуем и поддерживаем приятное общение и решительно охраняем наш ламповый вайб. Здесь мы находим развлечения на вечер, друзей и единомышленников. Вливайся!',
+    mono: 'LEMICRAFT · online: 128 / 200 · ping 24ms · v1.21.4',
+    nav: NAV_PRESETS.lemistan
+  },
+  mix: {
+    h1: 'FluffyCore — Пушистый Сервер 2026',
+    h2: 'Съешь ещё этих мягких булочек · The quick brown fox 0123456789',
+    p: 'Проверка кириллицы и латиницы одновременно: Жёсткий диск, ёжик, щука, Эйфелева башня & FluffyCore / NyamKa.exe (RU + EN layout test).',
+    mono: 'IP: play.fluffycore.ru · ping 19ms · игроки: 128/200',
+    nav: NAV_PRESETS.mix
+  }
+};
+
+const PAIRS = [
+  {
+    id: 'current',
+    tag: 'Сейчас',
+    cat: 'cozy',
+    full: true,
+    warn: '⚠ Fredoka без кириллицы (RU откатывается)',
+    head: 'Fredoka',
+    headWeight: 700,
+    h2Weight: 600,
+    body: 'Nunito',
+    mono: 'JetBrains Mono',
+    note: 'Текущая пара на сайте. Обрати внимание: на английском Fredoka круглый, а русский подзаголовок откатывается в системный шрифт.'
+  },
+  {
+    id: 'lemistan-exact',
+    tag: '★ Как на lemistan.ru',
+    featured: true,
+    full: true,
+    cat: 'lemistan',
+    head: 'Bowler',
+    headWeight: 500,
+    h2Weight: 500,
+    h1Size: 38,
+    h2Size: 20,
+    tracking: '0.03em',
+    body: 'Manrope',
+    mono: 'JetBrains Mono',
+    note: 'Точный шрифт со скринов 2–4 (lemistan.ru): заголовки и меню — Bowler (локальный .woff2), основной текст — Manrope. Работает и на RU, и на EN!'
+  },
+  {
+    id: 'bowler-nunito',
+    tag: '1',
+    cat: 'lemistan',
+    head: 'Bowler',
+    headWeight: 500,
+    h2Weight: 500,
+    h1Size: 34,
+    h2Size: 18,
+    tracking: '0.03em',
+    body: 'Nunito',
+    mono: 'JetBrains Mono',
+    note: 'Заголовок Bowler (с lemistan.ru) + ваш мягкий Nunito для обычного текста — крутой баланс sci-fi и уюта.'
+  },
+  {
+    id: 'tektur',
+    tag: '2',
+    cat: 'lemistan',
+    head: 'Tektur',
+    headWeight: 800,
+    h2Weight: 600,
+    h1Size: 36,
+    h2Size: 20,
+    body: 'Manrope',
+    mono: 'JetBrains Mono',
+    note: 'Ближайший аналог Bowler в Google Fonts! Квадратный кибер-стиль, но поддерживает и строчные, и ЗАГЛАВНЫЕ буквы.'
+  },
+  {
+    id: 'days-one',
+    tag: '3',
+    cat: 'lemistan',
+    head: 'Days One',
+    headWeight: 400,
+    h2Weight: 400,
+    h1Size: 33,
+    h2Size: 18,
+    body: 'Nunito',
+    mono: 'JetBrains Mono',
+    note: 'Очень близок к Bowler по широким геометрическим пропорциям, чуть более округлый и мягкий.'
+  },
+  {
+    id: 'prosto-one',
+    tag: '4',
+    cat: 'lemistan',
+    head: 'Prosto One',
+    headWeight: 400,
+    h2Weight: 400,
+    h1Size: 33,
+    h2Size: 18,
+    body: 'Onest',
+    mono: 'Fira Code',
+    note: 'Чистый широкий футуристичный дисплейный шрифт — смотрится аккуратно даже в длинных заголовках.'
+  },
+  {
+    id: 'jura',
+    tag: '5',
+    cat: 'lemistan',
+    head: 'Jura',
+    headWeight: 700,
+    h2Weight: 700,
+    h1Size: 38,
+    h2Size: 22,
+    body: 'Geologica',
+    mono: 'JetBrains Mono',
+    note: 'Скруглённый sci-fi / космический стиль — очень популярный для игровых и фурри-сообществ.'
+  },
+  {
+    id: 'exo2',
+    tag: '6',
+    cat: 'lemistan',
+    head: 'Exo 2',
+    headWeight: 800,
+    h2Weight: 700,
+    h1Size: 38,
+    h2Size: 21,
+    body: 'Manrope',
+    mono: 'IBM Plex Mono',
+    note: 'Технологичный, стремительный и идеально читаемый в любом размере.'
+  },
+  {
+    id: 'play',
+    tag: '7',
+    cat: 'lemistan',
+    head: 'Play',
+    headWeight: 700,
+    h2Weight: 700,
+    h1Size: 38,
+    h2Size: 21,
+    body: 'Inter',
+    mono: 'Fira Code',
+    note: 'Киберспортивный и игровой минимализм с чёткой геометрией.'
+  },
+  {
+    id: 'kelly-slab',
+    tag: '8',
+    cat: 'lemistan',
+    head: 'Kelly Slab',
+    headWeight: 400,
+    h2Weight: 400,
+    h1Size: 38,
+    h2Size: 22,
+    body: 'Onest',
+    mono: 'Ubuntu Mono',
+    note: 'Угловатый киберпанк / меха-стиль со скошенными гранями.'
+  },
+  {
+    id: 'unbounded',
+    tag: '9',
+    cat: 'bold',
+    head: 'Unbounded',
+    headWeight: 700,
+    h2Weight: 500,
+    h1Size: 31,
+    h2Size: 18,
+    body: 'Nunito',
+    mono: 'JetBrains Mono',
+    note: 'Широкий современный трендовый шрифт (вариант №1 с первого скрина).'
+  },
+  {
+    id: 'dela-gothic',
+    tag: '10',
+    cat: 'bold',
+    head: 'Dela Gothic One',
+    headWeight: 400,
+    h2Weight: 400,
+    h1Size: 31,
+    h2Size: 18,
+    body: 'Manrope',
+    mono: 'JetBrains Mono',
+    note: 'Супержирный, широкий, с японским/уличным вайбом — максимально заметные заголовки.'
+  },
+  {
+    id: 'russo-one',
+    tag: '11',
+    cat: 'bold',
+    head: 'Russo One',
+    headWeight: 400,
+    h2Weight: 400,
+    h1Size: 36,
+    h2Size: 20,
+    body: 'Golos Text',
+    mono: 'IBM Plex Mono',
+    note: 'Мощный и строгий геометрический заголовок (вариант №4 с первого скрина).'
+  },
+  {
+    id: 'seymour-one',
+    tag: '12',
+    cat: 'bold',
+    head: 'Seymour One',
+    headWeight: 400,
+    h2Weight: 400,
+    h1Size: 28,
+    h2Size: 16,
+    body: 'Nunito',
+    mono: 'JetBrains Mono',
+    note: 'Очень широкий пухлый ретро-дисплей — прикольный и нестандартный для обложек.'
+  },
+  {
+    id: 'rubik-mono',
+    tag: '13',
+    cat: 'bold',
+    head: 'Rubik Mono One',
+    headWeight: 400,
+    h2Weight: 400,
+    h1Size: 28,
+    h2Size: 16,
+    body: 'Rubik',
+    mono: 'Fira Code',
+    note: 'Жирный моноширинный заголовок — круто смотрится с NyamKa.exe и техно-тематикой.'
+  },
+  {
+    id: 'pixelify',
+    tag: '14',
+    cat: 'pixel',
+    head: 'Pixelify Sans',
+    headWeight: 700,
+    h2Weight: 500,
+    h1Size: 38,
+    h2Size: 22,
+    body: 'Nunito',
+    mono: 'JetBrains Mono',
+    note: 'Аккуратный современный пиксельный шрифт (вариант №5 с первого скрина, но с кириллическим моно).'
+  },
+  {
+    id: 'press-start',
+    tag: '15',
+    cat: 'pixel',
+    head: 'Press Start 2P',
+    headWeight: 400,
+    h2Weight: 400,
+    h1Size: 22,
+    h2Size: 13,
+    body: 'Golos Text',
+    mono: 'IBM Plex Mono',
+    note: 'Классический 8-bit Minecraft / аркадный пиксель с полной поддержкой русского и английского.'
+  },
+  {
+    id: 'rubik',
+    tag: '16',
+    cat: 'cozy',
+    head: 'Rubik',
+    headWeight: 800,
+    h2Weight: 500,
+    h1Size: 38,
+    h2Size: 21,
+    body: 'Rubik',
+    mono: 'Fira Code',
+    note: 'Дружелюбный со слегка скруглёнными углами (вариант №2 с первого скрина).'
+  },
+  {
+    id: 'comfortaa',
+    tag: '17',
+    cat: 'cozy',
+    head: 'Comfortaa',
+    headWeight: 700,
+    h2Weight: 700,
+    h1Size: 36,
+    h2Size: 20,
+    body: 'Nunito',
+    mono: 'JetBrains Mono',
+    note: 'Мягкий округлый и воздушный — отлично передаёт «пушистое» настроение (вариант №3).'
+  },
+  {
+    id: 'montserrat-alt',
+    tag: '18',
+    cat: 'cozy',
+    head: 'Montserrat Alternates',
+    headWeight: 800,
+    h2Weight: 600,
+    h1Size: 34,
+    h2Size: 19,
+    body: 'Onest',
+    mono: 'JetBrains Mono',
+    note: 'Стильная геометрия с прикольными альтернативными формами букв.'
+  },
+  {
+    id: 'shantell',
+    tag: '19',
+    cat: 'cozy',
+    head: 'Shantell Sans',
+    headWeight: 700,
+    h2Weight: 600,
+    h1Size: 35,
+    h2Size: 20,
+    body: 'Balsamiq Sans',
+    mono: 'Ubuntu Mono',
+    note: 'Живой ламповый рукописный/маркерный шрифт — идеальная кириллическая замена Fredoka.'
+  }
+];
+
+let currentCat = 'all';
+let currentNav = NAV_PRESETS.fluffy;
+let favorites = new Set(JSON.parse(localStorage.getItem('fluffy_font_favs') || '["lemistan-exact"]'));
+
+const gridEl = document.getElementById('cardsGrid');
+const inH1 = document.getElementById('inH1');
+const inH2 = document.getElementById('inH2');
+const inP = document.getElementById('inP');
+const inMono = document.getElementById('inMono');
+const favCountEl = document.getElementById('favCount');
+const toastEl = document.getElementById('toast');
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+
+function saveFavs() {
+  localStorage.setItem('fluffy_font_favs', JSON.stringify([...favorites]));
+  favCountEl.textContent = favorites.size;
+}
+
+function buildCssSnippet(head, body, mono, weight = 700) {
+  const gFonts = [...new Set([head, body, mono])].filter(f => f !== 'Bowler');
+  const gfUrl = gFonts.length
+    ? `https://fonts.googleapis.com/css2?${gFonts.map(f => 'family=' + encodeURIComponent(f) + ':wght@400;500;600;700;800').join('&')}&display=swap`
+    : '';
+  let out = '';
+  if (head === 'Bowler') {
+    out += `@font-face {\n  font-family: 'Bowler';\n  src: url('/fonts/Bowler.woff2') format('woff2');\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n`;
+  }
+  if (gfUrl) {
+    out += `/* Google Fonts: ${gfUrl} */\n`;
+  }
+  out += `:root {\n  --font-display: '${head}', sans-serif;\n  --font-body: '${body}', sans-serif;\n  --font-mono: '${mono}', monospace;\n}\nh1, h2 { font-family: var(--font-display); font-weight: ${weight}; }\nbody { font-family: var(--font-body); }\ncode, .mono { font-family: var(--font-mono); }`;
+  return out;
+}
+
+async function copyText(txt, label) {
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast(label || 'CSS скопирован в буфер!');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast(label || 'CSS скопирован!');
+  }
+}
+
+function renderCards() {
+  const list = PAIRS.filter(p => {
+    if (currentCat === 'all') return true;
+    if (currentCat === 'fav') return favorites.has(p.id);
+    return p.cat === currentCat;
+  });
+
+  if (!list.length) {
+    gridEl.innerHTML = `<div class="empty-state">В избранном пока пусто — нажми ☆ на понравившихся карточках, чтобы сравнить их тут!</div>`;
+    return;
+  }
+
+  const h1Text = inH1.value;
+  const h2Text = inH2.value;
+  const pText = inP.value;
+  const monoText = inMono.value;
+
+  gridEl.innerHTML = list.map(p => {
+    const isFav = favorites.has(p.id);
+    const navHtml = currentNav.map(item => `<span>${escapeHtml(item)}</span>`).join('');
+    const h1Style = `font-family:'${p.head}',sans-serif;font-weight:${p.headWeight};${p.h1Size ? `font-size:${p.h1Size}px;` : ''}${p.tracking ? `letter-spacing:${p.tracking};` : ''}`;
+    const h2Style = `font-family:'${p.head}',sans-serif;font-weight:${p.h2Weight};${p.h2Size ? `font-size:${p.h2Size}px;` : ''}${p.tracking ? `letter-spacing:${p.tracking};` : ''}`;
+    const navStyle = `font-family:'${p.head}',sans-serif;font-weight:${p.headWeight};`;
+
+    return `
+      <article class="card ${p.full ? 'full' : ''} ${p.featured ? 'featured' : ''}" data-id="${p.id}">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="tag ${p.featured ? 'star-tag' : ''}">${escapeHtml(p.tag)}</span>
+            <span class="lang-badge ${p.warn ? 'warn' : ''}">${p.warn ? escapeHtml(p.warn) : 'RU + EN ✓'}</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-sm ${isFav ? 'active' : ''}" data-action="fav" data-id="${p.id}" title="В избранное">${isFav ? '★' : '☆'}</button>
+            <button class="btn btn-sm" data-action="mix" data-id="${p.id}" title="Открыть в конструкторе">🎛</button>
+            <button class="btn btn-sm" data-action="css" data-id="${p.id}" title="Скопировать CSS">CSS</button>
+          </div>
+        </div>
+        <div class="names">${escapeHtml(p.head)} · ${escapeHtml(p.body)} · ${escapeHtml(p.mono)}</div>
+        <div class="note">${escapeHtml(p.note)}</div>
+        <div class="mini-nav" style="${navStyle}">${navHtml}</div>
+        <h1 class="pv-h1" style="${h1Style}">${escapeHtml(h1Text)}</h1>
+        <h2 class="pv-h2" style="${h2Style}">${escapeHtml(h2Text)}</h2>
+        <p class="pv-p" style="font-family:'${p.body}',sans-serif">${escapeHtml(pText)}</p>
+        <div class="mono" style="font-family:'${p.mono}',monospace">${escapeHtml(monoText)}</div>
+      </article>
+    `;
+  }).join('');
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Mixer setup
+const mxHead = document.getElementById('mxHead');
+const mxBody = document.getElementById('mxBody');
+const mxMono = document.getElementById('mxMono');
+const mxSize = document.getElementById('mxSize');
+const mxTrack = document.getElementById('mxTrack');
+const mxWeight = document.getElementById('mxWeight');
+const mxSizeVal = document.getElementById('mxSizeVal');
+const mxTrackVal = document.getElementById('mxTrackVal');
+
+function fillSelect(el, items, def) {
+  el.innerHTML = items.map(f => `<option value="${f}" ${f === def ? 'selected' : ''}>${f}</option>`).join('');
+}
+fillSelect(mxHead, HEAD_FONTS, 'Bowler');
+fillSelect(mxBody, BODY_FONTS, 'Manrope');
+fillSelect(mxMono, MONO_FONTS, 'JetBrains Mono');
+
+function updateMixer() {
+  const h = mxHead.value;
+  const b = mxBody.value;
+  const m = mxMono.value;
+  const sz = mxSize.value;
+  const tr = mxTrack.value;
+  const w = mxWeight.value;
+  mxSizeVal.textContent = sz + 'px';
+  mxTrackVal.textContent = tr + 'px';
+
+  const navEl = document.getElementById('mxNav');
+  navEl.innerHTML = currentNav.map(i => `<span>${escapeHtml(i)}</span>`).join('');
+  navEl.style.fontFamily = `'${h}', sans-serif`;
+  navEl.style.fontWeight = w;
+
+  const h1El = document.getElementById('mxH1');
+  h1El.textContent = inH1.value;
+  h1El.style.fontFamily = `'${h}', sans-serif`;
+  h1El.style.fontWeight = w;
+  h1El.style.fontSize = sz + 'px';
+  h1El.style.letterSpacing = tr + 'px';
+
+  const h2El = document.getElementById('mxH2');
+  h2El.textContent = inH2.value;
+  h2El.style.fontFamily = `'${h}', sans-serif`;
+  h2El.style.fontWeight = w;
+  h2El.style.fontSize = Math.max(15, Math.round(sz * 0.56)) + 'px';
+  h2El.style.letterSpacing = tr + 'px';
+
+  const pEl = document.getElementById('mxP');
+  pEl.textContent = inP.value;
+  pEl.style.fontFamily = `'${b}', sans-serif`;
+
+  const monoEl = document.getElementById('mxMonoEl');
+  monoEl.textContent = inMono.value;
+  monoEl.style.fontFamily = `'${m}', monospace`;
+}
+
+// Event listeners
+[inH1, inH2, inP, inMono].forEach(el => {
+  el.addEventListener('input', () => {
+    renderCards();
+    updateMixer();
+  });
+});
+
+[mxHead, mxBody, mxMono, mxSize, mxTrack, mxWeight].forEach(el => {
+  el.addEventListener('input', updateMixer);
+});
+
+document.getElementById('categoryFilters').addEventListener('click', e => {
+  const btn = e.target.closest('.pill');
+  if (!btn) return;
+  currentCat = btn.dataset.cat;
+  document.querySelectorAll('#categoryFilters .pill').forEach(b => b.classList.toggle('active', b === btn));
+  renderCards();
+});
+
+document.querySelectorAll('[data-preset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const pr = TEXT_PRESETS[btn.dataset.preset];
+    if (!pr) return;
+    inH1.value = pr.h1;
+    inH2.value = pr.h2;
+    inP.value = pr.p;
+    inMono.value = pr.mono;
+    currentNav = pr.nav;
+    renderCards();
+    updateMixer();
+    showToast('Текст обновлён!');
+  });
+});
+
+gridEl.addEventListener('click', e => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const p = PAIRS.find(x => x.id === id);
+  if (!p) return;
+
+  if (btn.dataset.action === 'fav') {
+    if (favorites.has(id)) favorites.delete(id);
+    else favorites.add(id);
+    saveFavs();
+    renderCards();
+  } else if (btn.dataset.action === 'css') {
+    copyText(buildCssSnippet(p.head, p.body, p.mono, p.headWeight), `CSS для «${p.head} + ${p.body}» скопирован!`);
+  } else if (btn.dataset.action === 'mix') {
+    mxHead.value = p.head;
+    mxBody.value = p.body;
+    mxMono.value = p.mono;
+    mxSize.value = p.h1Size || 36;
+    mxWeight.value = String(p.headWeight || 700);
+    document.getElementById('mixerPanel').style.display = 'block';
+    document.getElementById('btnToggleMixer').classList.add('active');
+    updateMixer();
+    document.getElementById('mixerPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast(`Загружено в конструктор: ${p.head}`);
+  }
+});
+
+document.getElementById('btnCopyMixer').addEventListener('click', () => {
+  copyText(buildCssSnippet(mxHead.value, mxBody.value, mxMono.value, mxWeight.value), 'CSS своей пары скопирован!');
+});
+
+document.getElementById('btnTheme').addEventListener('click', e => {
+  const root = document.documentElement;
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  e.currentTarget.textContent = isDark ? '🌙 Тёмная (как Lemistan)' : '☀️ Светлая (FluffyCore)';
+});
+
+document.getElementById('btnUpper').addEventListener('click', e => {
+  const active = document.body.classList.toggle('force-upper');
+  e.currentTarget.classList.toggle('active', active);
+});
+
+document.getElementById('btnNav').addEventListener('click', e => {
+  const hidden = document.body.classList.toggle('hide-nav');
+  e.currentTarget.classList.toggle('active', !hidden);
+});
+
+document.getElementById('btnToggleMixer').addEventListener('click', e => {
+  const panel = document.getElementById('mixerPanel');
+  const open = panel.style.display === 'none';
+  panel.style.display = open ? 'block' : 'none';
+  e.currentTarget.classList.toggle('active', open);
+  if (open) updateMixer();
+});
+
+saveFavs();
+renderCards();
+updateMixer();
+</script>
+</body>
+</html>

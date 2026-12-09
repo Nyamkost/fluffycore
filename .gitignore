@@ -1,0 +1,8 @@
+.env
+node_modules/
+dist/
+backups/
+discord-snapshot.json
+partner-invites.json
+discord-messages.json
+discord-messages/

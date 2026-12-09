@@ -1,0 +1,2746 @@
+<!doctype html>
+<html lang="ru" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Нямка — Локальное превью пиксельного мини-компаньона (Obsidian Prism Style)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=JetBrains+Mono:wght@500;700&family=Shantell+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/newyear-mode.css" />
+  <style>
+    :root,
+    [data-theme='obsidian'] {
+      --bg: #0c0e13;
+      --bg-grid: rgba(255, 255, 255, 0.032);
+      --surface: #151821;
+      --surface-alt: #1b1f2b;
+      --surface-elevated: #222736;
+      --border: #3a4052;
+      --border-ledge: #677087;
+      --shadow: rgba(0, 0, 0, 0.55);
+      --text: #eef1f8;
+      --text-muted: #939db5;
+      --accent: #d99b72;
+      --accent-strong: #b56335;
+      --strawberry: #e03e4b;
+      --chip-bg: #1f2433;
+      --chip-hover: #293044;
+      --chip-active-bg: #b56335;
+      --chip-active-fg: #fff7f0;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --card-radius: 16px;
+      --card-border-w: 2px;
+      --font-display: 'Shantell Sans', system-ui, sans-serif;
+      --font-body: 'Balsamiq Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    [data-theme='fc-dark'] {
+      --bg: #1a0f0b;
+      --bg-grid: rgba(209, 145, 104, 0.09);
+      --surface: #261610;
+      --surface-alt: #321d15;
+      --surface-elevated: #3d241a;
+      --border: #683b27;
+      --border-ledge: #8e5237;
+      --shadow: rgba(8, 4, 2, 0.55);
+      --text: #f5e6d7;
+      --text-muted: #c29e88;
+      --accent: #d99b72;
+      --accent-strong: #cf936c;
+      --strawberry: #de5460;
+      --chip-bg: #321d15;
+      --chip-hover: #42271c;
+      --chip-active-bg: #cf936c;
+      --chip-active-fg: #2b140c;
+      --card-shadow: 5px 5px 0 rgba(8, 4, 2, 0.55);
+      --card-radius: 16px;
+      --card-border-w: 2.5px;
+    }
+
+    [data-theme='fc-light'] {
+      --bg: #f2e1cd;
+      --bg-grid: rgba(138, 76, 44, 0.13);
+      --surface: #f8ecde;
+      --surface-alt: #ebd6bf;
+      --surface-elevated: #fcf3e8;
+      --border: #522918;
+      --border-ledge: #66341f;
+      --shadow: rgba(56, 28, 17, 0.38);
+      --text: #33190f;
+      --text-muted: #6e4836;
+      --accent: #9e562e;
+      --accent-strong: #66341f;
+      --strawberry: #d1434f;
+      --chip-bg: #ebd6bf;
+      --chip-hover: #e1c6a8;
+      --chip-active-bg: #66341f;
+      --chip-active-fg: #f8ecde;
+      --card-shadow: 5px 5px 0 rgba(56, 28, 17, 0.36);
+      --card-radius: 16px;
+      --card-border-w: 2.5px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      user-select: none;
+    }
+
+    /* Subtle matrix/code watermark in Obsidian theme like Photo 1 */
+    .obsidian-bg-code {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 1.9;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.025);
+      white-space: pre-wrap;
+      word-break: break-all;
+      padding: 18px;
+      z-index: 0;
+    }
+
+    [data-theme='obsidian'] .obsidian-bg-code {
+      opacity: 1;
+    }
+
+    .app-shell {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 46px 22px 84px;
+      flex: 1;
+    }
+
+    .banner-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .icon-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Custom tooltips matching FluffyCore styles.css for New Year dock/toggle */
+    [data-tooltip] {
+      position: relative;
+    }
+
+    [data-tooltip]:hover,
+    [data-tooltip]:focus-visible {
+      z-index: 40;
+    }
+
+    [data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 9px);
+      transform: translateX(-50%) translateY(4px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+      white-space: nowrap;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.25;
+      background: #14532d;
+      color: #ffffff;
+      border: 2px solid #2cb05a;
+      box-shadow: 3px 3px 0 rgba(10, 38, 21, 0.65);
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-tooltip]:hover::after,
+    [data-tooltip]:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    [data-tooltip][data-tooltip-pos='bottom']::after {
+      bottom: auto;
+      top: calc(100% + 9px);
+      transform: translateX(-50%) translateY(-4px) scale(0.96);
+    }
+
+    [data-tooltip][data-tooltip-pos='bottom']:hover::after,
+    [data-tooltip][data-tooltip-pos='bottom']:focus-visible::after {
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .ny-toggle-btn[data-tooltip]::after {
+      left: auto;
+      right: 0;
+      transform: translateY(-4px) scale(0.96);
+    }
+
+    .ny-toggle-btn[data-tooltip]:hover::after,
+    .ny-toggle-btn[data-tooltip]:focus-visible::after {
+      transform: translateY(0) scale(1);
+    }
+
+    .preview-footer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 18px 22px 24px;
+      text-align: center;
+      border-top: 1.5px dashed var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Top preview banner */
+    .preview-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: var(--card-radius);
+      background: var(--surface);
+      border: var(--card-border-w) solid var(--border);
+      box-shadow: var(--card-shadow);
+      margin-bottom: 74px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(224, 62, 75, 0.16);
+      border: 1.5px solid var(--strawberry);
+      color: var(--strawberry);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .preview-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--strawberry);
+      box-shadow: 0 0 8px var(--strawberry);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .banner-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .banner-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text);
+      background: var(--chip-hover);
+    }
+
+    .theme-btn.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-fg);
+    }
+
+    /* Interactive Ledge Cards Grid (spaced generously vertically so Nyamka sits ON TOP of card borders just like Photo 1!) */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 34px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 860px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ledge-card {
+      position: relative;
+      background: var(--surface);
+      border: var(--card-border-w) solid var(--border-ledge);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transition: border-color 0.2s ease, background-color 0.25s ease;
+    }
+
+    .ledge-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1.5px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .ledge-card-body {
+      padding: 18px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+
+    .actions-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background: var(--chip-hover);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .chip-btn:active {
+      transform: translateY(1px);
+    }
+
+    .chip-btn.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-fg);
+      border-color: transparent;
+    }
+
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .toggles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toggle-switch {
+      width: 34px;
+      height: 19px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      position: relative;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .toggle-row[data-on='true'] .toggle-switch {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+    }
+
+    .toggle-row[data-on='true'] .toggle-switch::after {
+      transform: translateX(15px);
+      background: #fff7f0;
+    }
+
+    /* Loupe / Close-up Inspector Card */
+    .loupe-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .loupe-canvas-box {
+      width: 112px;
+      height: 98px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loupe-canvas-box::after {
+      content: '';
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 13px;
+      height: 2px;
+      background: var(--border-ledge);
+      border-radius: 2px;
+    }
+
+    #loupe-canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      position: relative;
+      z-index: 1;
+    }
+
+    .telemetry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .telemetry-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .telemetry-key {
+      color: var(--text-muted);
+    }
+
+    .telemetry-val {
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .scale-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .scale-pills {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .scale-pill {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .scale-pill.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-fg);
+      border-color: transparent;
+    }
+
+    /* Second row: Realistic Obsidian/FluffyCore ledge playground cards */
+    .playground-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 76px;
+      align-items: end;
+    }
+
+    @media (max-width: 820px) {
+      .playground-row {
+        grid-template-columns: 1fr;
+        margin-top: 32px;
+      }
+    }
+
+    .mini-ledge-1 { margin-top: 0; }
+    .mini-ledge-2 { margin-top: 36px; }
+    .mini-ledge-3 { margin-top: 12px; }
+
+    .hint-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .hint-list strong {
+      color: var(--text);
+    }
+
+    .palette-strip {
+      display: flex;
+      gap: 7px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Pet overlay canvas — above snowdrifts/snowflakes, cleanly beneath New Year settings panel */
+    #pet-stage-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 85;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Interactive hitbox positioned over Nyamka so only Nyamka captures hover/drag/click */
+    #nyamka-hitbox {
+      position: fixed;
+      z-index: 86;
+      cursor: grab;
+      touch-action: none;
+      border-radius: 10px;
+    }
+
+    #nyamka-hitbox.grabbing {
+      cursor: grabbing;
+    }
+
+    /* Subtle footer bar at bottom of page flow (no overlap with cards!) */
+    .floor-hint {
+      margin: 42px auto 0;
+      width: fit-content;
+      max-width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="obsidian-bg-code" aria-hidden="true" id="bg-code"></div>
+
+  <div class="app-shell">
+    <div class="page-shell">
+      <!-- Top Banner -->
+      <div class="preview-banner" data-snow="off">
+        <div class="banner-left">
+          <span class="preview-pill"><span class="preview-dot"></span>LOCAL PREVIEW</span>
+          <div>
+            <h1 class="banner-title">Нямка + Новогодний режим (FluffyCore)</h1>
+            <p class="banner-sub">Пиксельный компаньон без волос • Снег, сугробы, снегоуборщик, ёлки и снеговики</p>
+          </div>
+        </div>
+
+        <div class="banner-right" data-newyear-ui="true">
+          <div class="theme-switch" role="group" aria-label="Тема превью" data-snow="off">
+            <button type="button" class="theme-btn active" data-set-theme="obsidian" data-snow="off">Obsidian Dark</button>
+            <button type="button" class="theme-btn" data-set-theme="fc-dark" data-snow="off">FluffyCore Dark</button>
+            <button type="button" class="theme-btn" data-set-theme="fc-light" data-snow="off">FluffyCore Light</button>
+          </div>
+
+          <div class="ny-header-controls" data-newyear-ui="true">
+            <div id="ny-header-slot" class="ny-header-slot" data-newyear-ui="true"></div>
+            <button
+              id="ny-toggle-btn"
+              type="button"
+              class="icon-btn ny-toggle-btn is-active"
+              data-tooltip="Выключить новогодний режим"
+              data-tooltip-pos="bottom"
+              aria-label="Новогодний режим"
+              data-newyear-ui="true"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <line x1="12" y1="2" x2="12" y2="22"/>
+                <path d="m20 16-4-4 4-4"/>
+                <path d="m4 8 4 4-4 4"/>
+                <path d="m16 4-4 4-4-4"/>
+                <path d="m8 20 4-4 4 4"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Control & Inspector Cards (Nyamka & Snowdrifts & Snowplow share these card ledges!) -->
+      <div class="stage-grid">
+        <section class="ledge-card" data-pet-ledge="true" data-snow="on" data-ledge-name="Панель действий">
+          <div class="ledge-card-bar">
+            <span>NYAMKA.EXE // ИНТЕРАКТИВ</span>
+            <span>Двойной клик в любом месте — позвать</span>
+          </div>
+          <div class="ledge-card-body">
+            <p class="section-label">Интерактив и действия</p>
+            <div class="actions-grid" style="margin-bottom: 0;">
+              <button type="button" class="chip-btn" data-action="treat-random" data-snow="off">🍓 Бросить вкусняшку</button>
+              <button type="button" class="chip-btn" data-action="hum" data-snow="off">🎵 Помурчать ♪</button>
+              <button type="button" class="chip-btn" data-action="sleep" data-snow="off">💤 Поспать</button>
+              <button type="button" class="chip-btn" data-action="glitch" data-snow="off">⚡ Сбой 0xF4</button>
+              <button type="button" class="chip-btn" data-action="hop-ledge" data-snow="off">🦘 На карточку</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="ledge-card" data-pet-ledge="true" data-snow="on" data-ledge-name="Инспектор Нямки">
+          <div class="ledge-card-bar">
+            <span>ЛУПА 4× // СТАТУС</span>
+            <span id="telemetry-mood-hearts">♥ 100%</span>
+          </div>
+          <div class="ledge-card-body">
+            <div class="loupe-wrap" style="margin-bottom: 0;" data-snow="off">
+              <div class="loupe-canvas-box" data-snow="off">
+                <canvas id="loupe-canvas" width="96" height="84"></canvas>
+              </div>
+              <div class="telemetry-list">
+                <div class="telemetry-item">
+                  <span class="telemetry-key">Состояние</span>
+                  <span class="telemetry-val" id="tel-state">Гуляет</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-key">Опора</span>
+                  <span class="telemetry-val" id="tel-surface">Карточка</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-key">Взгляд</span>
+                  <span class="telemetry-val" id="tel-dir">Вправо</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-key">Угощений</span>
+                  <span class="telemetry-val" id="tel-treats">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Second Row of Cards: Multi-height playground ledges so Nyamka, snowdrifts & snowplow interact -->
+      <div class="playground-row">
+        <article class="ledge-card mini-ledge-1" data-pet-ledge="true" data-snow="on" data-ledge-name="Карточка: Управление">
+          <div class="ledge-card-bar">
+            <span>КАК ВЗАИМОДЕЙСТВОВАТЬ</span>
+            <span>01</span>
+          </div>
+          <div class="ledge-card-body">
+            <ul class="hint-list">
+              <li><strong>Погладить:</strong> проведи курсором туда-сюда по Нямке — она зажмурится <code>&gt;&lt;</code> и выпустит сердечки.</li>
+              <li><strong>Взять и подбросить:</strong> зажми ЛКМ на Нямке, поболтай в воздухе и отпусти с размахом.</li>
+              <li><strong>Снежки и снеговики:</strong> хватай и катай снег с сугробов, соединяй снежки в снеговиков, ставь ёлки и запускай снегоуборщик!</li>
+              <li><strong>Двойной клик по экрану:</strong> Нямка сама прибежит и запрыгнет туда.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="ledge-card mini-ledge-2" data-pet-ledge="true" data-snow="on" data-ledge-name="Карточка: Палитра">
+          <div class="ledge-card-bar">
+            <span>ПАЛИТРА НЯМКИ</span>
+            <span>02</span>
+          </div>
+          <div class="ledge-card-body">
+            <p style="margin: 0; font-size: 0.87rem; color: var(--text-muted); line-height: 1.55;">
+              Чистая минималистичная форма без волос: тёплый молочный шоколад, асимметричные ушки (острое с клубничным центром и висячее с какао-кончиком), привязанный пушистый хвост и тёмные шоколадные лапки.
+            </p>
+            <div class="palette-strip" title="Цвета спрайта Нямки" data-snow="off">
+              <span class="swatch-dot" style="background: #b56335" title="Молочный шоколад"></span>
+              <span class="swatch-dot" style="background: #d99b72" title="Карамель"></span>
+              <span class="swatch-dot" style="background: #6b361f" title="Какао-глазурь"></span>
+              <span class="swatch-dot" style="background: #582b19" title="Тёмные лапки"></span>
+              <span class="swatch-dot" style="background: #e03e4b" title="Клубника"></span>
+              <span class="swatch-dot" style="background: #fff3e6" title="Молочный крем"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ledge-card mini-ledge-3" data-pet-ledge="true" data-snow="on" data-ledge-name="Карточка: Поведение">
+          <div class="ledge-card-bar">
+            <span>ЖИВОЕ ПОВЕДЕНИЕ + СНЕГ</span>
+            <span>03</span>
+          </div>
+          <div class="ledge-card-body">
+            <p style="margin: 0; font-size: 0.87rem; color: var(--text-muted); line-height: 1.55;">
+              Нямка сама гуляет по карточкам, перепрыгивает через подъезжающий снегоуборщик, иногда сама достаёт огонёк или какао, ловит клубнички и шоколадки, напевает <code>♪</code> и спит.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <footer class="preview-footer" data-row="bottom">
+      Погладь Нямку курсором • Схвати и подбрось • Запусти снегоуборщик или поставь ёлку в зелёной панели сверху справа
+    </footer>
+
+    <!-- Strictly bounded document-space slot for settled snowdrifts, trees, snowmen & snowplow -->
+    <div id="ny-doc-slot" class="ny-doc-slot" aria-hidden="true"></div>
+  </div>
+
+  <canvas id="pet-stage-canvas"></canvas>
+  <div id="nyamka-hitbox" data-newyear-ui="true" data-snow="off" role="button" tabindex="0" aria-label="Пиксельная Нямка — погладь, кликни или перетащи"></div>
+
+  <script>
+    (() => {
+      // =========================================================================
+      // 0. BACKGROUND CODE TEXTURE (Obsidian Prism aesthetic from Photo 1)
+      // =========================================================================
+      const bgCodeEl = document.getElementById('bg-code');
+      if (bgCodeEl) {
+        const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+        let seed = 42017;
+        const rnd = () => {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          return seed / 4294967296;
+        };
+        let out = '';
+        for (let i = 0; i < 2400; i++) {
+          out += chars[Math.floor(rnd() * chars.length)];
+          if (i % 78 === 77) out += '\n';
+        }
+        bgCodeEl.textContent = out;
+      }
+
+      // =========================================================================
+      // 1. FIXED CONFIGURATION (Locked per user spec)
+      // =========================================================================
+      const config = Object.freeze({
+        scale: 4,         // Fixed 4x pixel scale
+        glaze: true,      // Chocolate glaze drip on back
+        antennae: false,  // No star antennae
+        collar: false,    // No strawberry collar charm
+        squash: true,     // Elastic squash & stretch physics
+        ledges: true,     // Walk & jump across UI card borders
+        sfx: false,       // Silent (8-bit SFX disabled)
+      });
+
+      // Palette strictly matching Nyamka's official FluffyCore chocolate/caramel/strawberry sheet
+      const PAL = {
+        body: '#B86637',      // Warm milk chocolate (high readability on both dark & light themes)
+        bodyShade: '#9B5129', // Soft warm mid-chocolate
+        caramel: '#DC9F75',   // Subtle caramel highlight
+        glaze: '#6B361F',     // Cocoa glaze drips & floppy ear tip
+        paws: '#582B19',      // Dark chocolate dipped paws/legs (crisp on both dark & light themes)
+        eye: '#1E0E08',       // Deep espresso eye
+        eyeLight: '#FFF3E6',  // Eye sparkle
+        strawberry: '#E03E4B',// Inner upright ear, blep tongue, hearts
+        leaf: '#5EC269',      // Tiny strawberry leaf
+        cream: '#FFF3E6',     // Milk cream (Oreo filling, mug, steam)
+        cookie: '#3A2118',    // Oreo biscuit
+        star: '#26140D',      // Antennae / star (auto-tinted in dark theme)
+        note: '#B8C0D4',      // Music note like Photo 1
+        steam: '#8DB8D0',     // Cool blue-white pixel steam like Photo 1
+        fire1: '#FF9A3C',     // Campfire warm amber
+        fire2: '#FFD65A',     // Campfire bright core
+        fire3: '#E0483E',     // Campfire ember
+        wood: '#7A4A2E',      // Campfire logs
+        glitchA: '#FF3B5C',
+        glitchB: '#49E6FF',
+      };
+
+      // =========================================================================
+      // 2. SOFT WEBAUDIO PIXEL SFX (Zero external files, gentle volume)
+      // =========================================================================
+      const SFX = (() => {
+        let ctx = null;
+        const ensure = () => {
+          if (!config.sfx) return null;
+          try {
+            if (!ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (!AudioCtx) return null;
+              ctx = new AudioCtx();
+            }
+            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+            return ctx;
+          } catch {
+            return null;
+          }
+        };
+
+        const tone = (freq, endFreq, dur, type = 'triangle', vol = 0.06, delay = 0) => {
+          const c = ensure();
+          if (!c) return;
+          const now = c.currentTime + delay;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq !== freq) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+          }
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        };
+
+        return {
+          hop() { tone(360, 620, 0.09, 'triangle', 0.055); },
+          land() { tone(190, 110, 0.06, 'sine', 0.045); },
+          chirp() {
+            tone(560, 780, 0.07, 'square', 0.032, 0);
+            tone(740, 960, 0.08, 'triangle', 0.045, 0.055);
+          },
+          purr() {
+            tone(420, 520, 0.08, 'sine', 0.04, 0);
+            tone(520, 640, 0.09, 'triangle', 0.04, 0.07);
+          },
+          munch() {
+            tone(280, 180, 0.045, 'square', 0.028, 0);
+            tone(340, 210, 0.045, 'square', 0.025, 0.07);
+          },
+          grab() { tone(320, 540, 0.07, 'sine', 0.05); },
+          glitch() {
+            tone(180, 920, 0.04, 'sawtooth', 0.03, 0);
+            tone(840, 140, 0.05, 'square', 0.028, 0.045);
+            tone(480, 660, 0.04, 'square', 0.025, 0.1);
+          },
+          dropTreat() { tone(480, 320, 0.07, 'triangle', 0.04); },
+        };
+      })();
+
+      // =========================================================================
+      // 3. PIXEL ART RENDERING ENGINE (Obsidian Prism Clean Minimalism, NO HAIR!)
+      // =========================================================================
+      // Logical sprite box: 18w x 16h pixels (body sits at x=4..13, y=6..12, feet at y=13..14, ground at y=15)
+      // Strictly NO hair on top of the head! Smooth boxy silhouette + asymmetric Nyamka ears + fluffy tail + 4 tiny 1px legs.
+
+      function drawPixelRect(ctx, ox, oy, px, x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(
+          Math.round(ox + x * px),
+          Math.round(oy + y * px),
+          Math.round(w * px),
+          Math.round(h * px)
+        );
+      }
+
+      /**
+       * Renders Nyamka into any 2D context at logical origin (ox, oy) with pixel size `px`.
+       * When facing === -1, mirrors horizontally around the sprite center (x = 9).
+       */
+      function drawNyamka(ctx, ox, oy, px, state) {
+        const {
+          facing = 1,
+          pose = 'idle',      // idle | walk | jump | fall | sit | sleep | splat | grabbed | petted | eat | peek | glitch
+          animTime = 0,
+          blink = false,
+          blep = false,
+          eyeDx = 0,          // -1 | 0 | 1 subtle glance
+          eyeDy = 0,          // -1 | 0 | 1
+          wagSpeed = 1,
+          velX = 0,
+          velY = 0,
+          darkTheme = true,
+        } = state;
+
+        const P = (x, y, w, h, color) => {
+          const rx = facing === 1 ? x : (18 - x - w);
+          drawPixelRect(ctx, ox, oy, px, rx, y, w, h, color);
+        };
+
+        const isSleeping = pose === 'sleep';
+        const isSplat = pose === 'splat';
+        const isSitting = pose === 'sit' || pose === 'eat' || pose === 'petted';
+        const isWalking = pose === 'walk';
+        const isAir = pose === 'jump' || pose === 'fall' || pose === 'grabbed';
+        const isGlitch = pose === 'glitch';
+
+        // Subtle pixel bobbing
+        const walkPhase = Math.floor(animTime * 9.5) % 4;
+        const breath = isSleeping
+          ? (Math.sin(animTime * 2.1) > 0.25 ? 1 : 0)
+          : (Math.sin(animTime * 3.2) > 0.72 ? 1 : 0);
+
+        let bodyY = 6;
+        let bodyH = 7;
+        let bodyX = 4;
+        let bodyW = 10;
+
+        if (isSplat) {
+          // Flat pancaked chocolate-latex splat right on the floor!
+          bodyY = 11;
+          bodyH = 4;
+          bodyX = 3;
+          bodyW = 12;
+        } else if (isWalking && (walkPhase === 1 || walkPhase === 3)) {
+          bodyY = 5; // crisp 1px bouncy trot
+        } else if (isSitting) {
+          bodyY = 7; // tucked lower like a cozy loaf
+          bodyH = 7;
+        } else if (isSleeping) {
+          bodyY = 8 + (breath ? 1 : 0);
+          bodyH = 7 - (breath ? 1 : 0);
+          bodyX = 3;
+          bodyW = 11;
+        } else if (pose === 'petted') {
+          bodyY = 7;
+        } else if (pose === 'idle' && breath === 1) {
+          // Very subtle 1px ear/tail life without shaking the whole body
+        }
+
+        // Glitch micro-jitter
+        const gx = isGlitch ? (Math.floor(animTime * 45) % 3) - 1 : 0;
+
+        // ---------------------------------------------------------------------
+        // A. FLUFFY CHOCOLATE-DIPPED TAIL (Anchored cleanly to lower-back root!)
+        //    Root stays fixed at x = 3, y = bodyY + 4..5; outer fluff pivots smoothly.
+        // ---------------------------------------------------------------------
+        const wagCycle = Math.sin(animTime * (isSitting ? 4.2 : 5.6) * wagSpeed);
+        let wagFrame = 0; // -1 = down (relaxed), 0 = mid, 1 = up
+        if (pose === 'fall') {
+          wagFrame = 1;
+        } else if (pose === 'jump') {
+          wagFrame = -1;
+        } else {
+          wagFrame = wagCycle > 0.42 ? 1 : wagCycle < -0.42 ? -1 : 0;
+        }
+
+        const rootY = bodyY + 4; // Fixed lower-rear attachment on the body
+        if (isSplat) {
+          // Tail pancaked flat along the ground attached to bodyX = 3
+          P(0, 13, 3, 2, PAL.body);
+          P(0, 12, 2, 1, PAL.glaze);
+          P(2, 12, 1, 1, PAL.glaze);
+        } else if (isSleeping) {
+          // Curled neatly from the same lower-rear anchor
+          P(1, 11, 2, 3, PAL.body);
+          P(1, 11, 2, 1, PAL.glaze);
+          P(2, 13, 2, 1, PAL.bodyShade);
+        } else {
+          // 1. Fixed root segment glued to body edge (NEVER slides up/down!)
+          P(3, rootY - 1, 1, 1, PAL.glaze);
+          P(3, rootY, 1, 2, PAL.body);
+
+          // 2. Pivoting outer fluff + chocolate tip (like reference gif #3!)
+          if (wagFrame === -1) {
+            // Relaxed lower swish
+            P(1, rootY, 2, 2, PAL.body);
+            P(1, rootY - 1, 2, 1, PAL.glaze);
+            P(2, rootY + 2, 1, 1, PAL.bodyShade); // tiny underside tuft
+            P(0, rootY, 1, 1, PAL.glaze);
+            P(0, rootY + 1, 1, 1, PAL.body);
+          } else if (wagFrame === 0) {
+            // Mid swish
+            P(1, rootY - 1, 2, 3, PAL.body);
+            P(1, rootY - 2, 2, 1, PAL.glaze);
+            P(2, rootY + 1, 1, 1, PAL.caramel);
+            P(0, rootY - 1, 1, 1, PAL.glaze);
+            P(0, rootY, 1, 1, PAL.body);
+          } else {
+            // Happy upward flick around the anchored root
+            P(2, rootY - 2, 1, 3, PAL.body);
+            P(1, rootY - 2, 1, 2, PAL.body);
+            P(1, rootY - 3, 2, 1, PAL.glaze);
+            P(2, rootY, 1, 1, PAL.caramel);
+            P(0, rootY - 2, 1, 1, PAL.glaze);
+            P(0, rootY - 1, 1, 1, PAL.body);
+          }
+        }
+
+        // ---------------------------------------------------------------------
+        // B. 4 TINY STUBBY DARK-CHOCOLATE LEGS (Obsidian Prism signature!)
+        // ---------------------------------------------------------------------
+        if (!isSleeping && !isSplat) {
+          const legY = bodyY + bodyH; // normally y = 13 (2px tall down to y = 15)
+          const legCol = PAL.paws;
+
+          if (isSitting) {
+            // Cozy tucked 1px front & back paw nubs right at the bottom edge (y = 14)
+            P(5, 14, 1, 1, legCol);
+            P(7, 14, 1, 1, legCol);
+            P(10, 14, 1, 1, legCol);
+            P(12, 14, 1, 1, legCol);
+          } else if (pose === 'grabbed') {
+            // Helpless kicking little legs in mid-air!
+            const kick = Math.floor(animTime * 16) % 2;
+            P(5, legY + kick, 1, 2, legCol);
+            P(7, legY + (1 - kick), 1, 2, legCol);
+            P(10, legY + (1 - kick), 1, 2, legCol);
+            P(12, legY + kick, 1, 2, legCol);
+          } else if (pose === 'jump') {
+            // Legs tucked/angled down cleanly on launch
+            P(5, legY, 1, 2, legCol);
+            P(7, legY, 1, 1, legCol);
+            P(10, legY, 1, 1, legCol);
+            P(12, legY, 1, 2, legCol);
+          } else if (pose === 'fall') {
+            // Legs stretched slightly outward preparing to land
+            P(4, legY, 1, 2, legCol);
+            P(7, legY, 1, 2, legCol);
+            P(10, legY, 1, 2, legCol);
+            P(13, legY, 1, 2, legCol);
+          } else if (isWalking) {
+            // Crisp 4-frame alternating pixel stride
+            if (walkPhase === 0) {
+              P(5, legY, 1, 2, legCol);
+              P(7, legY, 1, 2, legCol);
+              P(10, legY, 1, 2, legCol);
+              P(12, legY, 1, 2, legCol);
+            } else if (walkPhase === 1) {
+              P(4, legY, 1, 2, legCol);
+              P(7, legY, 1, 1, legCol);
+              P(10, legY, 1, 1, legCol);
+              P(13, legY, 1, 2, legCol);
+            } else if (walkPhase === 2) {
+              P(5, legY, 1, 2, legCol);
+              P(7, legY, 1, 2, legCol);
+              P(10, legY, 1, 2, legCol);
+              P(12, legY, 1, 2, legCol);
+            } else {
+              P(5, legY, 1, 1, legCol);
+              P(8, legY, 1, 2, legCol);
+              P(9, legY, 1, 2, legCol);
+              P(12, legY, 1, 1, legCol);
+            }
+          } else {
+            // Clean 4 stubby 1x2 legs (exact Obsidian Prism look!)
+            P(5, legY, 1, 2, legCol);
+            P(7, legY, 1, 2, legCol);
+            P(10, legY, 1, 2, legCol);
+            P(12, legY, 1, 2, legCol);
+          }
+        }
+
+        // ---------------------------------------------------------------------
+        // C. MAIN BOXY BODY (Ultra-clean flat pixel rectangle, ZERO hair!)
+        // ---------------------------------------------------------------------
+        P(bodyX + gx, bodyY, bodyW, bodyH, PAL.body);
+
+        // Subtle bottom-edge warm depth (1px dark-chocolate transition only above paws)
+        P(bodyX + gx, bodyY + bodyH - 1, bodyW, 1, PAL.bodyShade);
+
+        // Subtle caramel sheen (just 2 clean pixels, keeps flat Obsidian minimalism!)
+        if (!isSleeping) {
+          P(bodyX + 4 + gx, bodyY, 2, 1, PAL.caramel);
+        } else {
+          P(bodyX + 4 + gx, bodyY, 3, 1, PAL.caramel);
+        }
+
+        // Optional Minimalist Chocolate Glaze Drips on the back/shoulder (keeps outer silhouette crisp!)
+        if (config.glaze) {
+          P(bodyX + 1 + gx, bodyY, 2, isSplat ? 1 : 2, PAL.glaze);
+          if (!isSplat) P(bodyX + 2 + gx, bodyY + 2, 1, 1, PAL.glaze); // single clean chocolate drip!
+          P(bodyX + 3 + gx, bodyY, 1, 1, PAL.glaze);
+        }
+
+        // ---------------------------------------------------------------------
+        // C2. CUTE ROUND FRONT PAW / ARM (On the front side opposite the tail!)
+        // ---------------------------------------------------------------------
+        {
+          const armX = bodyX + bodyW + gx;
+          let armY = bodyY + 4;
+          if (isSplat) {
+            armY = 13; // Pancaked flat on the floor!
+          } else if (isSleeping) {
+            armY = bodyY + 4;
+          } else if (pose === 'petted' || pose === 'grabbed' || pose === 'jump') {
+            armY = bodyY + 3; // Happy / surprised little paw lift!
+          } else if (pose === 'eat') {
+            armY = bodyY + (Math.floor(animTime * 8) % 2 === 0 ? 3 : 4); // Cute nibbling motion
+          } else if (isWalking) {
+            armY = bodyY + (walkPhase === 1 || walkPhase === 3 ? 3 : 4); // Gentle stride swing
+          } else if (pose === 'sit') {
+            armY = bodyY + (Math.sin(animTime * 3.5) > 0.55 ? 3 : 4);
+          }
+
+          // Compact 2x2 rounded front paw (warm milk chocolate + soft rounded shade)
+          P(armX, armY, 2, 2, PAL.body);
+          P(armX + 1, armY + 1, 1, 1, PAL.bodyShade);
+          if (!isSleeping && !isSplat) {
+            P(armX, armY, 1, 1, PAL.caramel); // subtle top highlight for round feel
+          }
+        }
+
+        // ---------------------------------------------------------------------
+        // D. ASYMMETRIC EARS (NO HAIR between them! Smooth flat top edge!)
+        //    Back/Left Ear: Upright pointed ear with 1px strawberry inner
+        //    Front/Right Ear: Cute folded/floppy ear with cocoa-dipped tip
+        // ---------------------------------------------------------------------
+        const earTwitch = (pose === 'idle' && Math.sin(animTime * 1.7) > 0.96) ? -1 : 0;
+        const floppyLift = (pose === 'fall' || pose === 'grabbed' || pose === 'jump') ? -1 : 0;
+
+        if (isSplat) {
+          // Ears flopped flat on the squished pancake head!
+          P(bodyX + 1, bodyY - 1, 2, 1, PAL.body);
+          P(bodyX + 2, bodyY - 1, 1, 1, PAL.strawberry);
+          P(bodyX + bodyW - 2, bodyY - 1, 2, 1, PAL.glaze);
+          P(bodyX + bodyW, bodyY, 1, 1, PAL.glaze);
+        } else if (isSleeping) {
+          // Relaxed sleepy ears
+          // Left upright ear slightly lowered
+          P(bodyX + 1, bodyY - 1, 2, 1, PAL.body);
+          P(bodyX + 1, bodyY - 2, 1, 1, PAL.body);
+          P(bodyX + 2, bodyY - 1, 1, 1, PAL.strawberry);
+          // Right floppy ear resting gently
+          P(bodyX + bodyW - 2, bodyY - 1, 2, 1, PAL.glaze);
+          P(bodyX + bodyW, bodyY, 1, 1, PAL.glaze);
+        } else {
+          // 1. Back/Left Upright Ear (2px tall crisp cat/fox ear like Photo 1's purple pet!)
+          P(bodyX + gx, bodyY - 2 + earTwitch, 1, 1, PAL.body);
+          P(bodyX + gx, bodyY - 1 + earTwitch, 1, 1, PAL.body);
+          P(bodyX + 1 + gx, bodyY - 1 + earTwitch, 1, 1, PAL.strawberry); // Iconic strawberry inner ear!
+          P(bodyX + 2 + gx, bodyY - 1 + earTwitch, 1, 1, PAL.body);
+
+          // 2. Front/Right Floppy Ear (iconic folded dog/fox ear from ref-1.jpg!)
+          const feX = bodyX + bodyW - 2 + gx;
+          P(feX, bodyY - 1 + floppyLift, 2, 1, PAL.body);
+          P(feX + 1, bodyY - 1 + floppyLift, 1, 1, PAL.glaze);
+          P(feX + 2, bodyY + floppyLift, 1, 2, PAL.glaze); // cute hanging folded tip!
+        }
+
+        // ---------------------------------------------------------------------
+        // D2. FESTIVE SANTA HAT (Only worn when New Year Mode is enabled!)
+        // ---------------------------------------------------------------------
+        if (state.newYearHat) {
+          const hatBob = (isWalking && (walkPhase === 1 || walkPhase === 3)) ? -1 : 0;
+          const pomSway = Math.max(-1, Math.min(1, Math.round(-velX * 0.006)));
+          const hy = bodyY + hatBob;
+
+          if (isSleeping || isSplat) {
+            // Cozy Santa hat resting on sleeping / squished head
+            P(bodyX + 3, hy - 1, 6, 1, PAL.cream);
+            P(bodyX + 4, hy - 2, 4, 1, PAL.strawberry);
+            P(bodyX + 3, hy - 3, 2, 1, PAL.strawberry);
+            P(bodyX + 2, hy - 2, 1, 1, PAL.cream);
+          } else {
+            // Crisp white fur trim sitting cleanly between the ears
+            P(bodyX + 2 + gx, hy - 1, 6, 1, PAL.cream);
+            // Red pointed cap curving slightly backward
+            P(bodyX + 3 + gx, hy - 2, 4, 1, PAL.strawberry);
+            P(bodyX + 3 + gx, hy - 3, 3, 1, PAL.strawberry);
+            P(bodyX + 2 + gx, hy - 4, 2, 1, '#C42B37');
+            // Cute white pom-pom at the tip!
+            P(bodyX + 1 + gx + pomSway, hy - 3, 1, 1, PAL.cream);
+          }
+        }
+
+        // ---------------------------------------------------------------------
+        // E. OPTIONAL MINIMALIST STAR ANTENNAE (Toggleable, clean 1px bounce!)
+        // ---------------------------------------------------------------------
+        if (config.antennae && !isSleeping) {
+          const antColor = darkTheme ? '#D6DCEB' : '#26140D';
+          const starColor = darkTheme ? '#FFF3E6' : '#1E0E08';
+          const sway = Math.round(Math.sin(animTime * 4.5) * 0.65 - Math.max(-1, Math.min(1, velX * 0.008)));
+          const ay = bodyY - 3;
+          // Left tiny antenna + star dot
+          P(bodyX + 3 + sway, ay + 1, 1, 2, antColor);
+          P(bodyX + 2 + sway, ay, 1, 1, starColor);
+          // Right tiny antenna + star dot
+          P(bodyX + 7 + sway, ay + 1, 1, 2, antColor);
+          P(bodyX + 8 + sway, ay, 1, 1, starColor);
+        }
+
+        // ---------------------------------------------------------------------
+        // F. OPTIONAL STRAWBERRY COLLAR CHARM (from ref-2.jpg!)
+        // ---------------------------------------------------------------------
+        if (config.collar && !isSleeping) {
+          P(bodyX + 6 + gx, bodyY + bodyH - 2, 1, 1, PAL.strawberry);
+          P(bodyX + 6 + gx, bodyY + bodyH - 3, 1, 1, PAL.leaf);
+        }
+
+        // ---------------------------------------------------------------------
+        // G. EXPRESSIVE MINIMALIST PIXEL EYES (Photo 1 & 2 style, no cheeks/nose!)
+        // ---------------------------------------------------------------------
+        const clampedDx = isSleeping ? 0 : Math.max(-1, Math.min(0, eyeDx));
+        const ex1 = bodyX + 4 + gx + clampedDx;
+        const ex2 = bodyX + 8 + gx + clampedDx;
+        const ey = bodyY + 2 + (isSleeping ? 1 : Math.max(-1, Math.min(1, eyeDy)));
+
+        if (isSplat) {
+          // Squished flat wide-set pixel eyes (blinks cute 1x1!)
+          if (blink) {
+            P(bodyX + 4, bodyY + 2, 2, 1, PAL.eye);
+            P(bodyX + 9, bodyY + 2, 2, 1, PAL.eye);
+          } else {
+            P(bodyX + 5, bodyY + 1, 1, 1, PAL.eye);
+            P(bodyX + 9, bodyY + 1, 1, 1, PAL.eye);
+          }
+        } else if (isSleeping) {
+          // Peaceful closed eyes (- -)
+          P(bodyX + 4, bodyY + 3, 2, 1, PAL.eye);
+          P(bodyX + 8, bodyY + 3, 2, 1, PAL.eye);
+        } else if (pose === 'petted' || (pose === 'eat' && Math.floor(animTime * 6) % 2 === 0)) {
+          // Crisp happy >< eyes (no blush cheeks, no red nose!)
+          const peY = bodyY + 2;
+          // Left eye: >
+          P(bodyX + 2 + gx, peY, 1, 1, PAL.eye);
+          P(bodyX + 3 + gx, peY + 1, 1, 1, PAL.eye);
+          P(bodyX + 2 + gx, peY + 2, 1, 1, PAL.eye);
+          // Right eye: <
+          P(bodyX + 8 + gx, peY, 1, 1, PAL.eye);
+          P(bodyX + 7 + gx, peY + 1, 1, 1, PAL.eye);
+          P(bodyX + 8 + gx, peY + 2, 1, 1, PAL.eye);
+        } else if (pose === 'grabbed') {
+          // Big solid dark 2x2 wide-open surprised eyes (exact Photo 2 style!)
+          const gy = bodyY + 2;
+          P(bodyX + 2 + gx, gy, 2, 2, PAL.eye);
+          P(bodyX + 7 + gx, gy, 2, 2, PAL.eye);
+        } else if (isGlitch) {
+          // Glitching eyes!
+          P(ex1, ey, 1, 2, PAL.glitchA);
+          P(ex2, ey, 1, 2, PAL.glitchB);
+          P(bodyX + 2, bodyY + 1, 2, 1, PAL.glitchB);
+          P(bodyX + 7, bodyY + 4, 2, 1, PAL.glitchA);
+        } else if (blink) {
+          // Clean 1px blink
+          P(ex1, ey + 1, 1, 1, PAL.eye);
+          P(ex2, ey + 1, 1, 1, PAL.eye);
+        } else {
+          // Signature Obsidian Prism 1x2 crisp vertical eyes!
+          P(ex1, ey, 1, 2, PAL.eye);
+          P(ex2, ey, 1, 2, PAL.eye);
+        }
+      }
+
+      // =========================================================================
+      // 4. PIXEL PROPS & FLOATING ICONS (Photo 1 Homage: ♪, campfire, cocoa, Oreo)
+      // =========================================================================
+      function drawPixelProp(ctx, ox, oy, px, kind, t) {
+        const P = (x, y, w, h, c) => drawPixelRect(ctx, ox, oy, px, x, y, w, h, c);
+
+        if (kind === 'campfire') {
+          // Warm radial ambient glow under campfire (just like Photo 1's purple cat!)
+          const cx = ox + 3.5 * px;
+          const cy = oy + 2 * px;
+          const grad = ctx.createRadialGradient(cx, cy, px * 0.5, cx, cy, px * 9.5);
+          grad.addColorStop(0, 'rgba(255, 196, 86, 0.32)');
+          grad.addColorStop(0.55, 'rgba(255, 138, 52, 0.11)');
+          grad.addColorStop(1, 'rgba(255, 138, 52, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, px * 9.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Tiny pixel logs
+          P(1, 4, 5, 1, PAL.wood);
+          P(0, 5, 7, 1, '#4C2D1B');
+          // Flickering pixel flame
+          const f = Math.floor(t * 7) % 3;
+          P(2, 2, 3, 2, PAL.fire1);
+          P(3, 1 + (f === 1 ? 1 : 0), 1, 2, PAL.fire2);
+          P(2 + (f === 2 ? 2 : 0), 1, 1, 1, PAL.fire3);
+          P(3, 3, 1, 1, '#FFF5B8');
+        } else if (kind === 'cocoa') {
+          // Cozy cream mug of hot cocoa (Photo 1's cup/steam homage!)
+          P(1, 2, 4, 4, PAL.cream);
+          P(5, 3, 1, 2, '#D8C7B4'); // handle
+          P(1, 5, 4, 1, '#CBB7A2'); // cup shadow
+          P(2, 2, 2, 1, PAL.glaze); // hot cocoa surface
+          // Rising pixel steam (diagonal cool-blue dots like Photo 1!)
+          const step = Math.floor(t * 3.5) % 3;
+          P(2, 0 - (step === 0 ? 0 : 1), 1, 1, PAL.steam);
+          P(3, -1 - (step === 1 ? 1 : 0), 1, 1, PAL.steam);
+          P(4, -2 - (step === 2 ? 1 : 0), 1, 1, PAL.cream);
+        } else if (kind === 'oreo') {
+          // Tiny pixel Oreo cookie (iconic from Nyamka's ref!)
+          P(1, 2, 4, 1, PAL.cookie);
+          P(1, 3, 4, 1, PAL.cream);
+          P(1, 4, 4, 1, PAL.cookie);
+          P(2, 2, 2, 1, '#553427');
+        } else if (kind === 'strawberry') {
+          // Tiny pixel strawberry
+          P(2, 1, 2, 1, PAL.leaf);
+          P(1, 2, 4, 2, PAL.strawberry);
+          P(2, 4, 2, 1, PAL.strawberry);
+          P(2, 2, 1, 1, '#FF8E97');
+          P(4, 3, 1, 1, '#FFE3B0');
+        } else if (kind === 'choco') {
+          // Tiny pixel chocolate bar
+          P(1, 1, 4, 4, PAL.glaze);
+          P(2, 2, 1, 1, PAL.body);
+          P(4, 2, 1, 1, PAL.body);
+          P(2, 4, 1, 1, PAL.body);
+          P(1, 1, 4, 1, '#85462A');
+        }
+      }
+
+      function drawPixelIcon(ctx, ox, oy, px, icon, alpha = 1) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        const P = (x, y, w, h, c) => drawPixelRect(ctx, ox, oy, px, x, y, w, h, c);
+
+        if (icon === 'note') {
+          // Exact Photo 1 style pixel 8th-note ♪!
+          const c = PAL.note;
+          P(2, 0, 1, 4, c);
+          P(3, 1, 1, 1, c);
+          P(0, 3, 2, 2, c);
+        } else if (icon === 'heart') {
+          const c = PAL.strawberry;
+          P(0, 0, 2, 2, c);
+          P(3, 0, 2, 2, c);
+          P(1, 1, 3, 2, c);
+          P(2, 3, 1, 1, c);
+        } else if (icon === 'zzz') {
+          const c = PAL.note;
+          P(0, 0, 3, 1, c);
+          P(1, 1, 1, 1, c);
+          P(0, 2, 3, 1, c);
+        } else if (icon === 'bang') {
+          const c = PAL.strawberry;
+          P(1, 0, 1, 3, c);
+          P(1, 4, 1, 1, c);
+        } else if (icon === 'question') {
+          const c = PAL.caramel;
+          P(0, 0, 3, 1, c);
+          P(2, 1, 1, 1, c);
+          P(1, 2, 1, 1, c);
+          P(1, 4, 1, 1, c);
+        } else if (icon === 'star') {
+          const c = '#FFD65A';
+          P(1, 0, 1, 3, c);
+          P(0, 1, 3, 1, c);
+        } else if (icon === 'glitch') {
+          P(0, 0, 2, 1, PAL.glitchA);
+          P(2, 1, 2, 1, PAL.glitchB);
+          P(1, 2, 2, 1, PAL.cream);
+        }
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // 5. DOM LEDGE SCANNER (Detects UI card top borders in viewport coords)
+      // =========================================================================
+      let ledges = [];
+
+      function scanLedges() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const list = [];
+
+        if (config.ledges) {
+          const els = document.querySelectorAll('[data-pet-ledge="true"]');
+          els.forEach((el, idx) => {
+            const r = el.getBoundingClientRect();
+            // Only ledges that have room above them for 4x Nyamka to stand comfortably
+            if (r.width >= 100 && r.top >= 74 && r.top <= vh - 24 && r.right > 30 && r.left < vw - 30) {
+              list.push({
+                id: `ledge-${idx}`,
+                name: el.getAttribute('data-ledge-name') || `Карточка #${idx + 1}`,
+                left: Math.max(12, r.left + 14),
+                right: Math.min(vw - 12, r.right - 14),
+                y: r.top + 1, // Sit crisply right on the top border line (Photo 1 look!)
+                isFloor: false,
+              });
+            }
+          });
+        }
+
+        // Always include bottom viewport floor
+        list.push({
+          id: 'floor',
+          name: 'Пол экрана',
+          left: 16,
+          right: vw - 16,
+          y: vh - 6,
+          isFloor: true,
+        });
+
+        // Sort top-to-bottom and assign vertical row tiers (0 = top row, 1 = next row down, ...)
+        // So Nyamka can jump UP at most 1 window/tier at a time!
+        list.sort((a, b) => a.y - b.y);
+        let tier = 0;
+        let tierAnchorY = list.length ? list[0].y : 0;
+        for (let i = 0; i < list.length; i++) {
+          if (i > 0 && list[i].y - tierAnchorY > 90) {
+            tier += 1;
+            tierAnchorY = list[i].y;
+          }
+          list[i].tier = tier;
+        }
+
+        ledges = list;
+      }
+
+      function getPetCurrentTier() {
+        if (pet.currentLedge && typeof pet.currentLedge.tier === 'number') {
+          return pet.currentLedge.tier;
+        }
+        // Fallback: closest ledge tier by Y
+        let best = ledges[ledges.length - 1];
+        let bestD = Infinity;
+        for (const l of ledges) {
+          const d = Math.abs(l.y - pet.y);
+          if (d < bestD) {
+            bestD = d;
+            best = l;
+          }
+        }
+        return best ? best.tier : 0;
+      }
+
+      /**
+       * Finds an intermediate stepping-stone ledge exactly 1 tier above currentTier
+       * when Nyamka wants to climb toward a higher goal (> 1 window up).
+       */
+      function findNextStepUpLedge(currentTier, goalX) {
+        const oneUp = ledges.filter((l) => l.tier === currentTier - 1);
+        if (!oneUp.length) return null;
+        let best = oneUp[0];
+        let bestDist = Infinity;
+        for (const l of oneUp) {
+          const cx = Math.max(l.left + 16, Math.min(l.right - 16, goalX));
+          const d = Math.abs(cx - pet.x) + Math.abs(cx - goalX) * 0.4;
+          if (d < bestDist) {
+            bestDist = d;
+            best = l;
+          }
+        }
+        return best;
+      }
+
+      // =========================================================================
+      // 6. PARTICLES & PHYSICS TREATS
+      // =========================================================================
+      const particles = [];
+      const treats = [];
+
+      function spawnIcon(x, y, icon, vx = 0, vy = -28, life = 1.4) {
+        particles.push({
+          kind: 'icon',
+          icon,
+          x,
+          y,
+          vx: vx + (Math.random() - 0.5) * 14,
+          vy,
+          life,
+          maxLife: life,
+          wobblePhase: Math.random() * Math.PI * 2,
+        });
+      }
+
+      function spawnCrumb(x, y, color) {
+        particles.push({
+          kind: 'dot',
+          color,
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 90,
+          vy: -40 - Math.random() * 65,
+          life: 0.45 + Math.random() * 0.35,
+          maxLife: 0.8,
+          gravity: 260,
+        });
+      }
+
+      function dropTreat(type, targetX, targetY) {
+        const vw = window.innerWidth;
+        const x = targetX ?? (120 + Math.random() * Math.max(100, vw - 240));
+        const y = targetY ?? 36;
+        treats.push({
+          id: Date.now() + Math.random(),
+          type, // 'oreo' | 'strawberry' | 'choco'
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 70,
+          vy: -60,
+          grounded: false,
+          ledgeId: null,
+          bites: 3,
+        });
+        SFX.dropTreat();
+      }
+
+      // =========================================================================
+      // 7. NYAMKA PET ENGINE (Physics + Ledge AI + Rich Behavior State Machine)
+      // =========================================================================
+      const STATE_LABELS = {
+        idle: 'Осматривается',
+        walk: 'Гуляет',
+        peek: 'Смотрит за край',
+        jump: 'Прыгает!',
+        fall: 'В полёте',
+        sit: 'Отдыхает',
+        hum: 'Напевает ♪',
+        campfire: 'Греется у огонька',
+        cocoa: 'Пьёт какао',
+        sleep: 'Спит zZz',
+        splat: 'Сплющилась!',
+        chase: 'Бежит к вкусняшке!',
+        eat: 'Хрустит нямкой',
+        petted: 'Мурчит ♥',
+        grabbed: 'Поймана!',
+        glitch: 'NYAMKA.ERR 0xF4',
+      };
+
+      const pet = {
+        // World coordinates: (x, y) is bottom-center of Nyamka's feet!
+        x: 340,
+        y: 120,
+        vx: 0,
+        vy: 0,
+        facing: 1,
+        grounded: false,
+        currentLedge: null,
+
+        // State machine
+        state: 'idle',
+        stateTimer: 1.5,
+        animTime: 0,
+        prop: null,           // null | 'campfire' | 'cocoa' | 'oreo'
+        propOffsetX: 1,       // +1 in front of Nyamka
+
+        // Spring squash & stretch + grab pendulum tilt
+        scaleX: 1,
+        scaleY: 1,
+        scaleVx: 0,
+        scaleVy: 0,
+        tilt: 0,
+        tiltV: 0,
+
+        // Cute organic details
+        blinkTimer: 2.2,
+        blinkDur: 0,
+        blepTimer: 0,
+        emoteTimer: 0,
+        eyeDx: 0,
+        eyeDy: 0,
+
+        // Interactive tracking
+        targetX: null,
+        targetLedgeId: null,
+        climbGoal: null,      // { x, y, ledgeId } when climbing multi-tier goals 1 window at a time
+        fallPeakVy: 0,        // Peak downward fall velocity to trigger 2s landing squish
+        targetTreat: null,
+        newYearHat: true,     // Synced live with NewYearMode enabled state
+        affection: 100,
+        treatsEaten: 0,
+        pokeStreak: 0,
+        lastPokeAt: 0,
+        petEnergy: 0,
+        lastPetSoundAt: 0,
+
+        // Grabbing
+        dragging: false,
+        dragOffsetX: 0,
+        dragOffsetY: 0,
+        throwVx: 0,
+        throwVy: 0,
+        lastPointerX: 0,
+        lastPointerY: 0,
+        lastPointerT: 0,
+      };
+
+      function triggerSquash(sx, sy) {
+        if (!config.squash) return;
+        pet.scaleX = sx;
+        pet.scaleY = sy;
+      }
+
+      const STATIONARY_STATES = new Set([
+        'idle', 'sit', 'hum', 'campfire', 'cocoa', 'sleep', 'splat', 'petted', 'eat', 'peek', 'glitch'
+      ]);
+
+      function setPetState(next, duration = 3.0) {
+        pet.state = next;
+        pet.stateTimer = duration;
+        if (next !== 'campfire' && next !== 'cocoa' && next !== 'eat') {
+          pet.prop = null;
+        }
+        if (STATIONARY_STATES.has(next)) {
+          pet.vx = 0;
+        }
+        if (next === 'campfire') {
+          pet.prop = 'campfire';
+        } else if (next === 'cocoa') {
+          pet.prop = 'cocoa';
+        } else if (next === 'glitch') {
+          SFX.glitch();
+          spawnIcon(pet.x, pet.y - 16 * config.scale, 'glitch', 0, -24, 0.9);
+        }
+      }
+
+      function pickLedgeJump(preferDifferent = true) {
+        if (!ledges.length) return false;
+        const curTier = getPetCurrentTier();
+        const candidates = ledges.filter((l) => {
+          if (preferDifferent && pet.currentLedge && l.id === pet.currentLedge.id) return false;
+          // STRICT RULE: Nyamka can jump UP at most 1 window/tier at a time!
+          if (l.tier < curTier - 1) return false;
+          const clampedX = Math.max(l.left + 12, Math.min(l.right - 12, pet.x));
+          const dist = Math.hypot(clampedX - pet.x, l.y - pet.y);
+          return dist < 560;
+        });
+
+        if (!candidates.length) return false;
+        const dest = candidates[Math.floor(Math.random() * candidates.length)];
+        const destX = dest.left + 20 + Math.random() * Math.max(10, (dest.right - dest.left) - 40);
+        launchJumpTo(destX, dest.y, dest.id);
+        return true;
+      }
+
+      /**
+       * Jumps toward a target ledge respecting the "max 1 window up" rule:
+       * - If target is >1 tier higher, hops up 1 tier onto a stepping-stone card first and stores `climbGoal`.
+       * - If target is <=1 tier higher (or same/lower), jumps directly.
+       */
+      function jumpTowardLedge(destX, destLedge) {
+        if (!destLedge) return;
+        const curTier = getPetCurrentTier();
+        if (destLedge.tier < curTier - 1) {
+          const stepLedge = findNextStepUpLedge(curTier, destX);
+          if (stepLedge) {
+            pet.climbGoal = { x: destX, y: destLedge.y, ledgeId: destLedge.id };
+            const stepX = Math.max(stepLedge.left + 20, Math.min(stepLedge.right - 20, destX));
+            launchJumpTo(stepX, stepLedge.y, stepLedge.id);
+          } else {
+            // Cannot reach straight to the very top without an intermediate ledge!
+            pet.climbGoal = null;
+            pet.facing = destX >= pet.x ? 1 : -1;
+            pet.vy = -210;
+            pet.vx = pet.facing * 40;
+            pet.grounded = false;
+            pet.currentLedge = null;
+            setPetState('jump', 0.9);
+            triggerSquash(0.86, 1.16);
+            spawnIcon(pet.x, pet.y - 16 * config.scale, 'question', 0, -24, 1.0);
+          }
+          return;
+        }
+        pet.climbGoal = null;
+        launchJumpTo(destX, destLedge.y, destLedge.id);
+      }
+
+      function launchJumpTo(destX, destY, destLedgeId = null) {
+        const g = 980;
+        const dy = destY - pet.y; // negative if jumping upward
+        // Choose apex nicely above both start and destination
+        const apexY = Math.min(pet.y, destY) - (58 + Math.min(95, Math.abs(destX - pet.x) * 0.14));
+        const upH = Math.max(24, pet.y - apexY);
+        const downH = Math.max(12, destY - apexY);
+        const tUp = Math.sqrt((2 * upH) / g);
+        const tDown = Math.sqrt((2 * downH) / g);
+        const totalT = Math.max(0.28, tUp + tDown);
+
+        pet.vy = -Math.sqrt(2 * g * upH);
+        pet.vx = Math.max(-440, Math.min(440, (destX - pet.x) / totalT));
+        pet.facing = pet.vx >= 0 ? 1 : -1;
+        pet.grounded = false;
+        pet.currentLedge = null;
+        pet.targetLedgeId = destLedgeId;
+        setPetState('jump', 2.0);
+        triggerSquash(0.84, 1.2);
+        SFX.hop();
+      }
+
+      function chooseNextAutonomousBehavior() {
+        // Check if there's an uneaten treat!
+        if (treats.length > 0) {
+          pet.targetTreat = treats[0];
+          spawnIcon(pet.x, pet.y - 16 * config.scale, 'bang', 0, -32, 0.8);
+          setPetState('chase', 8.0);
+          return;
+        }
+
+        const r = Math.random();
+        if (r < 0.34) {
+          // Walk somewhere along current ledge
+          if (pet.currentLedge) {
+            const margin = 20;
+            const span = Math.max(20, (pet.currentLedge.right - pet.currentLedge.left) - margin * 2);
+            pet.targetX = pet.currentLedge.left + margin + Math.random() * span;
+            pet.facing = pet.targetX >= pet.x ? 1 : -1;
+          }
+          setPetState('walk', 2.4 + Math.random() * 2.8);
+        } else if (r < 0.48 && ledges.length > 1) {
+          // Jump to another card/ledge!
+          if (!pickLedgeJump(true)) {
+            setPetState('idle', 2.0);
+          }
+        } else if (r < 0.60) {
+          // Sit and hum music notes ♪ (Photo 1 left pet homage!)
+          setPetState('hum', 4.5 + Math.random() * 3.0);
+          pet.emoteTimer = 0.4;
+        } else if (r < 0.72) {
+          // Cozy glowing pixel campfire (Photo 1 right pet homage!)
+          setPetState('campfire', 6.0 + Math.random() * 3.5);
+        } else if (r < 0.83) {
+          // Steaming cup of hot cocoa!
+          setPetState('cocoa', 5.0 + Math.random() * 3.0);
+        } else if (r < 0.93) {
+          // Curl up for a cozy nap
+          setPetState('sleep', 6.5 + Math.random() * 4.0);
+          pet.emoteTimer = 0.6;
+        } else if (r < 0.97) {
+          // Rare cute NyamKa.exe micro-glitch!
+          setPetState('glitch', 0.95);
+        } else {
+          // Simple idle look-around
+          setPetState('idle', 2.0 + Math.random() * 2.0);
+        }
+      }
+
+      // Pointer tracking for eye glance & petting
+      const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, active: false };
+      let lastHoverX = 0;
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+
+        if (pet.dragging) {
+          const now = performance.now();
+          const dt = Math.max(0.008, (now - pet.lastPointerT) / 1000);
+          const nx = e.clientX - pet.dragOffsetX;
+          const ny = e.clientY - pet.dragOffsetY;
+          const instVx = (nx - pet.x) / dt;
+          const instVy = (ny - pet.y) / dt;
+          pet.throwVx = pet.throwVx * 0.55 + instVx * 0.45;
+          pet.throwVy = pet.throwVy * 0.55 + instVy * 0.45;
+          pet.x = nx;
+          pet.y = ny;
+          pet.facing = Math.abs(pet.throwVx) > 25 ? (pet.throwVx > 0 ? 1 : -1) : pet.facing;
+          // Pendulum tilt when swung around!
+          pet.tiltV += Math.max(-12, Math.min(12, -pet.throwVx * 0.0045));
+          // Occasional tiny chocolate drop when shaken vigorously
+          if (Math.hypot(pet.throwVx, pet.throwVy) > 780 && Math.random() < 0.14) {
+            spawnCrumb(pet.x + (Math.random() - 0.5) * 14, pet.y - 8, PAL.glaze);
+          }
+          pet.lastPointerX = e.clientX;
+          pet.lastPointerY = e.clientY;
+          pet.lastPointerT = now;
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!pet.dragging) return;
+        pet.dragging = false;
+        hitboxEl.classList.remove('grabbing');
+        pet.vx = Math.max(-780, Math.min(780, pet.throwVx * 0.72));
+        pet.vy = Math.max(-680, Math.min(680, pet.throwVy * 0.72));
+        pet.grounded = false;
+        pet.currentLedge = null;
+        pet.targetLedgeId = null;
+        setPetState('fall', 3.0);
+        triggerSquash(0.88, 1.16);
+      });
+
+      // Double-click anywhere on background/cards to summon Nyamka there!
+      window.addEventListener('dblclick', (e) => {
+        if (e.target.closest('button, .toggle-row, #nyamka-hitbox, [data-newyear-ui], .ny-panel')) return;
+        const clickX = e.clientX;
+        const clickY = e.clientY;
+        // Find nearest ledge under or near the click
+        let bestLedge = ledges[ledges.length - 1];
+        let bestScore = Infinity;
+        for (const l of ledges) {
+          if (clickX >= l.left - 24 && clickX <= l.right + 24) {
+            const d = Math.abs(l.y - clickY);
+            if (d < bestScore) {
+              bestScore = d;
+              bestLedge = l;
+            }
+          }
+        }
+        const destX = Math.max(bestLedge.left + 12, Math.min(bestLedge.right - 12, clickX));
+        spawnIcon(destX, bestLedge.y - 24, 'star', 0, -24, 0.8);
+        if (pet.grounded && pet.currentLedge && pet.currentLedge.id === bestLedge.id) {
+          pet.climbGoal = null;
+          pet.targetX = destX;
+          pet.facing = destX >= pet.x ? 1 : -1;
+          setPetState('walk', 4.5);
+          SFX.chirp();
+        } else {
+          jumpTowardLedge(destX, bestLedge);
+        }
+      });
+
+      // Hitbox interactions (Hover Petting, Click Poke, Drag Grab)
+      const hitboxEl = document.getElementById('nyamka-hitbox');
+      let downAt = 0;
+      let downPos = { x: 0, y: 0 };
+
+      hitboxEl.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        downAt = performance.now();
+        downPos = { x: e.clientX, y: e.clientY };
+
+        pet.dragging = true;
+        pet.grounded = false;
+        pet.currentLedge = null;
+        pet.targetTreat = null;
+        pet.dragOffsetX = e.clientX - pet.x;
+        pet.dragOffsetY = e.clientY - pet.y;
+        pet.throwVx = 0;
+        pet.throwVy = 0;
+        pet.lastPointerX = e.clientX;
+        pet.lastPointerY = e.clientY;
+        pet.lastPointerT = performance.now();
+        hitboxEl.classList.add('grabbing');
+        setPetState('grabbed', 99);
+        triggerSquash(0.9, 1.12);
+        SFX.grab();
+      });
+
+      hitboxEl.addEventListener('pointerup', (e) => {
+        const elapsed = performance.now() - downAt;
+        const moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+        if (elapsed < 220 && moved < 9) {
+          // Treat as a crisp playful click/poke rather than a throw!
+          pet.dragging = false;
+          hitboxEl.classList.remove('grabbing');
+          const now = performance.now();
+          if (now - pet.lastPokeAt < 650) {
+            pet.pokeStreak += 1;
+          } else {
+            pet.pokeStreak = 1;
+          }
+          pet.lastPokeAt = now;
+
+          if (pet.pokeStreak >= 4) {
+            // Easter egg: playful NyamKa.exe glitch!
+            pet.pokeStreak = 0;
+            pet.vx = 0;
+            pet.vy = -190;
+            setPetState('glitch', 1.15);
+            triggerSquash(1.22, 0.8);
+          } else {
+            // Happy mini-hop & chirp!
+            pet.vx = (Math.random() - 0.5) * 90;
+            pet.vy = -270;
+            pet.blepTimer = 1.6;
+            pet.affection = Math.min(100, pet.affection + 3);
+            setPetState('jump', 1.0);
+            triggerSquash(0.82, 1.22);
+            SFX.chirp();
+            spawnIcon(pet.x, pet.y - 16 * config.scale, Math.random() < 0.6 ? 'heart' : 'note', 0, -34, 1.2);
+          }
+        }
+      });
+
+      hitboxEl.addEventListener('pointermove', (e) => {
+        if (pet.dragging) {
+          pet.fallPeakVy = 0;
+          return;
+        }
+        const dx = Math.abs(e.clientX - lastHoverX);
+        lastHoverX = e.clientX;
+        if (dx > 1.5 && dx < 80) {
+          pet.petEnergy += dx;
+          if (pet.petEnergy > 24) {
+            pet.petEnergy = 0;
+            if (pet.state !== 'petted' && pet.grounded) {
+              setPetState('petted', 1.35);
+            } else if (pet.state === 'petted') {
+              pet.stateTimer = Math.max(pet.stateTimer, 1.15);
+            }
+            pet.blepTimer = 1.8;
+            pet.affection = Math.min(100, pet.affection + 2);
+            triggerSquash(1.08, 0.92);
+            spawnIcon(
+              pet.x + (Math.random() - 0.5) * 18,
+              pet.y - 15 * config.scale,
+              'heart',
+              (Math.random() - 0.5) * 20,
+              -30,
+              1.25
+            );
+            const now = performance.now();
+            if (now - pet.lastPetSoundAt > 420) {
+              pet.lastPetSoundAt = now;
+              SFX.purr();
+            }
+          }
+        }
+      });
+
+      // =========================================================================
+      // 8. UPDATE LOOP (Fixed-capped Delta Time Physics + AI)
+      // =========================================================================
+      function updateTreats(dt) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        for (const tr of treats) {
+          if (tr.grounded) {
+            // Keep snapped to its ledge if ledges moved on scroll/resize
+            const l = ledges.find((x) => x.id === tr.ledgeId);
+            if (l) {
+              tr.y = l.y;
+              tr.x = Math.max(l.left + 8, Math.min(l.right - 8, tr.x));
+            } else {
+              tr.grounded = false;
+            }
+            continue;
+          }
+          const prevY = tr.y;
+          tr.vy += 880 * dt;
+          tr.x += tr.vx * dt;
+          tr.y += tr.vy * dt;
+          tr.vx *= 0.985;
+
+          if (tr.x < 20) { tr.x = 20; tr.vx = Math.abs(tr.vx) * 0.5; }
+          if (tr.x > vw - 20) { tr.x = vw - 20; tr.vx = -Math.abs(tr.vx) * 0.5; }
+
+          if (tr.vy >= 0) {
+            for (const l of ledges) {
+              if (tr.x >= l.left && tr.x <= l.right && prevY <= l.y + 4 && tr.y >= l.y) {
+                tr.y = l.y;
+                if (Math.abs(tr.vy) > 130) {
+                  tr.vy = -tr.vy * 0.34;
+                  tr.vx *= 0.65;
+                } else {
+                  tr.vy = 0;
+                  tr.vx = 0;
+                  tr.grounded = true;
+                  tr.ledgeId = l.id;
+                }
+                break;
+              }
+            }
+          }
+
+          if (tr.y > vh - 6) {
+            tr.y = vh - 6;
+            tr.vy = 0;
+            tr.vx = 0;
+            tr.grounded = true;
+            tr.ledgeId = 'floor';
+          }
+        }
+      }
+
+      function updateParticles(dt) {
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life -= dt;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          if (p.gravity) p.vy += p.gravity * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          if (p.kind === 'icon') {
+            p.x += Math.sin(p.life * 6 + p.wobblePhase) * 14 * dt;
+          }
+        }
+      }
+
+      function updatePet(dt) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        pet.animTime += dt;
+
+        // Blinking timer
+        pet.blinkTimer -= dt;
+        if (pet.blinkTimer <= 0) {
+          pet.blinkDur = 0.13;
+          pet.blinkTimer = 2.4 + Math.random() * 3.8;
+        }
+        if (pet.blinkDur > 0) pet.blinkDur -= dt;
+        if (pet.blepTimer > 0) pet.blepTimer -= dt;
+
+        // Elastic squash & stretch spring recovery (holds flat pancake during 'splat'!)
+        const targetSx = pet.state === 'splat' ? 1.12 : 1;
+        const targetSy = pet.state === 'splat' ? 0.88 : 1;
+        const k = 190;
+        const damp = 14;
+        pet.scaleVx += ((targetSx - pet.scaleX) * k - pet.scaleVx * damp) * dt;
+        pet.scaleVy += ((targetSy - pet.scaleY) * k - pet.scaleVy * damp) * dt;
+        pet.scaleX += pet.scaleVx * dt;
+        pet.scaleY += pet.scaleVy * dt;
+
+        // Pendulum tilt spring
+        pet.tiltV += (-pet.tilt * 95 - pet.tiltV * 8.5) * dt;
+        pet.tilt += pet.tiltV * dt;
+        if (!pet.dragging) {
+          pet.tilt *= Math.pow(0.02, dt);
+        }
+
+        // Eye glance toward cursor or treat
+        if (pet.state === 'chase' && pet.targetTreat) {
+          const dx = pet.targetTreat.x - pet.x;
+          pet.eyeDx = Math.abs(dx) > 20 ? (dx * pet.facing > 0 ? 1 : -1) : 0;
+          pet.eyeDy = 0;
+        } else if (pointer.active && pet.state !== 'sleep') {
+          const dx = pointer.x - pet.x;
+          const dy = pointer.y - (pet.y - 8 * config.scale);
+          const dist = Math.hypot(dx, dy);
+          if (dist < 280) {
+            const relX = dx * pet.facing;
+            pet.eyeDx = relX > 36 ? 1 : relX < -36 ? -1 : 0;
+            pet.eyeDy = dy < -45 ? -1 : dy > 45 ? 1 : 0;
+          } else {
+            pet.eyeDx = 0;
+            pet.eyeDy = 0;
+          }
+        }
+
+        if (pet.dragging) {
+          pet.fallPeakVy = 0;
+          return;
+        }
+
+        // Keep synced to current ledge if scrolling/resizing
+        if (pet.grounded && pet.currentLedge) {
+          const refreshed = ledges.find((l) => l.id === pet.currentLedge.id);
+          if (refreshed) {
+            pet.currentLedge = refreshed;
+            pet.y = refreshed.y;
+          } else {
+            pet.grounded = false;
+            pet.currentLedge = null;
+          }
+        }
+
+        // Playful Snowplow reaction: hop nimbly over the snowplow if it approaches on the same surface!
+        if (pet.grounded && !pet.dragging) {
+          const plowStage = document.querySelector('.ny-plow-stage');
+          if (plowStage && !plowStage.classList.contains('is-hidden')) {
+            const plowWrap = plowStage.querySelector('.ny-plow-wrap');
+            if (plowWrap) {
+              const pr = plowWrap.getBoundingClientRect();
+              if (pr.width > 10 && pr.height > 10) {
+                const plowCx = pr.left + pr.width * 0.5;
+                if (Math.abs(pr.bottom - pet.y) < 38 && Math.abs(plowCx - pet.x) < 58) {
+                  pet.grounded = false;
+                  pet.currentLedge = null;
+                  pet.vy = -345;
+                  pet.vx = (pet.x >= plowCx ? 1 : -1) * 58;
+                  pet.facing = pet.vx >= 0 ? 1 : -1;
+                  setPetState('jump', 1.2);
+                  triggerSquash(0.82, 1.22);
+                  spawnIcon(pet.x, pet.y - 16 * config.scale, 'bang', 0, -34, 0.85);
+                }
+              }
+            }
+          }
+        }
+
+        // Interrupt idle states immediately if a treat drops!
+        if (
+          treats.length > 0 &&
+          pet.grounded &&
+          pet.state !== 'chase' &&
+          pet.state !== 'eat' &&
+          pet.state !== 'splat' &&
+          pet.state !== 'petted'
+        ) {
+          pet.targetTreat = treats[0];
+          spawnIcon(pet.x, pet.y - 16 * config.scale, 'bang', 0, -34, 0.85);
+          SFX.chirp();
+          setPetState('chase', 10.0);
+        }
+
+        // State-specific logic
+        pet.stateTimer -= dt;
+
+        if (pet.state === 'walk') {
+          const speed = 78;
+          if (pet.targetX !== null) {
+            const diff = pet.targetX - pet.x;
+            if (Math.abs(diff) < 8) {
+              pet.vx = 0;
+              pet.targetX = null;
+              setPetState('idle', 1.4 + Math.random() * 1.4);
+            } else {
+              pet.facing = diff > 0 ? 1 : -1;
+              pet.vx = pet.facing * speed;
+            }
+          } else {
+            pet.vx = pet.facing * speed;
+          }
+          // Check ledge edge while walking
+          if (pet.currentLedge) {
+            const nearLeft = pet.x <= pet.currentLedge.left + 10 && pet.facing === -1;
+            const nearRight = pet.x >= pet.currentLedge.right - 10 && pet.facing === 1;
+            if (nearLeft || nearRight) {
+              pet.vx = 0;
+              pet.targetX = null;
+              if (!pet.currentLedge.isFloor && Math.random() < 0.55) {
+                // Cute curious edge peek!
+                setPetState('peek', 1.35);
+                spawnIcon(pet.x + pet.facing * 12, pet.y - 15 * config.scale, 'question', 0, -20, 0.9);
+              } else {
+                pet.facing *= -1;
+                setPetState('idle', 0.9);
+              }
+            }
+          }
+        } else if (pet.state === 'peek') {
+          pet.vx = 0;
+          if (pet.stateTimer <= 0) {
+            if (Math.random() < 0.55 && pickLedgeJump(true)) {
+              // Leaped to another ledge or floor!
+            } else {
+              pet.facing *= -1;
+              setPetState('walk', 2.2);
+            }
+          }
+        } else if (pet.state === 'chase') {
+          const tr = treats.find((t) => t === pet.targetTreat) || treats[0];
+          if (!tr) {
+            pet.targetTreat = null;
+            setPetState('idle', 1.5);
+          } else {
+            pet.targetTreat = tr;
+            const dx = tr.x - pet.x;
+            const dy = tr.y - pet.y;
+            pet.facing = dx >= 0 ? 1 : -1;
+
+            if (tr.grounded && Math.abs(dx) < 26 && Math.abs(dy) < 14) {
+              // Arrived at treat! Sit & nibble!
+              pet.vx = 0;
+              setPetState('eat', 2.4);
+              pet.emoteTimer = 0.25;
+            } else if (pet.grounded && tr.grounded && Math.abs(dy) > 20) {
+              // Treat is on another ledge! Climb at most 1 window up per jump!
+              const trLedge = ledges.find((l) => l.id === tr.ledgeId) || ledges[ledges.length - 1];
+              jumpTowardLedge(tr.x, trLedge);
+            } else if (pet.grounded) {
+              pet.vx = pet.facing * 132;
+              // If treat is beyond edge of current ledge, jump!
+              if (
+                pet.currentLedge &&
+                ((pet.x <= pet.currentLedge.left + 8 && dx < -12) ||
+                  (pet.x >= pet.currentLedge.right - 8 && dx > 12))
+              ) {
+                const trLedge = ledges.find((l) => l.id === tr.ledgeId) || ledges[ledges.length - 1];
+                jumpTowardLedge(tr.x, trLedge);
+              }
+            }
+          }
+        } else if (pet.state === 'eat') {
+          pet.vx = 0;
+          pet.emoteTimer -= dt;
+          if (pet.emoteTimer <= 0) {
+            pet.emoteTimer = 0.45;
+            const tr = pet.targetTreat;
+            if (tr) {
+              const crumbCol =
+                tr.type === 'oreo' ? PAL.cookie :
+                tr.type === 'strawberry' ? PAL.strawberry : PAL.glaze;
+              for (let i = 0; i < 3; i++) {
+                spawnCrumb(tr.x, tr.y - 6, crumbCol);
+              }
+              SFX.munch();
+              triggerSquash(1.07, 0.93);
+              tr.bites -= 1;
+              if (tr.bites <= 0) {
+                const idx = treats.indexOf(tr);
+                if (idx >= 0) treats.splice(idx, 1);
+                pet.targetTreat = null;
+                pet.treatsEaten += 1;
+                pet.affection = Math.min(100, pet.affection + 8);
+                pet.blepTimer = 2.0;
+                spawnIcon(pet.x, pet.y - 16 * config.scale, 'heart', 0, -34, 1.4);
+                spawnIcon(pet.x + 12, pet.y - 18 * config.scale, 'note', 8, -28, 1.3);
+                SFX.chirp();
+                setPetState('sit', 2.0);
+              }
+            } else {
+              setPetState('idle', 1.2);
+            }
+          }
+        } else if (pet.state === 'hum') {
+          pet.emoteTimer -= dt;
+          if (pet.emoteTimer <= 0) {
+            pet.emoteTimer = 1.1 + Math.random() * 0.7;
+            spawnIcon(pet.x + (Math.random() - 0.5) * 14, pet.y - 16 * config.scale, 'note', 6, -24, 1.5);
+          }
+        } else if (pet.state === 'sleep') {
+          pet.emoteTimer -= dt;
+          if (pet.emoteTimer <= 0) {
+            pet.emoteTimer = 1.45;
+            spawnIcon(pet.x + pet.facing * 12, pet.y - 12 * config.scale, 'zzz', pet.facing * 8, -18, 1.7);
+          }
+        } else if (pet.state === 'campfire') {
+          pet.emoteTimer -= dt;
+          if (pet.emoteTimer <= 0) {
+            pet.emoteTimer = 0.7 + Math.random() * 0.5;
+            const fireX = pet.x + pet.facing * 10 * config.scale;
+            spawnCrumb(fireX, pet.y - 6, Math.random() < 0.5 ? PAL.fire2 : PAL.fire1);
+          }
+        }
+
+        // Physics integration when airborne OR walking
+        const prevY = pet.y;
+        if (pet.grounded && STATIONARY_STATES.has(pet.state)) {
+          pet.vx = 0;
+        }
+        if (!pet.grounded) {
+          pet.vy += 980 * dt;
+          if (pet.vy > pet.fallPeakVy) pet.fallPeakVy = pet.vy;
+        }
+        pet.x += pet.vx * dt;
+        pet.y += pet.vy * dt;
+
+        // Viewport wall bounces
+        const halfW = 9 * config.scale;
+        if (pet.x < halfW + 6) {
+          pet.x = halfW + 6;
+          pet.vx = Math.abs(pet.vx) * 0.55;
+          pet.facing = 1;
+          if (!pet.grounded) triggerSquash(0.84, 1.15);
+        } else if (pet.x > vw - halfW - 6) {
+          pet.x = vw - halfW - 6;
+          pet.vx = -Math.abs(pet.vx) * 0.55;
+          pet.facing = -1;
+          if (!pet.grounded) triggerSquash(0.84, 1.15);
+        }
+
+        // Airborne ledge landing detection (one-way platforms from above!)
+        if (!pet.grounded) {
+          if (pet.vy > 0 && pet.state === 'jump') {
+            pet.state = 'fall';
+          }
+          if (pet.vy >= 0) {
+            for (const l of ledges) {
+              // If jumping intentionally to a specific target ledge, skip intermediate ledges if still above
+              if (pet.targetLedgeId && l.id !== pet.targetLedgeId && !l.isFloor && pet.y < l.y + 8) {
+                // Allow passing through non-target ledges only if target is below this ledge
+                const targetL = ledges.find((x) => x.id === pet.targetLedgeId);
+                if (targetL && targetL.y > l.y + 10) continue;
+              }
+              if (pet.x >= l.left && pet.x <= l.right && prevY <= l.y + 6 && pet.y >= l.y) {
+                const impactVy = pet.vy;
+                pet.y = l.y;
+                pet.grounded = true;
+                pet.currentLedge = l;
+                pet.targetLedgeId = null;
+
+                // Soft bounce if thrown really hard!
+                if (impactVy > 540) {
+                  pet.grounded = false;
+                  pet.currentLedge = null;
+                  pet.fallPeakVy = Math.max(pet.fallPeakVy, impactVy);
+                  pet.vy = -impactVy * 0.34;
+                  pet.vx *= 0.68;
+                  triggerSquash(1.3, 0.72);
+                  SFX.land();
+                  for (let i = 0; i < 4; i++) spawnCrumb(pet.x, pet.y - 2, PAL.glaze);
+                } else {
+                  const peakFall = Math.max(impactVy, pet.fallPeakVy);
+                  pet.fallPeakVy = 0;
+                  pet.vy = 0;
+                  pet.vx = 0;
+                  SFX.land();
+                  if (peakFall >= 285 && !pet.climbGoal) {
+                    // Squish flat like a chocolate pancake for ~2 seconds on fall!
+                    triggerSquash(1.32, 0.62);
+                    setPetState('splat', 2.0 + Math.random() * 0.5);
+                  } else {
+                    triggerSquash(1.16, 0.85);
+                    if (treats.length > 0) {
+                      setPetState('chase', 8.0);
+                    } else if (pet.climbGoal) {
+                      // Continue step-by-step climb (1 window at a time!)
+                      const goalLedge = ledges.find((x) => x.id === pet.climbGoal.ledgeId);
+                      if (goalLedge && pet.currentLedge && pet.currentLedge.id !== goalLedge.id) {
+                        const gx = pet.climbGoal.x;
+                        pet.climbGoal = null;
+                        setTimeout(() => {
+                          if (pet.grounded && !pet.dragging) {
+                            jumpTowardLedge(gx, goalLedge);
+                          }
+                        }, 260);
+                        setPetState('idle', 0.4);
+                      } else {
+                        pet.climbGoal = null;
+                        setPetState('idle', 1.1 + Math.random() * 1.1);
+                      }
+                    } else {
+                      setPetState('idle', 1.1 + Math.random() * 1.1);
+                    }
+                  }
+                }
+                break;
+              }
+            }
+          }
+
+          // Safety floor catch
+          if (!pet.grounded && pet.y >= vh - 6) {
+            const floorL = ledges[ledges.length - 1];
+            const peakFall = Math.max(pet.vy, pet.fallPeakVy);
+            pet.fallPeakVy = 0;
+            pet.y = vh - 6;
+            pet.vy = 0;
+            pet.vx = 0;
+            pet.grounded = true;
+            pet.currentLedge = floorL;
+            pet.targetLedgeId = null;
+            SFX.land();
+            if (peakFall >= 285) {
+              triggerSquash(1.32, 0.62);
+              setPetState('splat', 2.0 + Math.random() * 0.5);
+            } else {
+              triggerSquash(1.18, 0.84);
+              setPetState('idle', 1.2);
+            }
+          }
+        }
+
+        // Transition when grounded timer finishes
+        if (pet.grounded && pet.stateTimer <= 0 && pet.state !== 'eat') {
+          if (pet.state === 'splat') {
+            // Playful spring-back pop when un-squishing!
+            triggerSquash(0.84, 1.2);
+          }
+          chooseNextAutonomousBehavior();
+        }
+      }
+
+      // =========================================================================
+      // 9. CANVAS RENDERING (Main Stage + 5x Close-Up Loupe)
+      // =========================================================================
+      const stageCanvas = document.getElementById('pet-stage-canvas');
+      const stageCtx = stageCanvas.getContext('2d');
+      const loupeCanvas = document.getElementById('loupe-canvas');
+      const loupeCtx = loupeCanvas.getContext('2d');
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        stageCanvas.width = Math.round(window.innerWidth * dpr);
+        stageCanvas.height = Math.round(window.innerHeight * dpr);
+        stageCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        stageCtx.imageSmoothingEnabled = false;
+        scanLedges();
+      }
+
+      function mapPoseForRenderer() {
+        switch (pet.state) {
+          case 'walk':
+          case 'chase':
+            return Math.abs(pet.vx) > 2 ? 'walk' : 'idle';
+          case 'jump':
+            return 'jump';
+          case 'fall':
+            return 'fall';
+          case 'sit':
+          case 'hum':
+          case 'campfire':
+          case 'cocoa':
+            return 'sit';
+          case 'eat':
+            return 'eat';
+          case 'sleep':
+            return 'sleep';
+          case 'splat':
+            return 'splat';
+          case 'grabbed':
+            return 'grabbed';
+          case 'petted':
+            return 'petted';
+          case 'glitch':
+            return 'glitch';
+          default:
+            return pet.grounded && Math.abs(pet.vx) > 5 ? 'walk' : 'idle';
+        }
+      }
+
+      function renderAll() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const px = config.scale;
+        const darkTheme = document.documentElement.getAttribute('data-theme') !== 'fc-light';
+
+        stageCtx.clearRect(0, 0, vw, vh);
+        stageCtx.imageSmoothingEnabled = false;
+
+        // 1. Draw dropped physics treats
+        for (const tr of treats) {
+          drawPixelProp(
+            stageCtx,
+            Math.round(tr.x - 3 * px),
+            Math.round(tr.y - 5 * px),
+            px,
+            tr.type,
+            pet.animTime
+          );
+        }
+
+        // 2. Draw cozy ground prop beside Nyamka (campfire / cocoa)
+        if (pet.grounded && pet.prop) {
+          const propX =
+            pet.facing === 1
+              ? Math.round(pet.x + 7 * px)
+              : Math.round(pet.x - 13 * px);
+          const propY = Math.round(pet.y - 6 * px);
+          drawPixelProp(stageCtx, propX, propY, px, pet.prop, pet.animTime);
+        }
+
+        // 3. Draw Nyamka with crisp squash/stretch around feet pivot (pet.x, pet.y)
+        const spriteW = 18 * px;
+        const spriteH = 15 * px;
+        const pose = mapPoseForRenderer();
+        const renderState = {
+          facing: pet.facing,
+          pose,
+          animTime: pet.animTime,
+          blink: pet.blinkDur > 0,
+          blep: pet.blepTimer > 0,
+          eyeDx: pet.eyeDx,
+          eyeDy: pet.eyeDy,
+          wagSpeed: pet.state === 'petted' || pet.state === 'eat' || pet.state === 'chase' ? 2.4 : 1.0,
+          velX: pet.vx,
+          velY: pet.vy,
+          darkTheme,
+          newYearHat: pet.newYearHat,
+        };
+
+        stageCtx.save();
+        stageCtx.translate(Math.round(pet.x), Math.round(pet.y));
+        if (Math.abs(pet.tilt) > 0.005) {
+          stageCtx.rotate(Math.max(-0.45, Math.min(0.45, pet.tilt)));
+        }
+        if (config.squash) {
+          stageCtx.scale(pet.scaleX, pet.scaleY);
+        }
+
+        // Subtle crisp ground shadow right on the ledge/floor
+        if (pet.grounded) {
+          stageCtx.fillStyle = darkTheme ? 'rgba(0, 0, 0, 0.34)' : 'rgba(56, 28, 17, 0.16)';
+          const sw = (pose === 'sleep' ? 12 : 10) * px;
+          stageCtx.fillRect(Math.round(-sw / 2), -1, sw, Math.max(2, Math.round(px * 0.6)));
+        }
+
+        drawNyamka(stageCtx, -spriteW / 2, -spriteH, px, renderState);
+        stageCtx.restore();
+
+        // 4. Draw pixel particles & floating icons
+        for (const p of particles) {
+          const alpha = Math.min(1, p.life / (p.maxLife * 0.35));
+          if (p.kind === 'icon') {
+            drawPixelIcon(stageCtx, Math.round(p.x - 1.5 * px), Math.round(p.y - 2 * px), px, p.icon, alpha);
+          } else {
+            stageCtx.save();
+            stageCtx.globalAlpha = alpha;
+            stageCtx.fillStyle = p.color;
+            stageCtx.fillRect(Math.round(p.x), Math.round(p.y), px, px);
+            stageCtx.restore();
+          }
+        }
+
+        // 5. Sync interactive hitbox element over Nyamka
+        const hbW = Math.max(54, 15 * px);
+        const hbH = Math.max(48, 14 * px);
+        hitboxEl.style.width = `${hbW}px`;
+        hitboxEl.style.height = `${hbH}px`;
+        hitboxEl.style.left = `${Math.round(pet.x - hbW / 2)}px`;
+        hitboxEl.style.top = `${Math.round(pet.y - hbH + 4)}px`;
+
+        // 6. Render 4x Close-Up Loupe Inspector Canvas (mirrors live facing!)
+        if (loupeCtx) {
+          loupeCtx.clearRect(0, 0, loupeCanvas.width, loupeCanvas.height);
+          loupeCtx.imageSmoothingEnabled = false;
+          const lpx = 4;
+          drawNyamka(loupeCtx, 12, 11, lpx, renderState);
+        }
+      }
+
+      // =========================================================================
+      // 10. UI CONTROLS & TELEMETRY BINDINGS
+      // =========================================================================
+      const telState = document.getElementById('tel-state');
+      const telSurface = document.getElementById('tel-surface');
+      const telDir = document.getElementById('tel-dir');
+      const telTreats = document.getElementById('tel-treats');
+      const telMood = document.getElementById('telemetry-mood-hearts');
+
+      function updateTelemetry() {
+        if (telState) telState.textContent = STATE_LABELS[pet.state] || pet.state;
+        if (telSurface) {
+          telSurface.textContent = pet.grounded && pet.currentLedge
+            ? pet.currentLedge.name
+            : 'В воздухе';
+        }
+        if (telDir) telDir.textContent = pet.facing === 1 ? 'Вправо →' : '← Влево';
+        if (telTreats) telTreats.textContent = String(pet.treatsEaten);
+        if (telMood) telMood.textContent = `♥ ${Math.round(pet.affection)}%`;
+      }
+
+      // Theme buttons
+      document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const theme = btn.getAttribute('data-set-theme');
+          document.documentElement.setAttribute('data-theme', theme);
+          document.querySelectorAll('[data-set-theme]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      // Action buttons (single random treat button; campfire & cocoa happen autonomously!)
+      document.querySelectorAll('[data-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const act = btn.getAttribute('data-action');
+          if (act === 'treat-random') {
+            dropTreat(Math.random() < 0.5 ? 'strawberry' : 'choco');
+          } else if (act === 'hum') {
+            if (pet.grounded) {
+              setPetState('hum', 7.5);
+              pet.emoteTimer = 0.1;
+              SFX.purr();
+            }
+          } else if (act === 'sleep') {
+            if (pet.grounded) {
+              setPetState('sleep', 10.0);
+              pet.emoteTimer = 0.25;
+            }
+          } else if (act === 'glitch') {
+            setPetState('glitch', 1.25);
+            triggerSquash(1.18, 0.84);
+          } else if (act === 'hop-ledge') {
+            if (!pickLedgeJump(true)) {
+              launchJumpTo(window.innerWidth * 0.5, window.innerHeight - 6, 'floor');
+            }
+          }
+        });
+      });
+
+      // =========================================================================
+      // 11. BOOTSTRAP & MAIN LOOP
+      // =========================================================================
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('scroll', scanLedges, { passive: true });
+
+      // Start Nyamka right on top of the main card's border — instant Obsidian Prism wow moment!
+      if (ledges.length > 1) {
+        const firstCard = ledges[0];
+        pet.x = firstCard.left + (firstCard.right - firstCard.left) * 0.42;
+        pet.y = firstCard.y;
+        pet.grounded = true;
+        pet.currentLedge = firstCard;
+        setPetState('hum', 4.5);
+        pet.emoteTimer = 0.35;
+      } else {
+        pet.x = window.innerWidth * 0.45;
+        pet.y = window.innerHeight - 6;
+        pet.grounded = true;
+        pet.currentLedge = ledges[0];
+        setPetState('idle', 2.0);
+      }
+
+      let lastT = performance.now();
+      let telAcc = 0;
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastT) / 1000);
+        lastT = now;
+
+        updateTreats(dt);
+        updatePet(dt);
+        updateParticles(dt);
+        renderAll();
+
+        telAcc += dt;
+        if (telAcc >= 0.12) {
+          telAcc = 0;
+          updateTelemetry();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+
+      // Expose hook so NewYearMode module toggles Nyamka's Santa hat live!
+      window.__setNyamkaNewYearHat = (enabled) => {
+        pet.newYearHat = Boolean(enabled);
+      };
+    })();
+  </script>
+
+  <!-- Authentic FluffyCore New Year Mode (snow, drifts, snowballs, snowmen, trees, snowplow, garlands) -->
+  <script type="module">
+    import { NewYearMode } from '/newyear-mode.js';
+
+    const toggleBtn = document.getElementById('ny-toggle-btn');
+
+    function syncToggleUi(st) {
+      if (window.__setNyamkaNewYearHat) {
+        window.__setNyamkaNewYearHat(st.enabled);
+      }
+      if (!toggleBtn) return;
+      toggleBtn.classList.toggle('is-active', st.enabled);
+      const label = st.enabled ? 'Выключить новогодний режим' : 'Включить новогодний режим';
+      toggleBtn.setAttribute('data-tooltip', label);
+      toggleBtn.setAttribute('aria-label', label);
+    }
+
+    NewYearMode.init({
+      excludeSelector: '#nyamka-hitbox, .preview-banner, .chip-btn, .theme-btn, .theme-switch, .loupe-wrap, .loupe-canvas-box, .palette-strip, .ny-panel',
+      lang: 'ru',
+      defaultEnabled: true,
+      auto: false,
+    });
+
+    NewYearMode.subscribe(syncToggleUi);
+
+    toggleBtn?.addEventListener('click', () => {
+      NewYearMode.toggle();
+    });
+  </script>
+</body>
+</html>
