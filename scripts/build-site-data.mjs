@@ -851,7 +851,8 @@ const siteData = {
     id: snap.guild.id,
     name: snap.guild.name,
     shortName: 'FluffyCore',
-    description: snap.guild.description,
+    description:
+      'FluffyCore — уютный сервер от своих для своих, для общения с фурри, фембоями и не только! Здесь ты сможешь найти новых друзей, заглянуть на ивенты или просто пообщаться в теплой атмосфере.',
     iconUrl: safeHttpUrl(snap.guild.iconUrl),
     bannerUrl: safeHttpUrl(snap.guild.bannerUrl),
     memberCount: snap.guild.memberCount,

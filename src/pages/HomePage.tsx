@@ -5,7 +5,9 @@ import {
   Copy,
   ExternalLink,
   Film,
+  Heart,
   MessageCircleHeart,
+  Mic,
   Users,
 } from 'lucide-react';
 import type { PageId, SiteData } from '../types';
@@ -45,18 +47,28 @@ export const HomePage: React.FC<Props> = ({ data }) => {
   const features = [
     {
       icon: <Film size={20} />,
-      title: 'Общение, ивенты и знакомства',
-      text: 'Вы почти всегда найдёте собеседника после тяжёлого дня, а иногда мы собираемся на мероприятия и киновечера. Есть и каналы знакомств по возрастным категориям.',
+      title: 'Общение и киновечера',
+      text: 'Вы почти всегда найдете себе собеседника после тяжелого дня, а иногда мы собираемся компанией побольше на различные мероприятия и киновечера!',
     },
     {
       icon: <MessageCircleHeart size={20} />,
-      title: 'Добрая модерация и свобода',
-      text: 'Добрая модерация, которая не замутит за каждый чих и с радостью поможет. Свобода слова, каналы на любые темы и свои правила в голосовых.',
+      title: 'Добрая модерация',
+      text: 'Добрая модерация, которая не замутит вас за каждый чих, а если вам понадобится помощь, то с радостью поможет .˙3',
+    },
+    {
+      icon: <Mic size={20} />,
+      title: 'Свобода слова',
+      text: 'Свобода слова и разные каналы, где вы сможете общаться на любые темы, будь то политика, 18+ и многое другое. А правила в голосовых каналах вы диктуете сами!',
+    },
+    {
+      icon: <Heart size={20} />,
+      title: 'Знакомства по возрасту',
+      text: 'Каналы для знакомств по возрастным категориям, где вы можете искать друзей или отношения и не бояться, что после анкеты вам напишут злые дяди или наоборот -⩊-',
     },
     {
       icon: <Bot size={20} />,
       title: 'Маскот Нямка',
-      text: 'Наш милый маскот Нямка, с которым мы планируем сделать бота: скоро можно будет пообщаться с ним, отправлять анонимные сообщения и многое другое.',
+      text: 'Тебя порадует и наш милый маскот Нямка, с которым мы планируем сделать бота. В скором времени ты сможешь пообщаться с ним, отправить другим участникам анонимные сообщения и много чего другого, хотя пока он еще в разработке...',
     },
   ];
 
@@ -76,13 +88,6 @@ export const HomePage: React.FC<Props> = ({ data }) => {
       >
         <div className="archive-bar">
           <span>Discord // MAIN DATA BASE - {guild.shortName}</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div className="archive-dots">
-              <span className="archive-dot" style={{ background: '#e03e4b' }} />
-              <span className="archive-dot" style={{ background: '#eb933a' }} />
-              <span className="archive-dot" style={{ background: '#38c172' }} />
-            </div>
-          </div>
         </div>
 
         <div className="hero-banner-wrap">
@@ -205,7 +210,37 @@ export const HomePage: React.FC<Props> = ({ data }) => {
       {/* Cozy Server Highlights */}
       <RevealOnScroll delayMs={60} style={{ marginTop: 22 }}>
         <div className="three-col">
-          {features.map((feat) => (
+          {features.slice(0, 3).map((feat) => (
+            <TiltCard key={feat.title} maxDeg={4}>
+              <div className="feature-pill-card" style={{ height: '100%' }}>
+                <div className="feature-pill-icon">{feat.icon}</div>
+                <div>
+                  <div
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontWeight: 700,
+                      fontSize: '1.18rem',
+                    }}
+                  >
+                    {feat.title}
+                  </div>
+                  <p
+                    style={{
+                      margin: '4px 0 0',
+                      fontSize: '1.04rem',
+                      color: 'var(--text-muted)',
+                      lineHeight: 1.52,
+                    }}
+                  >
+                    {feat.text}
+                  </p>
+                </div>
+              </div>
+            </TiltCard>
+          ))}
+        </div>
+        <div className="two-col" style={{ marginTop: 18 }}>
+          {features.slice(3).map((feat) => (
             <TiltCard key={feat.title} maxDeg={4}>
               <div className="feature-pill-card" style={{ height: '100%' }}>
                 <div className="feature-pill-icon">{feat.icon}</div>
