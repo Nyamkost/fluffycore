@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import {
   BarChart3,
   BookOpen,
@@ -19,12 +19,24 @@ import {
 import rawSiteData from './data/siteData.json';
 import type { PageId, SiteData } from './types';
 import { HomePage } from './pages/HomePage';
-import { HierarchyPage } from './pages/HierarchyPage';
-import { RulesPage } from './pages/RulesPage';
-import { DonatePage } from './pages/DonatePage';
-import { PartnersPage } from './pages/PartnersPage';
-import { StatsPage } from './pages/StatsPage';
-import { NyamkaPage } from './pages/NyamkaPage';
+const HierarchyPage = lazy(() =>
+  import('./pages/HierarchyPage').then((m) => ({ default: m.HierarchyPage }))
+);
+const RulesPage = lazy(() =>
+  import('./pages/RulesPage').then((m) => ({ default: m.RulesPage }))
+);
+const DonatePage = lazy(() =>
+  import('./pages/DonatePage').then((m) => ({ default: m.DonatePage }))
+);
+const PartnersPage = lazy(() =>
+  import('./pages/PartnersPage').then((m) => ({ default: m.PartnersPage }))
+);
+const StatsPage = lazy(() =>
+  import('./pages/StatsPage').then((m) => ({ default: m.StatsPage }))
+);
+const NyamkaPage = lazy(() =>
+  import('./pages/NyamkaPage').then((m) => ({ default: m.NyamkaPage }))
+);
 import { InteractiveBackground } from './components/InteractiveBackground';
 import { ChocoDripSvg } from './components/EffectsPrimitives';
 import { NyamkaCompanion } from './components/NyamkaCompanion';
@@ -357,12 +369,29 @@ export default function App() {
         <main className="main-wrap">
           <div key={page} className="page-transition">
             {page === 'home' && <HomePage data={data} onNavigate={navigate} />}
-            {page === 'hierarchy' && <HierarchyPage data={data} />}
-            {page === 'rules' && <RulesPage data={data} />}
-            {page === 'donate' && <DonatePage data={data} />}
-            {page === 'partners' && <PartnersPage data={data} />}
-            {page === 'stats' && <StatsPage data={data} />}
-            {page === 'nyamka' && <NyamkaPage data={data} />}
+            {page !== 'home' && (
+              <Suspense
+                fallback={
+                  <div
+                    style={{
+                      padding: '48px 16px',
+                      textAlign: 'center',
+                      color: 'var(--text-muted)',
+                      fontSize: '1.05rem',
+                    }}
+                  >
+                    Загрузка раздела...
+                  </div>
+                }
+              >
+                {page === 'hierarchy' && <HierarchyPage data={data} />}
+                {page === 'rules' && <RulesPage data={data} />}
+                {page === 'donate' && <DonatePage data={data} />}
+                {page === 'partners' && <PartnersPage data={data} />}
+                {page === 'stats' && <StatsPage data={data} />}
+                {page === 'nyamka' && <NyamkaPage data={data} />}
+              </Suspense>
+            )}
           </div>
         </main>
 
