@@ -42,21 +42,24 @@ jobs:
       - name: Rebuild siteData.json
         run: node scripts/build-site-data.mjs
 
+      - name: Cache Discord images locally
+        run: node scripts/cache-discord-images.mjs
+
       - name: Check for data changes
         id: check
         run: |
-          if [ -n "$(git status --porcelain src/data/siteData.json)" ]; then
+          if [ -n "$(git status --porcelain src/data/siteData.json src/data/messageLeaderboard.json public/discord-cache)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Commit updated siteData.json
+      - name: Commit updated siteData.json and cached images
         if: steps.check.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/siteData.json
+          git add src/data/siteData.json src/data/messageLeaderboard.json public/discord-cache
           git commit -m "chore: auto-sync Discord data"
           git push
 
