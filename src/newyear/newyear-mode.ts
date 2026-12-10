@@ -386,7 +386,7 @@ class NewYearModeController {
           this.emitState();
         }
       );
-      this.physics.reducedMotion = reducedMotion;
+      this.physics.reducedMotion = false;
       this.physics.debugEnabled = isDebugQueryEnabled();
       this.renderer = new NewYearRenderer();
 
