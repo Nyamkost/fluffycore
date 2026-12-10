@@ -5394,8 +5394,11 @@ input:focus-visible,
 
 .stats-bar-nums {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
   line-height: 1.15;
 }
 

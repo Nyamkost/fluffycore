@@ -7,7 +7,6 @@ import {
   Hash,
   MessageSquare,
   Search,
-  TrendingUp,
   Trophy,
   Users,
   X,
@@ -130,7 +129,6 @@ function formatMonthOnlyLabel(point: MonthlyDynamicPoint): string {
 export const StatsPage: React.FC<Props> = ({ data }) => {
   const { guild, stats } = data;
 
-  const [chartMode, setChartMode] = useState<'monthly' | 'cumulative'>('monthly');
   const [hoveredMonthKey, setHoveredMonthKey] = useState<string | null>(null);
 
   const allMonthlyDynamics = messageStats.monthlyDynamics || [];
@@ -288,11 +286,21 @@ export const StatsPage: React.FC<Props> = ({ data }) => {
     const padB = 28;
     const pw = w - padL - padR;
     const ph = h - padT - padB;
-    const maxVal = Math.max(100, ...days.map((d) => d.total));
+    const maxRaw = Math.max(100, ...days.map((d) => d.total));
+    const minRaw = days.length > 0 ? Math.min(...days.map((d) => d.total)) : 0;
+    const useTightScale = dailyPeriod !== 'all' && days.length > 1 && maxRaw > minRaw;
+    const span = maxRaw - minRaw;
+    const minVal = useTightScale
+      ? Math.max(0, Math.floor((minRaw - span * 0.15) / 100) * 100)
+      : 0;
+    const maxVal = useTightScale
+      ? Math.max(minVal + 100, Math.ceil((maxRaw + span * 0.05) / 100) * 100)
+      : maxRaw;
+    const valRange = Math.max(1, maxVal - minVal);
 
     const points = days.map((d, idx) => {
       const x = days.length <= 1 ? padL : padL + (idx / (days.length - 1)) * pw;
-      const y = padT + ph - (d.total / maxVal) * ph;
+      const y = padT + ph - ((d.total - minVal) / valRange) * ph;
       return { ...d, idx, x, y };
     });
 
@@ -350,9 +358,9 @@ export const StatsPage: React.FC<Props> = ({ data }) => {
       }
     }
 
-    const yTicks = [0, Math.round(maxVal / 2), maxVal].map((val) => ({
+    const yTicks = [minVal, Math.round((minVal + maxVal) / 2), maxVal].map((val) => ({
       val,
-      y: padT + ph - (val / maxVal) * ph,
+      y: padT + ph - ((val - minVal) / valRange) * ph,
     }));
 
     return { w, h, padL, padR, padT, padB, pw, ph, maxVal, points, line, area, xTicks, yTicks };
@@ -386,65 +394,6 @@ export const StatsPage: React.FC<Props> = ({ data }) => {
     () => Math.max(1, ...monthlyDynamics.map((m) => m.joined)),
     [monthlyDynamics]
   );
-
-  // Build cumulative joins & leaves curves
-  const cumulativeSeries = useMemo(() => {
-    let runJoined = 0;
-    let runLeft = 0;
-    return monthlyDynamics.map((m) => {
-      runJoined += m.joined;
-      runLeft += m.left;
-      return {
-        ...m,
-        cumJoined: runJoined,
-        cumLeft: runLeft,
-      };
-    });
-  }, [monthlyDynamics]);
-
-  const maxCumulative = useMemo(
-    () => Math.max(1, ...cumulativeSeries.map((c) => Math.max(c.cumJoined, c.cumLeft))),
-    [cumulativeSeries]
-  );
-
-  // SVG coordinates for cumulative dual-line area chart
-  const svgW = 760;
-  const svgH = 215;
-  const padX = 42;
-  const padTop = 26;
-  const padBot = 30;
-  const plotW = svgW - padX * 2;
-  const plotH = svgH - padTop - padBot;
-
-  const curvePoints = cumulativeSeries.map((pt, i) => {
-    const x =
-      cumulativeSeries.length <= 1
-        ? svgW / 2
-        : padX + (i / (cumulativeSeries.length - 1)) * plotW;
-    const yJoined = padTop + plotH - (pt.cumJoined / maxCumulative) * plotH;
-    const yLeft = padTop + plotH - (pt.cumLeft / maxCumulative) * plotH;
-    return { ...pt, x, yJoined, yLeft };
-  });
-
-  const joinedLinePath = curvePoints
-    .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.yJoined.toFixed(1)}`)
-    .join(' ');
-  const joinedAreaPath =
-    curvePoints.length > 0
-      ? `${joinedLinePath} L ${curvePoints[curvePoints.length - 1].x.toFixed(1)} ${(
-          padTop + plotH
-        ).toFixed(1)} L ${curvePoints[0].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} Z`
-      : '';
-
-  const leftLinePath = curvePoints
-    .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.yLeft.toFixed(1)}`)
-    .join(' ');
-  const leftAreaPath =
-    curvePoints.length > 0
-      ? `${leftLinePath} L ${curvePoints[curvePoints.length - 1].x.toFixed(1)} ${(
-          padTop + plotH
-        ).toFixed(1)} L ${curvePoints[0].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} Z`
-      : '';
 
   return (
     <div>
@@ -502,12 +451,8 @@ export const StatsPage: React.FC<Props> = ({ data }) => {
           <div className="stats-panel-head stats-reviews-head">
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                {chartMode === 'monthly' ? <BarChart3 size={17} /> : <TrendingUp size={17} />}
-                <span>
-                  {chartMode === 'monthly'
-                    ? 'Динамика участников по месяцам'
-                    : 'Накопительный рост сообщества'}
-                </span>
+                <BarChart3 size={17} />
+                <span>Динамика участников по месяцам</span>
               </div>
 
               <div ref={yearDropdownRef} className="stats-year-dropdown" data-snow="off">
@@ -552,152 +497,38 @@ export const StatsPage: React.FC<Props> = ({ data }) => {
                 )}
               </div>
             </div>
-
-            <div className="explorer-tabs">
-              <button
-                type="button"
-                className={`explorer-tab ${chartMode === 'monthly' ? 'is-active' : ''}`}
-                onClick={() => {
-                  sound.playClick();
-                  setChartMode('monthly');
-                  NewYearMode.onSubViewSwitch();
-                }}
-              >
-                По месяцам
-              </button>
-              <button
-                type="button"
-                className={`explorer-tab ${chartMode === 'cumulative' ? 'is-active' : ''}`}
-                onClick={() => {
-                  sound.playClick();
-                  setChartMode('cumulative');
-                  NewYearMode.onSubViewSwitch();
-                }}
-              >
-                Общий рост
-              </button>
-            </div>
           </div>
 
           <div className="stats-panel-body">
-            {chartMode === 'monthly' ? (
-              <div className="stats-chart">
-                {cumulativeSeries.map((item) => {
-                  const pct = Math.max(8, Math.round((item.joined / maxMonthlyCount) * 100));
-                  const isHovered = hoveredMonthKey === item.key;
-                  return (
-                    <div
-                      key={item.key}
-                      className={`stats-bar-col ${isHovered ? 'is-hovered' : ''}`}
-                      onMouseEnter={() => {
-                        sound.playHover();
-                        setHoveredMonthKey(item.key);
-                      }}
-                      onMouseLeave={() => setHoveredMonthKey(null)}
-                    >
-                      <div className="stats-bar-nums">
-                        <span className="stats-bar-val">+{item.joined}</span>
-                        <span className="stats-bar-leave">-{item.left}</span>
-                      </div>
-                      <div className="stats-bar-track">
-                        <div
-                          className="stats-bar-fill"
-                          style={{ height: `${pct}%` }}
-                        />
-                      </div>
-                      <span className="stats-bar-label">{item.label}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <div>
-                <div className="stats-cum-legend">
-                  <span className="stats-cum-leg-item">
-                    <span className="stats-cum-dot is-joined" />
-                    <span>Пришло</span>
-                  </span>
-                  <span className="stats-cum-leg-item">
-                    <span className="stats-cum-dot is-left" />
-                    <span>Ушло</span>
-                  </span>
-                </div>
-                <div className="stats-area-wrap">
-                  <svg
-                    viewBox={`0 0 ${svgW} ${svgH}`}
-                    className="stats-area-svg"
-                    role="img"
-                    aria-label="График прихода и ухода участников"
+            <div className="stats-chart">
+              {monthlyDynamics.map((item) => {
+                const pct = Math.max(8, Math.round((item.joined / maxMonthlyCount) * 100));
+                const isHovered = hoveredMonthKey === item.key;
+                return (
+                  <div
+                    key={item.key}
+                    className={`stats-bar-col ${isHovered ? 'is-hovered' : ''}`}
+                    onMouseEnter={() => {
+                      sound.playHover();
+                      setHoveredMonthKey(item.key);
+                    }}
+                    onMouseLeave={() => setHoveredMonthKey(null)}
                   >
-                    <path d={joinedAreaPath} fill="rgba(224, 62, 75, 0.14)" />
-                    <path d={leftAreaPath} fill="rgba(217, 155, 114, 0.16)" />
-                    <path
-                      d={joinedLinePath}
-                      fill="none"
-                      stroke="#E03E4B"
-                      strokeWidth="3.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d={leftLinePath}
-                      fill="none"
-                      stroke="var(--choco-caramel)"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    {curvePoints.map((pt) => {
-                      const hovered = hoveredMonthKey === pt.key;
-                      return (
-                        <g
-                          key={pt.key}
-                          style={{ cursor: 'pointer' }}
-                          onMouseEnter={() => {
-                            sound.playHover();
-                            setHoveredMonthKey(pt.key);
-                          }}
-                          onMouseLeave={() => setHoveredMonthKey(null)}
-                        >
-                          <circle
-                            cx={pt.x}
-                            cy={pt.yJoined}
-                            r={hovered ? 6.5 : 4.5}
-                            fill="#E03E4B"
-                            stroke="var(--surface)"
-                            strokeWidth="2"
-                          />
-                          <circle
-                            cx={pt.x}
-                            cy={pt.yLeft}
-                            r={hovered ? 6.5 : 4.5}
-                            fill="var(--choco-caramel)"
-                            stroke="var(--surface)"
-                            strokeWidth="2"
-                          />
-                          <text
-                            x={pt.x}
-                            y={pt.yJoined - 9}
-                            textAnchor="middle"
-                            className="stats-svg-val"
-                          >
-                            {pt.cumJoined}
-                          </text>
-                          <text
-                            x={pt.x}
-                            y={svgH - 8}
-                            textAnchor="middle"
-                            className="stats-svg-lbl"
-                          >
-                            {pt.label}
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
-                </div>
-              </div>
-            )}
+                    <div className="stats-bar-nums">
+                      <span className="stats-bar-val">+{item.joined}</span>
+                      <span className="stats-bar-leave">-{item.left}</span>
+                    </div>
+                    <div className="stats-bar-track">
+                      <div
+                        className="stats-bar-fill"
+                        style={{ height: `${pct}%` }}
+                      />
+                    </div>
+                    <span className="stats-bar-label">{item.label}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
       </RevealOnScroll>
@@ -790,6 +621,19 @@ export const StatsPage: React.FC<Props> = ({ data }) => {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
+
+                {dailyPeriod !== 'all' &&
+                  dailyChart.points.map((pt) => (
+                    <circle
+                      key={pt.date}
+                      cx={pt.x}
+                      cy={pt.y}
+                      r={3.5}
+                      fill="var(--strawberry)"
+                      stroke="var(--surface)"
+                      strokeWidth="1.5"
+                    />
+                  ))}
 
                 {dailyChart.xTicks.map((xt) => (
                   <text
