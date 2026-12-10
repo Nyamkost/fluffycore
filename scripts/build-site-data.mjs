@@ -623,11 +623,6 @@ const donate = {
     },
     { item: 'Размьют', price: 'от 200 ₽', note: 'В зависимости от срока и причины' },
     { item: 'Разбан / снятие ЧСП', price: 'от 600 ₽', note: 'В зависимости от срока и причины' },
-    {
-      item: 'Бан кого угодно навсегда',
-      price: '5 000 ₽',
-      note: 'Кроме высшей администрации (высшая администрация — 50 000 ₽)',
-    },
   ],
   donors: donorsList,
 };
@@ -679,6 +674,8 @@ const partnerPitchPretty = partnerPitchMsg
   .replace(/```/g, '')
   .replace(/\[⠀\]\([^)]+\)/g, '')
   .replace(/\*\*/g, '')
+  .replace(/~~/g, '')
+  .replace(/[ \t]+$/gm, '')
   .replace(/https?:\/\/discord\.gg\/GnKSBDMGaY/gi, 'https://discord.gg/fluffycore')
   .replace(/discord\.gg\/GnKSBDMGaY/gi, 'discord.gg/fluffycore')
   .trim();

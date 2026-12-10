@@ -1,14 +1,14 @@
 {
-  "syncedAt": "2026-12-10T08:15:51.398Z",
+  "syncedAt": "2026-12-10T09:08:49.1491458Z",
   "guild": {
     "id": "1487930244210888895",
     "name": "FluffyCore | Furry Femboy",
     "shortName": "FluffyCore",
     "description": "FluffyCore - Уютный сервер для общения фурри, фембоев и не только. Здесь вы сможете найти новых друзей, весело провести время на ивентах или просто пообщаться в приятной атмосфере",
-    "iconUrl": "./discord-cache/6aa600bd6157f909.png",
-    "bannerUrl": "./discord-cache/cc749489d9b4336a.png",
-    "memberCount": 1959,
-    "onlineCount": 321,
+    "iconUrl": "https://cdn.discordapp.com/icons/1487930244210888895/a_c0c0c4704ca9940043aea6a74eeb9b1e.png?size=512",
+    "bannerUrl": "https://cdn.discordapp.com/banners/1487930244210888895/161d6106252bad6db055761c4c640db6.png?size=1024",
+    "memberCount": 1962,
+    "onlineCount": 347,
     "boostLevel": 3,
     "boostCount": 26,
     "inviteUrl": "https://discord.gg/fluffycore",
@@ -39,19 +39,19 @@
           "id": "862679235546316820",
           "name": "Li_Shinita",
           "username": "li_shinita",
-          "avatarUrl": "./discord-cache/7db59ddde6064735.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/862679235546316820/03085a52cb8adc97d69fd64b764908e8.png?size=256"
         },
         {
           "id": "1311759611497287731",
           "name": "StallTech",
           "username": "stalltech21",
-          "avatarUrl": "./discord-cache/e426737e2f37cb6c.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1311759611497287731/c0ef06f38987604eec97f37a0b41abfb.png?size=256"
         },
         {
           "id": "711160830829396009",
           "name": "zrexxert",
           "username": "zrexxert",
-          "avatarUrl": "./discord-cache/3576f3e4ba412419.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/711160830829396009/585a299c86303ac115a8ad2106b6ed7a.png?size=256"
         }
       ]
     },
@@ -79,7 +79,7 @@
           "id": "938861565963296898",
           "name": "Alastor",
           "username": "retro_faction",
-          "avatarUrl": "./discord-cache/a1d48f633a5795f3.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/938861565963296898/a_b9e0b2bdaa39ae1186bcfcc51ac9145d.png?size=256"
         },
         {
           "id": "1521903837693349988",
@@ -119,22 +119,34 @@
       "subtitle": "Следящий за персоналом",
       "color": "#601717",
       "fileTag": "STAFF_LEAD.cfg",
-      "description": "Выступает связующим звеном между персоналом и главной администрацией, обеспечивая коммуникацию и выполнение поставленных задач.",
-      "duties": [],
-      "commands": [],
-      "note": null,
+      "description": "Куратор выступает связующим звеном между персоналом и главной администрацией, обеспечивая коммуникацию и выполнение поставленных задач.",
+      "duties": [
+        "Искать и предлагать возможности по развитию сервера.",
+        "Искать людей для персонала.",
+        "Следить за работой, а так же в целом за происходящем в модерации и в другом персонале.",
+        "Рассматривать заявки в персонал, и принимать по ним решения, будь то принятие, или отказ, с обьяснением причин.",
+        "Поддерживать здоровую и дружелюбную атмосферу внутри команды.",
+        "Передавать более глобальные проблемы главной администрации.",
+        "Выполнять работу любого другого члена персонала."
+      ],
+      "commands": [
+        "!бан/разбан (пример: !бан @пинг/айди 1.8., по желанию можно указать время, если бан временный, то !бан @пинг 24мин/ч/д 1.8).",
+        "!разбан - снимает бан с участника.",
+        "/выдатьчсп или /снятьчсп"
+      ],
+      "note": "право банить он имеет только в случае согласования с владельцем, либо же при очень серьезной ситуации. Пример: рейд на сервер, твинки и т.д. В ЧСП же имеет право кинуть по своему решению, но в таком случае рассматривать апелляцию будет уже ГА.",
       "members": [
         {
           "id": "737011753719955536",
           "name": "Miskarisa | Staff Manager",
           "username": "msoricez",
-          "avatarUrl": "./discord-cache/7e37e15eba3c23a9.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/737011753719955536/bcebd88b83a04086fb81e29774ba7d9f.png?size=256"
         },
         {
           "id": "1029477158139211789",
           "name": "Saint-*",
           "username": "seravocado",
-          "avatarUrl": "./discord-cache/54951b42caa9d64d.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1029477158139211789/0b194aa701e3d9dfb2c00d88f58e3fe5.png?size=256"
         }
       ]
     },
@@ -153,14 +165,22 @@
         "Разбор сложных конфликтов, спорных тикетов и рецидивов.",
         "Контроль порядка в чатах, форумах и голосовых каналах."
       ],
-      "commands": [],
+      "commands": [
+        "!мьют - мутит участника (пример: !мьют @пинг 24мин/ч/д 1.8).",
+        "!размьют - снимает мут, пример тот же.",
+        "!пред - выдает предупреждение. При достижении 3 предупреждений человек получает бан на сервере, на 7 дней.",
+        "!карантин - применяется в случае, если участника например взломали, и аккаунт устроил рассылку в чатах, либо же для разбирательств в спорных случаях, где нужно дождаться главной администрации.",
+        "!девушка - выдает роль девушки",
+        "!творец - выдает роль творца",
+        "/выдатьчсп или /снятьчсп - доступна со старшего модератора."
+      ],
       "note": "Доступна команда /выдатьчсп и /снятьчсп.",
       "members": [
         {
           "id": "874584073367064586",
           "name": "🦴 Elias ~",
           "username": "eliaswoof",
-          "avatarUrl": "./discord-cache/5fd0ed810e1ee897.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/874584073367064586/d54e1595cdf72556b776bf6c95eea41c.png?size=256"
         }
       ]
     },
@@ -173,40 +193,54 @@
       "subtitle": "Основа порядка на сервере",
       "color": "#5b3dff",
       "fileTag": "MOD_CORE.bin",
-      "description": "Следит за соблюдением правил в чате и в голосовых каналах, реагируя на нарушения и удаляя нежелательный контент. Помогает участникам разобраться в спорных ситуациях и рассматривает жалобы.",
-      "duties": [],
-      "commands": [],
+      "description": "Следит за соблюдением правил в чате и в голосовых каналах, реагируя на нарушения удаляя нежелательный контент. Помогает участникам разобраться в спорных ситуациях, а так же рассматривает жалобы. От работы модерации напрямую зависит атмосфера на сервере.",
+      "duties": [
+        "Следить за соблюдением правил в чатах/форумах и голосовых каналов. А в случае нарушения выносить адекватное наказания, исходя из правил.",
+        "Следить чтоб форумы и чаты выполняли свою задумку, фильтруя там контент.",
+        "Рассматривает жалобы.",
+        "Помогать участникам в спорных ситуациях и отвечать на вопросы.",
+        "Рассматривает анкеты для вступления на сервер.",
+        "Знать правила сервера."
+      ],
+      "commands": [
+        "!мьют - мутит участника (пример: !мьют @пинг 24мин/ч/д 1.8).",
+        "!размьют - снимает мут, пример тот же.",
+        "!пред - выдает предупреждение. При достижении 3 предупреждений человек получает бан на сервере, на 7 дней.",
+        "!карантин - применяется в случае, если участника например взломали, и аккаунт устроил рассылку в чатах, либо же для разбирательств в спорных случаях, где нужно дождаться главной администрации.",
+        "!девушка - выдает роль девушки",
+        "!творец - выдает роль творца"
+      ],
       "note": null,
       "members": [
         {
           "id": "770965128518434846",
           "name": "-_RAYMAN_-",
           "username": "rayman6162",
-          "avatarUrl": "./discord-cache/1aa817172a8dd820.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/770965128518434846/48476792320086bafdd80cfbd7be54c2.png?size=256"
         },
         {
           "id": "1014870833988128889",
           "name": "!тульский пряник~",
           "username": "foinida",
-          "avatarUrl": "./discord-cache/b711f3ee672adbea.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1014870833988128889/32079dec988eea94f7224787125ce2bb.png?size=256"
         },
         {
           "id": "1278589060390322188",
           "name": "Bодичка",
           "username": "h2os1s",
-          "avatarUrl": "./discord-cache/73784733a9037b67.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1278589060390322188/4ddcd781972914b906f21e31a6a6b324.png?size=256"
         },
         {
           "id": "1242482257713959013",
           "name": "Gats",
           "username": "ponw355345435",
-          "avatarUrl": "./discord-cache/3a1e08edda1ec562.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1242482257713959013/12f9680554f4880b20dad718fc8d384b.png?size=256"
         },
         {
           "id": "1439233540297326726",
           "name": "SCP-1548 «THE HATEFUL STAR»",
           "username": "vipches17162",
-          "avatarUrl": "./discord-cache/be5685149e50367f.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1439233540297326726/bfbd3efc8b260abb46cf369a1302542d.png?size=256"
         }
       ]
     },
@@ -234,7 +268,7 @@
           "id": "1354108860205367346",
           "name": "rapyncel",
           "username": "bruh122312312",
-          "avatarUrl": "./discord-cache/e40009919d370236.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1354108860205367346/3ee75453ce5e346c4ebd885ff1909e76.png?size=256"
         }
       ]
     },
@@ -247,8 +281,12 @@
       "subtitle": "Душа развлекательной части сервера",
       "color": "#86194b",
       "fileTag": "EVENTS_FUN.exe",
-      "description": "Создаёт атмосферу веселья, организует конкурсы, игры и мероприятия, помогая участникам проводить время вместе.",
-      "duties": [],
+      "description": "Создаёт атмосферу веселья, организует конкурсы, игры и мероприятия, помогая участникам не просто сидеть в чате, а проводить время вместе.",
+      "duties": [
+        "Регулярно проводить мероприятия/ивенты/просмотры фильмов.",
+        "Готовиться к ивентам заранее.",
+        "Помогать другим ивентологом в подготовке и проведении (по ПСЖ)."
+      ],
       "commands": [
         "Организация и проведение ивентов, киновечеров и конкурсов"
       ],
@@ -258,13 +296,13 @@
           "id": "1242482257713959013",
           "name": "Gats",
           "username": "ponw355345435",
-          "avatarUrl": "./discord-cache/3a1e08edda1ec562.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1242482257713959013/12f9680554f4880b20dad718fc8d384b.png?size=256"
         },
         {
           "id": "563905006143799336",
           "name": "Kat",
           "username": "dreams7934",
-          "avatarUrl": "./discord-cache/00501ec191cd293a.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/563905006143799336/45807a8413c8049c299842f109497f61.png?size=256"
         }
       ]
     },
@@ -292,7 +330,7 @@
           "id": "1576232446800699444",
           "name": "slup1kk",
           "username": "slup1kkk",
-          "avatarUrl": "./discord-cache/89da7c7dfdfba346.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1576232446800699444/de449f622bfcaf3da6d421ebd29f5886.png?size=256"
         }
       ]
     },
@@ -320,25 +358,25 @@
           "id": "1191324214024745001",
           "name": "///w///",
           "username": "fastdropx",
-          "avatarUrl": "./discord-cache/309e884d68d406fe.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1191324214024745001/67ce6e0ea3c6442adcd5d440dd780c9e.png?size=256"
         },
         {
           "id": "703129488170549258",
           "name": "Alexnitro777",
           "username": "alexn1tro777",
-          "avatarUrl": "./discord-cache/4b1f19ccac723f4a.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/703129488170549258/76706b4ef8f68ec31ae3aa83caa60d5b.png?size=256"
         },
         {
           "id": "608284163161718805",
           "name": "𝙵𝟺𝚗𝚊𝚝𝟷𝚌",
           "username": "fanaticexplorer",
-          "avatarUrl": "./discord-cache/c671078c7b20ab8c.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/608284163161718805/2f5ad2dfa00a775e057b4c8fd9a0b9d4.png?size=256"
         },
         {
           "id": "1029477158139211789",
           "name": "Saint-*",
           "username": "seravocado",
-          "avatarUrl": "./discord-cache/54951b42caa9d64d.png"
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1029477158139211789/0b194aa701e3d9dfb2c00d88f58e3fe5.png?size=256"
         }
       ]
     }
@@ -577,8 +615,8 @@
       }
     ],
     "appeals": {
-      "title": "Подать апелляцию",
-      "description": ""
+      "title": "🔓 Подать апелляцию",
+      "description": "Если ты считаешь, что был добавлен в чёрный список по ошибке —\nты можешь подать апелляцию. Команда модерации рассмотрит её вручную.\n\n🖤 Апелляции рассматриваются живой администрацией, а не ботом.\nЧем подробнее и спокойнее ты опишешь ситуацию — тем выше шансы."
     }
   },
   "guide": {
@@ -752,12 +790,12 @@
       }
     ],
     "verification": {
-      "title": "Добро пожаловать!",
-      "description": ""
+      "title": "➕ Добро пожаловать!",
+      "description": "Чтобы получить доступ к серверу, заполни короткую анкету ниже.\nЭто займёт несколько минут — и поможет нам узнать, кто к нам пришёл.\n\n🖤 Все анкеты проверяет живая администрация, а не бот.\nЧем подробнее и честнее ответы — тем быстрее одобрение."
     },
     "tickets": {
       "title": "Тикеты",
-      "description": ""
+      "description": "** Жалоба** ```Выберите этот вариант, если хотите подать жалобу на человека.```\n **Запрос роли/Вопрос**```Выберите этот вариант, если хотите получить роль, которая недоступна для получения в адаптации (каналы и роли, под баннером сервера)/если у вас есть какие либо вопросы по поводу сервера.```"
     }
   },
   "donate": {
@@ -797,18 +835,13 @@
         "item": "Разбан / снятие ЧСП",
         "price": "от 600 ₽",
         "note": "В зависимости от срока и причины"
-      },
-      {
-        "item": "Бан кого угодно навсегда",
-        "price": "5 000 ₽",
-        "note": "Кроме высшей администрации (высшая администрация — 50 000 ₽)"
       }
     ],
     "donors": [
       {
         "id": "321311168859865088",
         "name": ".bery231.",
-        "avatarUrl": "./discord-cache/0d2dab0c06c262f6.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/321311168859865088/a_4b054c6290daf5c20a804fe430cc4052.png?size=256",
         "totalRub": 3000,
         "totalUsd": 0,
         "totalLabel": "3 000 ₽"
@@ -816,7 +849,7 @@
       {
         "id": "938861565963296898",
         "name": "Alastor",
-        "avatarUrl": "./discord-cache/a1d48f633a5795f3.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/938861565963296898/a_b9e0b2bdaa39ae1186bcfcc51ac9145d.png?size=256",
         "totalRub": 3000,
         "totalUsd": 0,
         "totalLabel": "3 000 ₽"
@@ -824,7 +857,7 @@
       {
         "id": "874584073367064586",
         "name": "🦴 Elias ~",
-        "avatarUrl": "./discord-cache/5fd0ed810e1ee897.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/874584073367064586/d54e1595cdf72556b776bf6c95eea41c.png?size=256",
         "totalRub": 2003,
         "totalUsd": 0,
         "totalLabel": "2 003 ₽"
@@ -832,7 +865,7 @@
       {
         "id": "1100418121417883658",
         "name": "Rin",
-        "avatarUrl": "./discord-cache/d2d926b5b2c978b6.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1100418121417883658/04381cc48f35f7bc92f1c03d4d0c4e06.png?size=256",
         "totalRub": 1000,
         "totalUsd": 0,
         "totalLabel": "1 000 ₽"
@@ -840,7 +873,7 @@
       {
         "id": "784490149568446474",
         "name": "𝒦ℴ𝓁𝓎𝒶",
-        "avatarUrl": "./discord-cache/5db81de978cd87fb.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/784490149568446474/00a846333ef6eadc49e3ddf5cd97d9fe.png?size=256",
         "totalRub": 844,
         "totalUsd": 0,
         "totalLabel": "844 ₽"
@@ -848,7 +881,7 @@
       {
         "id": "1543628791153295420",
         "name": "Kai:3",
-        "avatarUrl": "./discord-cache/cc4b9c1f10ae2113.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1543628791153295420/27431c081525c6301667a2d62248e298.png?size=256",
         "totalRub": 800,
         "totalUsd": 0,
         "totalLabel": "800 ₽"
@@ -856,7 +889,7 @@
       {
         "id": "1146213504546766978",
         "name": "🎀[[WAWA]]ITAMI痛🎀",
-        "avatarUrl": "./discord-cache/7908415fef9d844a.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1146213504546766978/376c3b4646b1502cc1d9d63f1626cb6f.png?size=256",
         "totalRub": 800,
         "totalUsd": 0,
         "totalLabel": "800 ₽"
@@ -864,7 +897,7 @@
       {
         "id": "1547801811992182806",
         "name": "meteorit",
-        "avatarUrl": "./discord-cache/e32cfe513c354161.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1547801811992182806/eae226c5d9990fa9d08205e35ec15c69.png?size=256",
         "totalRub": 800,
         "totalUsd": 0,
         "totalLabel": "800 ₽"
@@ -872,7 +905,7 @@
       {
         "id": "764246099883720754",
         "name": "[[WaWa]] Pedro",
-        "avatarUrl": "./discord-cache/b65fa27251127e52.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/764246099883720754/6919b624ab6ec1971c7a9c14059b0f85.png?size=256",
         "totalRub": 700,
         "totalUsd": 0,
         "totalLabel": "700 ₽"
@@ -880,7 +913,7 @@
       {
         "id": "770965128518434846",
         "name": "-_RAYMAN_-",
-        "avatarUrl": "./discord-cache/1aa817172a8dd820.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/770965128518434846/48476792320086bafdd80cfbd7be54c2.png?size=256",
         "totalRub": 589,
         "totalUsd": 0,
         "totalLabel": "589 ₽"
@@ -888,7 +921,7 @@
       {
         "id": "818835793274994718",
         "name": "kittykitty",
-        "avatarUrl": "./discord-cache/7af6db5ffc08f70d.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/818835793274994718/169a01989ff21cbe4855a3d96386fab9.png?size=256",
         "totalRub": 400,
         "totalUsd": 0,
         "totalLabel": "400 ₽"
@@ -896,7 +929,7 @@
       {
         "id": "715279842731622551",
         "name": "aimlord",
-        "avatarUrl": "./discord-cache/4bcdc297934f6d6e.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/715279842731622551/2aa0bf69c2f74d64249ae7fc629fdffb.png?size=256",
         "totalRub": 100,
         "totalUsd": 0,
         "totalLabel": "100 ₽"
@@ -912,7 +945,7 @@
       {
         "id": "563905006143799336",
         "name": "Kat",
-        "avatarUrl": "./discord-cache/00501ec191cd293a.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/563905006143799336/45807a8413c8049c299842f109497f61.png?size=256",
         "totalRub": 50,
         "totalUsd": 0,
         "totalLabel": "50 ₽"
@@ -920,7 +953,7 @@
       {
         "id": "1005370605228523540",
         "name": "пирожок",
-        "avatarUrl": "./discord-cache/ee0b3486154697e9.png",
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1005370605228523540/652fb3389291ec330c794d77f38cd96d.png?size=256",
         "totalRub": 22,
         "totalUsd": 0,
         "totalLabel": "22 ₽"
@@ -934,10 +967,10 @@
         "code": "y2PAmxUsHt",
         "name": "FurryTopia",
         "inviteUrl": "https://discord.gg/y2PAmxUsHt",
-        "iconUrl": "./discord-cache/d12e2af9e9d2f3f0.png",
-        "bannerUrl": "./discord-cache/24ee7df0f9fa611c.png",
-        "memberCount": 1481,
-        "onlineCount": 145,
+        "iconUrl": "https://cdn.discordapp.com/icons/1277627415035646076/1b57a36bb421e142ec56ea56b7f14796.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/1277627415035646076/dba4a774e4357f492f0bb90c51c96cca.png?size=1024",
+        "memberCount": 1482,
+        "onlineCount": 283,
         "description": "Простой сервер по фуррям, кто хочет тот заходит, никого не заставляем :3",
         "index": 0
       },
@@ -946,10 +979,10 @@
         "code": "ghEa4QyxK2",
         "name": "FurrSquad",
         "inviteUrl": "https://discord.gg/ghEa4QyxK2",
-        "iconUrl": "./discord-cache/1f7d4710d521002e.png",
-        "bannerUrl": "./discord-cache/00bacd17ded96063.png",
+        "iconUrl": "https://cdn.discordapp.com/icons/1320867902651498529/72888d7a4bb46f949b90d20b5b98f741.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/1320867902651498529/a_816df63669e98264b05d4b02d6e19948.png?size=1024",
         "memberCount": 252,
-        "onlineCount": 47,
+        "onlineCount": 87,
         "description": "Фурри, Общение, Находка друзей, YouTube",
         "index": 1
       },
@@ -958,10 +991,10 @@
         "code": "fluffyplace",
         "name": "Пушистое Место 🎄",
         "inviteUrl": "https://discord.gg/fluffyplace",
-        "iconUrl": "./discord-cache/e5f1b359302f7150.png",
-        "bannerUrl": "./discord-cache/ae32501f7cbd9134.png",
-        "memberCount": 7616,
-        "onlineCount": 1331,
+        "iconUrl": "https://cdn.discordapp.com/icons/1145481614856556706/5b8093376150570b2a1cb33bd6861992.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/1145481614856556706/48152538799fd544ae894c6e65acf442.png?size=1024",
+        "memberCount": 7613,
+        "onlineCount": 2623,
         "description": "Доброго времени суток друзья! Любите жаловать \"Пушистое Место\". Добрый и позитивный сервер для общения между фуррятами и не только!",
         "index": 2
       },
@@ -970,10 +1003,10 @@
         "code": "678hCfBrQm",
         "name": "FURRDEV IMPERIUM STUDIO",
         "inviteUrl": "https://discord.gg/678hCfBrQm",
-        "iconUrl": "./discord-cache/8293892863b871f4.png",
+        "iconUrl": "https://cdn.discordapp.com/icons/1391794822846873724/68aecfa4af69971856a39eceb5e8151c.png?size=256",
         "bannerUrl": null,
-        "memberCount": 265,
-        "onlineCount": 45,
+        "memberCount": 267,
+        "onlineCount": 91,
         "description": "FURRDEV IMPERIUM Сервер создан для фурри и разработчиков игр, а также для творческих личностей.",
         "index": 3
       },
@@ -982,10 +1015,10 @@
         "code": "hWFrpAKbfN",
         "name": "❄️ Immortal Furry ❄️",
         "inviteUrl": "https://discord.gg/hWFrpAKbfN",
-        "iconUrl": "./discord-cache/f61f8acdc3cec9e2.png",
-        "bannerUrl": "./discord-cache/b26c28815b94653c.png",
-        "memberCount": 149,
-        "onlineCount": 32,
+        "iconUrl": "https://cdn.discordapp.com/icons/833381161950642206/5b98640ac275b2654b09dee28929e984.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/833381161950642206/1e51fcf01ca48c4c8a1c2b3b9d02941d.png?size=1024",
+        "memberCount": 150,
+        "onlineCount": 64,
         "description": "🌟 Приглашаем вас на сервер 𝐈𝐦𝐦𝐨𝐫𝐭𝐚𝐥 𝐅𝐮𝐫𝐫𝐲, это будет супер. ⭐ Фокус на общении.",
         "index": 4
       },
@@ -994,10 +1027,10 @@
         "code": "EBgVxb5Gyq",
         "name": "МойФурриСервер [МФС]",
         "inviteUrl": "https://discord.gg/EBgVxb5Gyq",
-        "iconUrl": "./discord-cache/884cd736795c2c08.png",
-        "bannerUrl": "./discord-cache/1d763a65ca11729c.png",
-        "memberCount": 2609,
-        "onlineCount": 411,
+        "iconUrl": "https://cdn.discordapp.com/icons/1224205787975520276/d57930035972f2360eb979c9f2098fac.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/1224205787975520276/e2d659378225dbc077dbc4101e93ae13.png?size=1024",
+        "memberCount": 2611,
+        "onlineCount": 899,
         "description": "мили фурри фембой сервер, мяу <3",
         "index": 5
       },
@@ -1006,10 +1039,10 @@
         "code": "KAagfybUqY",
         "name": "❄️ [OEM]",
         "inviteUrl": "https://discord.gg/KAagfybUqY",
-        "iconUrl": "./discord-cache/fd426dd906c4a773.png",
-        "bannerUrl": "./discord-cache/f5a9d922811aaba2.png",
-        "memberCount": 508,
-        "onlineCount": 95,
+        "iconUrl": "https://cdn.discordapp.com/icons/1508434053714677870/a_2285c05d1034ed9f9970a972828bd1a5.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/1508434053714677870/a2b8f3411c98190ef6f322689490b053.png?size=1024",
+        "memberCount": 504,
+        "onlineCount": 187,
         "description": "[ ☆ OEM — Original Ears Movement 🐾🐾 ] — Небольшой, но очень ламповый фурри-сервер без токсичности.",
         "index": 6
       },
@@ -1018,10 +1051,10 @@
         "code": "Tpfneswreh",
         "name": "Библиотека Пушистиков",
         "inviteUrl": "https://discord.gg/Tpfneswreh",
-        "iconUrl": "./discord-cache/bb14adf598f8f54d.png",
-        "bannerUrl": "./discord-cache/a122306e48dfda30.png",
-        "memberCount": 273,
-        "onlineCount": 51,
+        "iconUrl": "https://cdn.discordapp.com/icons/1452954629821169799/aec63b173d25741da53d2408074387e3.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/1452954629821169799/a579b7a756f69a4b2de0b06c0920ae28.png?size=1024",
+        "memberCount": 274,
+        "onlineCount": 83,
         "description": "Добро пожаловать в нашу библиотеку, путник! Здесь вы сможете найти желаемую вами книгу, приятно выпить чаю или кофе, а так же уютно провести свой вечер! Не забудьте отметиться на ресепшене!",
         "index": 7
       },
@@ -1030,10 +1063,10 @@
         "code": "EgBqPCSXAA",
         "name": "🐲 › Horizon Paws",
         "inviteUrl": "https://discord.gg/EgBqPCSXAA",
-        "iconUrl": "./discord-cache/361c0093823de9d7.png",
-        "bannerUrl": "./discord-cache/555f5eaef74c797d.png",
+        "iconUrl": "https://cdn.discordapp.com/icons/1409204596747927685/8efa343ef953f593837275030c19d68c.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/1409204596747927685/38f2cf994048b888cebeac84afeb447f.png?size=1024",
         "memberCount": 799,
-        "onlineCount": 168,
+        "onlineCount": 301,
         "description": "Horizon Paws — это фурри-сервер для тех кто хочет не просто общаться, а участвовать в живых событиях и чилить вместе с нами!",
         "index": 8
       },
@@ -1042,10 +1075,10 @@
         "code": "WtqcPbuUbP",
         "name": "Миклагард",
         "inviteUrl": "https://discord.gg/WtqcPbuUbP",
-        "iconUrl": "./discord-cache/f73f8adaf80f8af7.png",
-        "bannerUrl": "./discord-cache/e2f6dcda7c2551d1.png",
-        "memberCount": 942,
-        "onlineCount": 140,
+        "iconUrl": "https://cdn.discordapp.com/icons/1244666453362475099/263f1dfb99520c71fe5037db148728d9.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/1244666453362475099/a_62342aa8576bf76068ebeaf1bb17cdb9.png?size=1024",
+        "memberCount": 943,
+        "onlineCount": 266,
         "description": "ДВА ГОДА В ДЕЛЕ!!! Приветствую, путник! Хочу пригласить тебя на наш сервер по тематике фурри. Мы рады приветствовать каждого новичка, который зайдёт на сервер. У НАС ТЫ НАЙДЁШЬ:",
         "index": 9
       },
@@ -1054,10 +1087,10 @@
         "code": "evilpony",
         "name": "Enemyship is Magic",
         "inviteUrl": "https://discord.gg/evilpony",
-        "iconUrl": "./discord-cache/6415c54e446ff0f8.png",
-        "bannerUrl": "./discord-cache/b1c9532b77740009.png",
-        "memberCount": 2722,
-        "onlineCount": 186,
+        "iconUrl": "https://cdn.discordapp.com/icons/858491452261793812/4da2b92a5c522d702b5577c4f463be3c.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/858491452261793812/c2ce8d4f1fce7eff5ce90058febe8cd4.png?size=1024",
+        "memberCount": 2724,
+        "onlineCount": 326,
         "description": "Сервер без милоты и хорнявости 🐦Официальный дискорд сервер Diablo 2 Underworld - Vengeance of Alysrazor",
         "index": 10
       },
@@ -1066,10 +1099,10 @@
         "code": "z6UbM2sjSn",
         "name": "Дом Пушистиков",
         "inviteUrl": "https://discord.gg/z6UbM2sjSn",
-        "iconUrl": "./discord-cache/fc4d8482d561f6be.png",
+        "iconUrl": "https://cdn.discordapp.com/icons/1363181535049683338/2a3225625bd0f606fcb623033a5b72ae.png?size=256",
         "bannerUrl": null,
         "memberCount": 583,
-        "onlineCount": 98,
+        "onlineCount": 203,
         "description": "Дом пушистиков - это уютное и милое место для каждого человека! Мы всем рады и всегда готовы с обнимашками принять вас к нам >:3",
         "index": 11
       },
@@ -1078,10 +1111,10 @@
         "code": "lapki",
         "name": "✨КиберЛапки🎮",
         "inviteUrl": "https://discord.gg/lapki",
-        "iconUrl": "./discord-cache/66cda39f9d249200.png",
-        "bannerUrl": "./discord-cache/63bdc5fdf80c0b75.png",
-        "memberCount": 2609,
-        "onlineCount": 288,
+        "iconUrl": "https://cdn.discordapp.com/icons/1125728206129995816/a_e39f595f28a74e9b75ad19f5bdbcd9bb.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/1125728206129995816/a_06589263e6eac128c2d84b038fed8c06.png?size=1024",
+        "memberCount": 2606,
+        "onlineCount": 773,
         "description": "Любители котиков и общения, этот сервер для вас!",
         "index": 12
       },
@@ -1090,11 +1123,11 @@
         "code": "thefluffnetwork",
         "name": "🐾THE FLUFF NETWORK 🦊",
         "inviteUrl": "https://discord.gg/thefluffnetwork",
-        "iconUrl": "./discord-cache/c027bb020aace2f9.png",
-        "bannerUrl": "./discord-cache/8d33c4e33e032d5f.png",
-        "memberCount": 2862,
-        "onlineCount": 699,
-        "description": "🐾 The Fluff Network 🦊 — уютное фурри (furry) комьюнити, где мы собираемся в VRChat, устраиваем весёлые ивенты, тематические вечеринки и незабываемые встречи! Здесь всегда найдётся компания для приключений и тёплого общения.",
+        "iconUrl": "https://cdn.discordapp.com/icons/1307640155489832970/b44e82a5d81d0c60bc2c224f5f67a982.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/1307640155489832970/09ed27ddd75847036b4f9572a44a2b44.png?size=1024",
+        "memberCount": 2869,
+        "onlineCount": 1283,
+        "description": "🐾 The Fluff Network 🦊 — уютное фурри (furry) комьюнити, где мы собираемся в VRChat, устраиваем весёлые ивенты, тематические вечеринки и незабываемые встречи! Здесь всегда найдётся компания для приключений и тёплого общения. (Banner and Avatar by @hyilpi )",
         "index": 13
       },
       {
@@ -1102,10 +1135,10 @@
         "code": "UaHBWHWWfa",
         "name": "Furry Fandom",
         "inviteUrl": "https://discord.gg/UaHBWHWWfa",
-        "iconUrl": "./discord-cache/5036ca6ea1dbdab6.png",
-        "bannerUrl": "./discord-cache/62969e8a8e9209d8.png",
-        "memberCount": 6165,
-        "onlineCount": 827,
+        "iconUrl": "https://cdn.discordapp.com/icons/1061949638283907152/a_cba8671a174492008e3d33ab52584b68.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/1061949638283907152/72bafb8215c28ebacabef6844581edf1.png?size=1024",
+        "memberCount": 6166,
+        "onlineCount": 1566,
         "description": "Пушистики, фурри, сосаться.",
         "index": 14
       },
@@ -1114,10 +1147,10 @@
         "code": "CsQdVBtF7Q",
         "name": "❄RoofTop",
         "inviteUrl": "https://discord.gg/CsQdVBtF7Q",
-        "iconUrl": "./discord-cache/81b5a75ce44fadad.png",
+        "iconUrl": "https://cdn.discordapp.com/icons/1559090930974461975/f08172db930cb9f97e1c1999a85a9207.png?size=256",
         "bannerUrl": null,
-        "memberCount": 116,
-        "onlineCount": 42,
+        "memberCount": 115,
+        "onlineCount": 59,
         "description": "RoofTop - небольшой фурри сервер с уютной атмосферой.",
         "index": 15
       },
@@ -1126,10 +1159,10 @@
         "code": "furryfemboy",
         "name": "Femboy Party | Femboy Tag | Furry 🌸",
         "inviteUrl": "https://discord.gg/furryfemboy",
-        "iconUrl": "./discord-cache/89bc1baf02452a65.png",
-        "bannerUrl": "./discord-cache/1ab806fa435f5d3c.png",
-        "memberCount": 21649,
-        "onlineCount": 3145,
+        "iconUrl": "https://cdn.discordapp.com/icons/1386381286754746439/0f6fe39b62bb99b2acfddd5eaa81805a.png?size=256",
+        "bannerUrl": "https://cdn.discordapp.com/banners/1386381286754746439/84967d0724a720be85aa5d547e56c793.png?size=1024",
+        "memberCount": 21648,
+        "onlineCount": 6904,
         "description": "Уютное и дружелюбно место чтобы, найти новых друзей и хорошо провести время. Мы тебя ждем!",
         "index": 16
       }
@@ -1139,8 +1172,8 @@
       "Если нам что-то не понравится, мы оставляем за собой право отказать в партнёрстве.",
       "За заключением партнёрки обращайтесь к владельцу сервера."
     ],
-    "pitchRaw": "-# Вот ты и попался >:3\n☢️  **FluffyCore | Furry Femboy** ✦\nУютный сервер для общения фурри, фембоев и не только! Здесь вы сможете найти новых друзей, весело провести время на ивентах или просто пообщаться в приятной атмосфере  <𝟑\n\n**Почему же стоит зайти к нам на сервер?**                                                                                                                                    \n```ansi\n\u001b[2;33m❯❯\u001b[0m Регулярные ивенты, киновечера и другие активности. Мы любим проводить вечера вместе в уютной атмосфере.\n``````ansi\n\u001b[2;33m❯❯\u001b[0m Дружелюбная администрация, которая всегда готова выслушать и помочь.\n``````ansi\n\u001b[2;33m❯❯\u001b[0m Удобное оформление, множество каналов и ролей на любой вкус.\n``````ansi\n\u001b[2;33m❯❯\u001b[0m Возможность найти компанию для игр, общения и новых знакомств.\n``````ansi\n\u001b[2;33m❯❯\u001b[0m Мы ценим каждого милашку и всегда рады новым участникам.\n``` [⠀](https://media.discordapp.net/attachments/1527435235648602288/1527970472095125565/1000061810.gif?ex=6a5c98e4&is=6a5b4764&hm=4759560d292bddb376df572a78914c244a7885452ed5309ada49b3b808446a74&=)\n\n[Присоединяйся к нам и стань частью нашего сообщества! ](https://discord.gg/GnKSBDMGaY)",
-    "pitchText": "Вот ты и попался >:3\n☢️  FluffyCore | Furry Femboy ✦\nУютный сервер для общения фурри, фембоев и не только! Здесь вы сможете найти новых друзей, весело провести время на ивентах или просто пообщаться в приятной атмосфере  <𝟑\n\nПочему же стоит зайти к нам на сервер?                                                                                                                                    \n❯❯ Регулярные ивенты, киновечера и другие активности. Мы любим проводить вечера вместе в уютной атмосфере.\n❯❯ Дружелюбная администрация, которая всегда готова выслушать и помочь.\n❯❯ Удобное оформление, множество каналов и ролей на любой вкус.\n❯❯ Возможность найти компанию для игр, общения и новых знакомств.\n❯❯ Мы ценим каждого милашку и всегда рады новым участникам.\n \n\n[Присоединяйся к нам и стань частью нашего сообщества! ](https://discord.gg/fluffycore)"
+    "pitchRaw": "-# Вот ты и попался >:3\n🍫  **FluffyCore | Furry Femboy** ✦\nУютный сервер от своих для своих, для общения с фурри, фембоями и не только! Здесь ты сможешь найти новых друзей, заглянуть на ивенты или просто пообщаться в теплой атмосфере \n\n**Почему же стоит зайти к нам на сервер?**                                                                                                                                    \n\n```ansi\n\u001b[7;31m❯❯\u001b[0m Вы почти всегда найдете себе собеседника после тяжелого дня, а иногда мы собираемся компанией побольше на различные мероприятия и киновечера!\n``````ansi\n\u001b[7;31m❯❯\u001b[0m Добрая модерация, которая не замутит вас за каждый чих, а если вам понадобится помощь, то с радостью поможет .˙3\n``````ansi\n\u001b[7;31m❯❯\u001b[0m Свобода слова и разные каналы, где вы сможете общаться на любые темы, будь то политика, 18+ и многое другое. А правила в голосовых каналах вы диктуете сами!\n``````ansi\n\u001b[7;31m❯❯\u001b[0m Каналы для знакомств по возрастным категориям, где вы можете искать друзей или отношения и не бояться, что после анкеты вам напишут злые дяди или наоборот -⩊-\n``````ansi\n\u001b[7;31m❯❯\u001b[0m Тебя порадует и наш милый маскот Нямка, с которым мы планируем сделать бота. В скором времени ты сможешь пообщаться с ним, отправить другим участникам анонимные сообщения и много чего другого, хотя пока он еще в разработке...\n```\nМы ценим каждую милашку и всегда рады новым участникам! ~~Но диабетикам вxод запрещен!!!~~ \n[⠀](https://media.discordapp.net/attachments/1566047891485753437/1580509416724103179/3_BCF262F1.gif?ex=6b1bbb99&is=6b1a6a19&hm=c92e607a8caba1d2bb9107f5aaf753a6f3f9ab30b8ffb9dd3270daf7d136e5d2)\n[Присоединяйся к нам и стань частью нашего сообщества! ](https://discord.gg/GnKSBDMGaY)",
+    "pitchText": "Вот ты и попался >:3\n🍫  FluffyCore | Furry Femboy ✦\nУютный сервер от своих для своих, для общения с фурри, фембоями и не только! Здесь ты сможешь найти новых друзей, заглянуть на ивенты или просто пообщаться в теплой атмосфере\n\nПочему же стоит зайти к нам на сервер?\n\n❯❯ Вы почти всегда найдете себе собеседника после тяжелого дня, а иногда мы собираемся компанией побольше на различные мероприятия и киновечера!\n❯❯ Добрая модерация, которая не замутит вас за каждый чих, а если вам понадобится помощь, то с радостью поможет .˙3\n❯❯ Свобода слова и разные каналы, где вы сможете общаться на любые темы, будь то политика, 18+ и многое другое. А правила в голосовых каналах вы диктуете сами!\n❯❯ Каналы для знакомств по возрастным категориям, где вы можете искать друзей или отношения и не бояться, что после анкеты вам напишут злые дяди или наоборот -⩊-\n❯❯ Тебя порадует и наш милый маскот Нямка, с которым мы планируем сделать бота. В скором времени ты сможешь пообщаться с ним, отправить другим участникам анонимные сообщения и много чего другого, хотя пока он еще в разработке...\n\nМы ценим каждую милашку и всегда рады новым участникам! Но диабетикам вxод запрещен!!!\n\n[Присоединяйся к нам и стань частью нашего сообщества! ](https://discord.gg/fluffycore)"
   },
   "nyamka": {
     "name": "Нямка",
@@ -1242,10 +1275,10 @@
     "createdAt": "2026-03-29T21:43:34.627Z",
     "rolesCount": 110,
     "categoriesCount": 11,
-    "channelsTotal": 55,
+    "channelsTotal": 56,
     "channelsByType": {
       "text": 40,
-      "voice": 9,
+      "voice": 10,
       "forum": 6,
       "other": 0
     },
@@ -1306,7 +1339,7 @@
       {
         "key": "2026-12",
         "label": "Дек 26",
-        "count": 226
+        "count": 229
       }
     ],
     "reviewsChannelUrl": "https://discord.com/channels/1487930244210888895/1565780439136731147"
