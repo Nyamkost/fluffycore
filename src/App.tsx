@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import React, { Component, Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import {
   BarChart3,
   BookOpen,
@@ -19,22 +19,103 @@ import {
 import rawSiteData from './data/siteData.json';
 import type { PageId, SiteData } from './types';
 import { HomePage } from './pages/HomePage';
-const HierarchyPage = lazy(() =>
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  factory: () => Promise<{ default: T }>
+) {
+  return lazy<T>(async (): Promise<{ default: T }> => {
+    try {
+      const mod = await factory();
+      try {
+        sessionStorage.removeItem('fc_chunk_reload');
+      } catch {}
+      return mod;
+    } catch (err) {
+      let alreadyReloaded = false;
+      try {
+        alreadyReloaded = sessionStorage.getItem('fc_chunk_reload') === '1';
+        if (!alreadyReloaded) {
+          sessionStorage.setItem('fc_chunk_reload', '1');
+        }
+      } catch {}
+      if (!alreadyReloaded) {
+        window.location.reload();
+        return await new Promise<{ default: T }>(() => {});
+      }
+      throw err;
+    }
+  });
+}
+
+class PageErrorBoundary extends Component<
+  { children: React.ReactNode; onReset?: () => void },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode; onReset?: () => void }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidCatch(err: unknown) {
+    console.error('[FluffyCore] Page render error:', err);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div
+          className="archive-card"
+          style={{ maxWidth: 520, margin: '40px auto', textAlign: 'center' }}
+        >
+          <div className="archive-bar">
+            <span>FluffyCore // Восстановление</span>
+          </div>
+          <div className="archive-body" style={{ padding: '28px 22px' }}>
+            <p style={{ margin: '0 0 16px', color: 'var(--text-muted)' }}>
+              Сайт обновился на сервере или вкладка долго спала. Нажмите кнопку ниже, чтобы
+              обновить страницу.
+            </p>
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={() => {
+                if (this.props.onReset) {
+                  this.setState({ hasError: false });
+                  this.props.onReset();
+                } else {
+                  window.location.reload();
+                }
+              }}
+            >
+              Обновить страницу
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+const HierarchyPage = lazyWithRetry(() =>
   import('./pages/HierarchyPage').then((m) => ({ default: m.HierarchyPage }))
 );
-const RulesPage = lazy(() =>
+const RulesPage = lazyWithRetry(() =>
   import('./pages/RulesPage').then((m) => ({ default: m.RulesPage }))
 );
-const DonatePage = lazy(() =>
+const DonatePage = lazyWithRetry(() =>
   import('./pages/DonatePage').then((m) => ({ default: m.DonatePage }))
 );
-const PartnersPage = lazy(() =>
+const PartnersPage = lazyWithRetry(() =>
   import('./pages/PartnersPage').then((m) => ({ default: m.PartnersPage }))
 );
-const StatsPage = lazy(() =>
+const StatsPage = lazyWithRetry(() =>
   import('./pages/StatsPage').then((m) => ({ default: m.StatsPage }))
 );
-const NyamkaPage = lazy(() =>
+const NyamkaPage = lazyWithRetry(() =>
   import('./pages/NyamkaPage').then((m) => ({ default: m.NyamkaPage }))
 );
 import { InteractiveBackground } from './components/InteractiveBackground';
@@ -370,27 +451,29 @@ export default function App() {
           <div key={page} className="page-transition">
             {page === 'home' && <HomePage data={data} onNavigate={navigate} />}
             {page !== 'home' && (
-              <Suspense
-                fallback={
-                  <div
-                    style={{
-                      padding: '48px 16px',
-                      textAlign: 'center',
-                      color: 'var(--text-muted)',
-                      fontSize: '1.05rem',
-                    }}
-                  >
-                    Загрузка раздела...
-                  </div>
-                }
-              >
-                {page === 'hierarchy' && <HierarchyPage data={data} />}
-                {page === 'rules' && <RulesPage data={data} />}
-                {page === 'donate' && <DonatePage data={data} />}
-                {page === 'partners' && <PartnersPage data={data} />}
-                {page === 'stats' && <StatsPage data={data} />}
-                {page === 'nyamka' && <NyamkaPage data={data} />}
-              </Suspense>
+              <PageErrorBoundary key={page}>
+                <Suspense
+                  fallback={
+                    <div
+                      style={{
+                        padding: '48px 16px',
+                        textAlign: 'center',
+                        color: 'var(--text-muted)',
+                        fontSize: '1.05rem',
+                      }}
+                    >
+                      Загрузка раздела...
+                    </div>
+                  }
+                >
+                  {page === 'hierarchy' && <HierarchyPage data={data} />}
+                  {page === 'rules' && <RulesPage data={data} />}
+                  {page === 'donate' && <DonatePage data={data} />}
+                  {page === 'partners' && <PartnersPage data={data} />}
+                  {page === 'stats' && <StatsPage data={data} />}
+                  {page === 'nyamka' && <NyamkaPage data={data} />}
+                </Suspense>
+              </PageErrorBoundary>
             )}
           </div>
         </main>
