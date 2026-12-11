@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-11T15:58:49.437Z",
+  "syncedAt": "2026-12-11T17:28:20.565Z",
   "guild": {
     "id": "1487930244210888895",
     "name": "FluffyCore | Furry Femboy",
@@ -7,8 +7,8 @@
     "description": "FluffyCore — уютный сервер от своих для своих, для общения с фурри, фембоями и не только! Здесь ты сможешь найти новых друзей, заглянуть на ивенты или просто пообщаться в теплой атмосфере.",
     "iconUrl": "./discord-cache/6aa600bd6157f909.png",
     "bannerUrl": "./discord-cache/cc749489d9b4336a.png",
-    "memberCount": 1989,
-    "onlineCount": 824,
+    "memberCount": 1992,
+    "onlineCount": 866,
     "boostLevel": 3,
     "boostCount": 25,
     "inviteUrl": "https://discord.gg/fluffycore",
@@ -125,16 +125,16 @@
       "note": null,
       "members": [
         {
+          "id": "1547801811992182806",
+          "name": "meteorit",
+          "username": "meteorit_09425",
+          "avatarUrl": "./discord-cache/e32cfe513c354161.png"
+        },
+        {
           "id": "737011753719955536",
           "name": "Miskarisa | Staff Manager",
           "username": "msoricez",
           "avatarUrl": "./discord-cache/7e37e15eba3c23a9.png"
-        },
-        {
-          "id": "1029477158139211789",
-          "name": "Saint-*",
-          "username": "seravocado",
-          "avatarUrl": "./discord-cache/54951b42caa9d64d.png"
         }
       ]
     },
@@ -326,12 +326,6 @@
           "name": "𝙵𝟺𝚗𝚊𝚝𝟷𝚌",
           "username": "fanaticexplorer",
           "avatarUrl": "./discord-cache/c671078c7b20ab8c.png"
-        },
-        {
-          "id": "1029477158139211789",
-          "name": "Saint-*",
-          "username": "seravocado",
-          "avatarUrl": "./discord-cache/54951b42caa9d64d.png"
         }
       ]
     }
@@ -925,7 +919,7 @@
         "iconUrl": "./discord-cache/d12e2af9e9d2f3f0.png",
         "bannerUrl": "./discord-cache/24ee7df0f9fa611c.png",
         "memberCount": 1477,
-        "onlineCount": 269,
+        "onlineCount": 287,
         "description": "Простой сервер по фуррям, кто хочет тот заходит, никого не заставляем :3",
         "index": 0
       },
@@ -937,7 +931,7 @@
         "iconUrl": "./discord-cache/1f7d4710d521002e.png",
         "bannerUrl": "./discord-cache/00bacd17ded96063.png",
         "memberCount": 253,
-        "onlineCount": 79,
+        "onlineCount": 89,
         "description": "Фурри, Общение, Находка друзей, YouTube",
         "index": 1
       },
@@ -948,8 +942,8 @@
         "inviteUrl": "https://discord.gg/fluffyplace",
         "iconUrl": "./discord-cache/e5f1b359302f7150.png",
         "bannerUrl": "./discord-cache/ae32501f7cbd9134.png",
-        "memberCount": 7621,
-        "onlineCount": 2576,
+        "memberCount": 7619,
+        "onlineCount": 2661,
         "description": "Доброго времени суток друзья! Любите жаловать \"Пушистое Место\". Добрый и позитивный сервер для общения между фуррятами и не только!",
         "index": 2
       },
@@ -961,7 +955,7 @@
         "iconUrl": "./discord-cache/8293892863b871f4.png",
         "bannerUrl": null,
         "memberCount": 265,
-        "onlineCount": 93,
+        "onlineCount": 98,
         "description": "FURRDEV IMPERIUM Сервер создан для фурри и разработчиков игр, а также для творческих личностей.",
         "index": 3
       },
@@ -973,7 +967,7 @@
         "iconUrl": "./discord-cache/f61f8acdc3cec9e2.png",
         "bannerUrl": "./discord-cache/b26c28815b94653c.png",
         "memberCount": 149,
-        "onlineCount": 63,
+        "onlineCount": 69,
         "description": "🌟 Приглашаем вас на сервер 𝐈𝐦𝐦𝐨𝐫𝐭𝐚𝐥 𝐅𝐮𝐫𝐫𝐲, это будет супер. ⭐ Фокус на общении.",
         "index": 4
       },
@@ -984,8 +978,8 @@
         "inviteUrl": "https://discord.gg/EBgVxb5Gyq",
         "iconUrl": "./discord-cache/884cd736795c2c08.png",
         "bannerUrl": "./discord-cache/1d763a65ca11729c.png",
-        "memberCount": 2615,
-        "onlineCount": 962,
+        "memberCount": 2616,
+        "onlineCount": 969,
         "description": "мили фурри фембой сервер, мяу <3",
         "index": 5
       },
@@ -996,8 +990,8 @@
         "inviteUrl": "https://discord.gg/KAagfybUqY",
         "iconUrl": "./discord-cache/fd426dd906c4a773.png",
         "bannerUrl": "./discord-cache/e7d26dcc0dcd0629.png",
-        "memberCount": 505,
-        "onlineCount": 180,
+        "memberCount": 506,
+        "onlineCount": 196,
         "description": "[ ☆ OEM — Original Ears Movement 🐾🐾 ] — Небольшой, но очень ламповый фурри-сервер без токсичности.",
         "index": 6
       },
@@ -1009,7 +1003,7 @@
         "iconUrl": "./discord-cache/bb14adf598f8f54d.png",
         "bannerUrl": "./discord-cache/a122306e48dfda30.png",
         "memberCount": 273,
-        "onlineCount": 90,
+        "onlineCount": 98,
         "description": "Добро пожаловать в нашу библиотеку, путник! Здесь вы сможете найти желаемую вами книгу, приятно выпить чаю или кофе, а так же уютно провести свой вечер! Не забудьте отметиться на ресепшене!",
         "index": 7
       },
@@ -1019,9 +1013,9 @@
         "name": "🐲 › Horizon Paws",
         "inviteUrl": "https://discord.gg/EgBqPCSXAA",
         "iconUrl": "./discord-cache/361c0093823de9d7.png",
-        "bannerUrl": "./discord-cache/3fb12e5e76f08d60.png",
+        "bannerUrl": "./discord-cache/555f5eaef74c797d.png",
         "memberCount": 801,
-        "onlineCount": 302,
+        "onlineCount": 318,
         "description": "Horizon Paws — это фурри-сервер для тех кто хочет не просто общаться, а участвовать в живых событиях и чилить вместе с нами!",
         "index": 8
       },
@@ -1033,7 +1027,7 @@
         "iconUrl": "./discord-cache/f73f8adaf80f8af7.png",
         "bannerUrl": "./discord-cache/e2f6dcda7c2551d1.png",
         "memberCount": 941,
-        "onlineCount": 266,
+        "onlineCount": 279,
         "description": "ДВА ГОДА В ДЕЛЕ!!! Приветствую, путник! Хочу пригласить тебя на наш сервер по тематике фурри. Мы рады приветствовать каждого новичка, который зайдёт на сервер. У НАС ТЫ НАЙДЁШЬ:",
         "index": 9
       },
@@ -1045,7 +1039,7 @@
         "iconUrl": "./discord-cache/6415c54e446ff0f8.png",
         "bannerUrl": "./discord-cache/b1c9532b77740009.png",
         "memberCount": 2721,
-        "onlineCount": 322,
+        "onlineCount": 318,
         "description": "Сервер без милоты и хорнявости 🐦Официальный дискорд сервер Diablo 2 Underworld - Vengeance of Alysrazor",
         "index": 10
       },
@@ -1057,7 +1051,7 @@
         "iconUrl": "./discord-cache/fc4d8482d561f6be.png",
         "bannerUrl": null,
         "memberCount": 580,
-        "onlineCount": 211,
+        "onlineCount": 217,
         "description": "Дом пушистиков - это уютное и милое место для каждого человека! Мы всем рады и всегда готовы с обнимашками принять вас к нам >:3",
         "index": 11
       },
@@ -1067,9 +1061,9 @@
         "name": "✨КиберЛапки🎮",
         "inviteUrl": "https://discord.gg/lapki",
         "iconUrl": "./discord-cache/66cda39f9d249200.png",
-        "bannerUrl": "./discord-cache/9c4c3afe662f1732.png",
-        "memberCount": 2627,
-        "onlineCount": 738,
+        "bannerUrl": "./discord-cache/ba323d512b9267e3.png",
+        "memberCount": 2630,
+        "onlineCount": 796,
         "description": "Любители котиков и общения, этот сервер для вас!",
         "index": 12
       },
@@ -1080,8 +1074,8 @@
         "inviteUrl": "https://discord.gg/thefluffnetwork",
         "iconUrl": "./discord-cache/c027bb020aace2f9.png",
         "bannerUrl": "./discord-cache/8d33c4e33e032d5f.png",
-        "memberCount": 2870,
-        "onlineCount": 1254,
+        "memberCount": 2871,
+        "onlineCount": 1330,
         "description": "🐾 The Fluff Network 🦊 — уютное фурри (furry) комьюнити, где мы собираемся в VRChat, устраиваем весёлые ивенты, тематические вечеринки и незабываемые встречи! Здесь всегда найдётся компания для приключений и тёплого общения.",
         "index": 13
       },
@@ -1092,8 +1086,8 @@
         "inviteUrl": "https://discord.gg/UaHBWHWWfa",
         "iconUrl": "./discord-cache/5036ca6ea1dbdab6.png",
         "bannerUrl": "./discord-cache/62969e8a8e9209d8.png",
-        "memberCount": 6166,
-        "onlineCount": 1543,
+        "memberCount": 6165,
+        "onlineCount": 1611,
         "description": "Пушистики, фурри, сосаться.",
         "index": 14
       },
@@ -1105,7 +1099,7 @@
         "iconUrl": "./discord-cache/81b5a75ce44fadad.png",
         "bannerUrl": null,
         "memberCount": 122,
-        "onlineCount": 68,
+        "onlineCount": 66,
         "description": "RoofTop - небольшой фурри сервер с уютной атмосферой.",
         "index": 15
       },
@@ -1116,8 +1110,8 @@
         "inviteUrl": "https://discord.gg/furryfemboy",
         "iconUrl": "./discord-cache/89bc1baf02452a65.png",
         "bannerUrl": "./discord-cache/1ab806fa435f5d3c.png",
-        "memberCount": 21666,
-        "onlineCount": 6989,
+        "memberCount": 21660,
+        "onlineCount": 7169,
         "description": "Уютное и дружелюбно место чтобы, найти новых друзей и хорошо провести время. Мы тебя ждем!",
         "index": 16
       }
@@ -1230,10 +1224,10 @@
     "createdAt": "2026-03-29T21:43:34.627Z",
     "rolesCount": 110,
     "categoriesCount": 11,
-    "channelsTotal": 57,
+    "channelsTotal": 56,
     "channelsByType": {
       "text": 41,
-      "voice": 10,
+      "voice": 9,
       "forum": 6,
       "other": 0
     },
@@ -1294,7 +1288,7 @@
       {
         "key": "2026-12",
         "label": "Дек 26",
-        "count": 259
+        "count": 262
       }
     ],
     "reviewsChannelUrl": "https://discord.com/channels/1487930244210888895/1565780439136731147"
