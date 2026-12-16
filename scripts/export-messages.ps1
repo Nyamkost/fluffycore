@@ -10,24 +10,26 @@ $ErrorActionPreference = 'Stop'
 $rootDir = (Get-Location).Path
 $envPath = Join-Path $rootDir '.env'
 
-if (-not (Test-Path $envPath)) {
-    Write-Error 'Файл .env не найден.'
+$envVars = @{}
+if (Test-Path $envPath) {
+    foreach ($rawLine in Get-Content -Path $envPath -Encoding UTF8) {
+        $line = $rawLine.Trim()
+        if (-not $line -or $line.StartsWith('#')) { continue }
+        $idx = $line.IndexOf('=')
+        if ($idx -lt 1) { continue }
+        $k = $line.Substring(0, $idx).Trim()
+        $v = $line.Substring($idx + 1).Trim().Trim('"').Trim("'")
+        $envVars[$k] = $v
+    }
+}
+
+$token = if ($envVars['DISCORD_BOT_TOKEN']) { $envVars['DISCORD_BOT_TOKEN'] } else { $env:DISCORD_BOT_TOKEN }
+$guildId = if ($envVars['DISCORD_GUILD_ID']) { $envVars['DISCORD_GUILD_ID'] } else { $env:DISCORD_GUILD_ID }
+
+if (-not $token -and -not (Test-Path $envPath)) {
+    Write-Error 'Файл .env не найден и переменные окружения DISCORD_BOT_TOKEN / DISCORD_GUILD_ID не заданы.'
     exit 1
 }
-
-$envVars = @{}
-foreach ($rawLine in Get-Content -Path $envPath -Encoding UTF8) {
-    $line = $rawLine.Trim()
-    if (-not $line -or $line.StartsWith('#')) { continue }
-    $idx = $line.IndexOf('=')
-    if ($idx -lt 1) { continue }
-    $k = $line.Substring(0, $idx).Trim()
-    $v = $line.Substring($idx + 1).Trim().Trim('"').Trim("'")
-    $envVars[$k] = $v
-}
-
-$token = $envVars['DISCORD_BOT_TOKEN']
-$guildId = $envVars['DISCORD_GUILD_ID']
 
 if (-not $token -or $token -like '*вставь_сюда*') {
     Write-Error 'Не указан DISCORD_BOT_TOKEN в .env'

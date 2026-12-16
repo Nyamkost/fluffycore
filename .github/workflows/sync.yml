@@ -29,6 +29,20 @@ jobs:
           node-version: "22"
           cache: "npm"
 
+      - name: Cache Discord messages history
+        uses: actions/cache@v4
+        with:
+          path: discord-messages
+          key: discord-messages-${{ github.run_id }}
+          restore-keys: |
+            discord-messages-
+
+      - name: Export Discord messages (incremental)
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}
+        run: pwsh -NoProfile -File scripts/export-messages.ps1
+
       - name: Export Discord server data
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
@@ -42,24 +56,27 @@ jobs:
       - name: Rebuild siteData.json
         run: node scripts/build-site-data.mjs
 
+      - name: Rebuild message stats & leaderboard
+        run: node scripts/build-message-stats.mjs
+
       - name: Cache Discord images locally
         run: node scripts/cache-discord-images.mjs
 
       - name: Check for data changes
         id: check
         run: |
-          if [ -n "$(git status --porcelain src/data/siteData.json src/data/messageLeaderboard.json public/discord-cache)" ]; then
+          if [ -n "$(git status --porcelain src/data/siteData.json src/data/messageStats.json src/data/messageLeaderboard.json public/discord-cache)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Commit updated siteData.json and cached images
+      - name: Commit updated data and cached images
         if: steps.check.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/siteData.json src/data/messageLeaderboard.json public/discord-cache
+          git add src/data/siteData.json src/data/messageStats.json src/data/messageLeaderboard.json public/discord-cache
           git commit -m "chore: auto-sync Discord data"
           git push
 
