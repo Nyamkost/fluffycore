@@ -170,7 +170,7 @@ function Get-ArchivedThreads {
         foreach ($t in $batch) {
             $archTs = $t.thread_metadata.archive_timestamp
             if ($archTs) {
-                $dt = [datetimeoffset]::Parse($archTs, [System.Globalization.CultureInfo]::InvariantCulture)
+                $dt = ConvertTo-DateTimeOffsetSafe $archTs
                 if ($dt -lt $Cutoff) {
                     $hitOlder = $true
                     continue
@@ -186,6 +186,21 @@ function Get-ArchivedThreads {
     }
 
     return ,$threads.ToArray()
+}
+
+function ConvertTo-DateTimeOffsetSafe {
+    param($Value)
+    if ($Value -is [datetimeoffset]) { return $Value }
+    if ($Value -is [datetime]) { return [datetimeoffset]::new($Value.ToUniversalTime(), [TimeSpan]::Zero) }
+    return [datetimeoffset]::Parse([string]$Value, [System.Globalization.CultureInfo]::InvariantCulture)
+}
+
+function Format-ShortDateSafe {
+    param($Value)
+    if (-not $Value) { return '' }
+    if ($Value -is [datetime] -or $Value -is [datetimeoffset]) { return $Value.ToString('yyyy-MM-dd') }
+    $s = [string]$Value
+    return $s.Substring(0, [Math]::Min(10, $s.Length))
 }
 
 function Convert-RawMessage {
@@ -276,7 +291,7 @@ function Get-ChannelMessages {
 
             if ($messages.Count -ge $nextLogAt) {
                 $lastBatchTs = $batch[$batch.Count - 1].timestamp
-                $shortDate = if ($lastBatchTs) { $lastBatchTs.Substring(0, 10) } else { '' }
+                $shortDate = Format-ShortDateSafe $lastBatchTs
                 Write-Host ("  ... #{0}: +{1} новых сообщ. (до {2})" -f $ChannelName, $messages.Count, $shortDate)
                 $nextLogAt += 1000
             }
@@ -304,7 +319,7 @@ function Get-ChannelMessages {
         $lastBatchTs = $null
         foreach ($m in $batch) {
             $lastBatchTs = $m.timestamp
-            $ts = [datetimeoffset]::Parse($m.timestamp, [System.Globalization.CultureInfo]::InvariantCulture)
+            $ts = ConvertTo-DateTimeOffsetSafe $m.timestamp
             if ($ts -lt $Cutoff) {
                 $reachedCutoff = $true
                 continue
@@ -314,7 +329,7 @@ function Get-ChannelMessages {
         }
 
         if ($messages.Count -ge $nextLogAt) {
-            $shortDate = if ($lastBatchTs) { $lastBatchTs.Substring(0, 10) } else { '' }
+            $shortDate = Format-ShortDateSafe $lastBatchTs
             Write-Host ("  ... #{0}: {1} сообщ. (до {2})" -f $ChannelName, $messages.Count, $shortDate)
             $nextLogAt += 1000
         }
