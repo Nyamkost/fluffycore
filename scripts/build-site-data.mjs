@@ -759,6 +759,18 @@ const nyamka = {
       tgUrl: 'https://t.me/MUTSUGARU',
       kind: 'image',
     },
+    {
+      src: './nyamka/art-10-1.jpg',
+      variants: [
+        './nyamka/art-10-1.jpg',
+        './nyamka/art-10-2.jpg',
+        './nyamka/art-10-3.jpg',
+      ],
+      title: 'Нямко разбила ёлку',
+      credit: 'GLORPCAT',
+      tgUrl: 'https://t.me/glorpcat',
+      kind: 'image',
+    },
   ],
 };
 

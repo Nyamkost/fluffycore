@@ -52,6 +52,7 @@ export interface SiteData {
     references: { src: string; title: string; credit: string; tgUrl?: string }[];
     gallery: {
       src: string;
+      variants?: string[];
       title: string;
       credit: string;
       tgUrl?: string;

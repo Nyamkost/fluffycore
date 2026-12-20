@@ -96,6 +96,7 @@ const NyamkaGlitchError: React.FC = () => {
 export const NyamkaPage: React.FC<Props> = ({ data }) => {
   const { nyamka } = data;
   const [activeRef, setActiveRef] = useState(0);
+  const [activeVariants, setActiveVariants] = useState<Record<string, number>>({});
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
   const copiedHexTimerRef = useRef<number | null>(null);
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
@@ -342,6 +343,11 @@ export const NyamkaPage: React.FC<Props> = ({ data }) => {
 
         <div className="gallery-grid">
           {nyamka.gallery.map((item) => {
+              const variants =
+                item.variants && item.variants.length > 0 ? item.variants : [item.src];
+              const rawIdx = activeVariants[item.src] ?? 0;
+              const vIdx = variants[rawIdx] ? rawIdx : 0;
+              const displaySrc = variants[vIdx];
               const isLiked =
                 Object.prototype.hasOwnProperty.call(likes, item.src) && likes[item.src] === 1;
               return (
@@ -356,7 +362,7 @@ export const NyamkaPage: React.FC<Props> = ({ data }) => {
                   <div className="art-card" onMouseEnter={() => sound.playHover()}>
                     {item.kind === 'gif' ? (
                       <video
-                        src={item.src}
+                        src={displaySrc}
                         autoPlay
                         loop
                         muted
@@ -364,7 +370,7 @@ export const NyamkaPage: React.FC<Props> = ({ data }) => {
                       />
                     ) : (
                       <img
-                        src={item.src}
+                        src={displaySrc}
                         alt={item.title}
                         loading="lazy"
                         onError={(e) => {
@@ -377,6 +383,46 @@ export const NyamkaPage: React.FC<Props> = ({ data }) => {
                       <div style={{ minWidth: 0, flex: 1 }}>
                         <div className="art-title">{item.title}</div>
                         <div className="art-credit">{item.credit}</div>
+                        {variants.length > 1 && (
+                          <div
+                            style={{
+                              display: 'flex',
+                              flexWrap: 'wrap',
+                              gap: 4,
+                              marginTop: 6,
+                            }}
+                          >
+                            {variants.map((vSrc, idx) => (
+                              <button
+                                key={vSrc}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  sound.playClick();
+                                  setActiveVariants((prev) => ({
+                                    ...prev,
+                                    [item.src]: idx,
+                                  }));
+                                }}
+                                style={{
+                                  padding: '2px 8px',
+                                  borderRadius: 7,
+                                  border: '1.5px solid var(--border)',
+                                  background:
+                                    vIdx === idx ? 'var(--strawberry)' : 'var(--surface)',
+                                  color: vIdx === idx ? '#fff' : 'var(--text)',
+                                  fontFamily: 'var(--font-mono)',
+                                  fontSize: '0.68rem',
+                                  fontWeight: 700,
+                                  cursor: 'pointer',
+                                }}
+                                aria-label={`Версия ${idx + 1}`}
+                              >
+                                {idx + 1}
+                              </button>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       <button
@@ -595,7 +641,13 @@ export const NyamkaPage: React.FC<Props> = ({ data }) => {
                 <div className="lightbox-media-box">
                   {activeGalleryItem.kind === 'gif' ? (
                     <video
-                      src={activeGalleryItem.src}
+                      src={
+                        (activeGalleryItem.variants &&
+                          activeGalleryItem.variants[
+                            activeVariants[activeGalleryItem.src] ?? 0
+                          ]) ||
+                        activeGalleryItem.src
+                      }
                       autoPlay
                       loop
                       muted
@@ -603,7 +655,13 @@ export const NyamkaPage: React.FC<Props> = ({ data }) => {
                     />
                   ) : (
                     <img
-                      src={activeGalleryItem.src}
+                      src={
+                        (activeGalleryItem.variants &&
+                          activeGalleryItem.variants[
+                            activeVariants[activeGalleryItem.src] ?? 0
+                          ]) ||
+                        activeGalleryItem.src
+                      }
                       alt={activeGalleryItem.title}
                       onError={(e) => {
                         e.currentTarget.onerror = null;
@@ -627,6 +685,48 @@ export const NyamkaPage: React.FC<Props> = ({ data }) => {
                   >
                     {activeGalleryItem.title}
                   </h3>
+
+                  {activeGalleryItem.variants && activeGalleryItem.variants.length > 1 && (
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: 6,
+                        marginBottom: 14,
+                      }}
+                    >
+                      {activeGalleryItem.variants.map((vSrc, idx) => {
+                        const curIdx = activeVariants[activeGalleryItem.src] ?? 0;
+                        return (
+                          <button
+                            key={vSrc}
+                            type="button"
+                            onClick={() => {
+                              sound.playClick();
+                              setActiveVariants((prev) => ({
+                                ...prev,
+                                [activeGalleryItem.src]: idx,
+                              }));
+                            }}
+                            style={{
+                              padding: '4px 10px',
+                              borderRadius: 8,
+                              border: '1.5px solid var(--border)',
+                              background:
+                                curIdx === idx ? 'var(--strawberry)' : 'var(--surface)',
+                              color: curIdx === idx ? '#fff' : 'var(--text)',
+                              fontFamily: 'var(--font-mono)',
+                              fontSize: '0.72rem',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                            }}
+                          >
+                            Версия {idx + 1}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   <div
                     style={{
