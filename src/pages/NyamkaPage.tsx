@@ -690,8 +690,8 @@ export const NyamkaPage: React.FC<Props> = ({ data }) => {
                     <div
                       style={{
                         display: 'flex',
-                        flexWrap: 'wrap',
-                        gap: 6,
+                        flexWrap: 'nowrap',
+                        gap: 5,
                         marginBottom: 14,
                       }}
                     >
@@ -709,14 +709,17 @@ export const NyamkaPage: React.FC<Props> = ({ data }) => {
                               }));
                             }}
                             style={{
-                              padding: '4px 10px',
+                              flex: 1,
+                              minWidth: 0,
+                              whiteSpace: 'nowrap',
+                              padding: '5px 6px',
                               borderRadius: 8,
                               border: '1.5px solid var(--border)',
                               background:
                                 curIdx === idx ? 'var(--strawberry)' : 'var(--surface)',
                               color: curIdx === idx ? '#fff' : 'var(--text)',
                               fontFamily: 'var(--font-mono)',
-                              fontSize: '0.72rem',
+                              fontSize: '0.68rem',
                               fontWeight: 700,
                               cursor: 'pointer',
                             }}

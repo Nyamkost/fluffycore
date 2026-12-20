@@ -742,7 +742,7 @@ const nyamka = {
       src: './nyamka/art-2.jpg',
       title: 'чудовище',
       credit: 'GLORPCAT',
-      tgUrl: 'https://t.me/glorpcat',
+      tgUrl: 'https://t.me/glooorpcat',
       kind: 'image',
     },
     {
@@ -768,7 +768,7 @@ const nyamka = {
       ],
       title: 'Нямко разбила ёлку',
       credit: 'GLORPCAT',
-      tgUrl: 'https://t.me/glorpcat',
+      tgUrl: 'https://t.me/glooorpcat',
       kind: 'image',
     },
   ],
