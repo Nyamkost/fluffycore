@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-24T19:39:42.280Z",
+  "syncedAt": "2026-12-24T20:34:15.150Z",
   "guild": {
     "id": "1487930244210888895",
     "name": "FluffyCore | Furry Femboy",
@@ -7,8 +7,8 @@
     "description": "FluffyCore — уютный сервер от своих для своих, для общения с фурри, фембоями и не только! Здесь ты сможешь найти новых друзей, заглянуть на ивенты или просто пообщаться в теплой атмосфере.",
     "iconUrl": "./discord-cache/6aa600bd6157f909.png",
     "bannerUrl": "./discord-cache/cc749489d9b4336a.png",
-    "memberCount": 2136,
-    "onlineCount": 778,
+    "memberCount": 2135,
+    "onlineCount": 682,
     "boostLevel": 3,
     "boostCount": 27,
     "inviteUrl": "https://discord.gg/fluffycore",
@@ -250,7 +250,7 @@
       "name": "Ивентолог",
       "fullName": "Ивентолог",
       "subtitle": "Душа развлекательной части сервера",
-      "color": "#86194b",
+      "color": "#f922ca",
       "fileTag": "EVENTS_FUN.exe",
       "description": "Создаёт атмосферу веселья, организует конкурсы, игры и мероприятия, помогая участникам проводить время вместе.",
       "duties": [],
@@ -881,8 +881,8 @@
       },
       {
         "id": "1146213504546766978",
-        "name": "☁️ITAMI痛☁️",
-        "avatarUrl": "./discord-cache/0f7f1b3d3d1d557a.png",
+        "name": "🍰ИТАМИК🍰",
+        "avatarUrl": "./discord-cache/f8f159c8df260dd3.png",
         "totalRub": 800,
         "totalUsd": 0,
         "totalLabel": "800 ₽"
@@ -963,7 +963,7 @@
         "iconUrl": "./discord-cache/d12e2af9e9d2f3f0.png",
         "bannerUrl": "./discord-cache/24ee7df0f9fa611c.png",
         "memberCount": 1464,
-        "onlineCount": 250,
+        "onlineCount": 237,
         "description": "Простой сервер по фуррям, кто хочет тот заходит, никого не заставляем :3",
         "index": 0
       },
@@ -975,7 +975,7 @@
         "iconUrl": "./discord-cache/f73f8adaf80f8af7.png",
         "bannerUrl": "./discord-cache/e2f6dcda7c2551d1.png",
         "memberCount": 938,
-        "onlineCount": 248,
+        "onlineCount": 229,
         "description": "ДВА ГОДА В ДЕЛЕ!!! Приветствую, путник! Хочу пригласить тебя на наш сервер по тематике фурри. Мы рады приветствовать каждого новичка, который зайдёт на сервер. У НАС ТЫ НАЙДЁШЬ:",
         "index": 1
       },
@@ -987,7 +987,7 @@
         "iconUrl": "./discord-cache/5036ca6ea1dbdab6.png",
         "bannerUrl": "./discord-cache/62969e8a8e9209d8.png",
         "memberCount": 6197,
-        "onlineCount": 1505,
+        "onlineCount": 1434,
         "description": "Пушистики, фурри, сосаться.- быть кринжовым это нормально =D",
         "index": 2
       },
@@ -999,7 +999,7 @@
         "iconUrl": "./discord-cache/81b5a75ce44fadad.png",
         "bannerUrl": null,
         "memberCount": 143,
-        "onlineCount": 60,
+        "onlineCount": 52,
         "description": "RoofTop - небольшой фурри сервер с уютной атмосферой.",
         "index": 3
       },
@@ -1011,7 +1011,7 @@
         "iconUrl": "./discord-cache/f276b30de9a73a14.png",
         "bannerUrl": null,
         "memberCount": 595,
-        "onlineCount": 198,
+        "onlineCount": 179,
         "description": "Дом пушистиков - это уютное и милое место для каждого человека! Мы всем рады и всегда готовы с обнимашками принять вас к нам >:3",
         "index": 4
       },
@@ -1023,7 +1023,7 @@
         "iconUrl": "./discord-cache/884cd736795c2c08.png",
         "bannerUrl": "./discord-cache/1d763a65ca11729c.png",
         "memberCount": 2634,
-        "onlineCount": 878,
+        "onlineCount": 803,
         "description": "мили фурри фембой сервер, мяу <3",
         "index": 5
       },
@@ -1034,8 +1034,8 @@
         "inviteUrl": "https://discord.gg/ghEa4QyxK2",
         "iconUrl": "./discord-cache/1f7d4710d521002e.png",
         "bannerUrl": "./discord-cache/00bacd17ded96063.png",
-        "memberCount": 266,
-        "onlineCount": 79,
+        "memberCount": 267,
+        "onlineCount": 80,
         "description": "Фурри, Общение, Находка друзей, YouTube",
         "index": 6
       },
@@ -1047,7 +1047,7 @@
         "iconUrl": "./discord-cache/f61f8acdc3cec9e2.png",
         "bannerUrl": "./discord-cache/b26c28815b94653c.png",
         "memberCount": 147,
-        "onlineCount": 59,
+        "onlineCount": 57,
         "description": "🌟 Приглашаем вас на сервер 𝐈𝐦𝐦𝐨𝐫𝐭𝐚𝐥 𝐅𝐮𝐫𝐫𝐲, это будет супер. ⭐ Фокус на общении.",
         "index": 7
       },
@@ -1058,8 +1058,8 @@
         "inviteUrl": "https://discord.gg/fluffyplace",
         "iconUrl": "./discord-cache/e5f1b359302f7150.png",
         "bannerUrl": "./discord-cache/ae32501f7cbd9134.png",
-        "memberCount": 7655,
-        "onlineCount": 2481,
+        "memberCount": 7656,
+        "onlineCount": 2319,
         "description": "Доброго времени суток друзья! Любите жаловать \"Пушистое Место\". Добрый и позитивный сервер для общения между фуррятами и не только!",
         "index": 8
       },
@@ -1070,8 +1070,8 @@
         "inviteUrl": "https://discord.gg/9uWYEEqF8f",
         "iconUrl": "./discord-cache/4e53809290489d3f.png",
         "bannerUrl": "./discord-cache/208ebb207d8b95cd.png",
-        "memberCount": 1344,
-        "onlineCount": 395,
+        "memberCount": 1345,
+        "onlineCount": 366,
         "description": "Спасибо вам, что прочитали это описание и будем искренне рады новым участникам.",
         "index": 9
       },
@@ -1082,8 +1082,8 @@
         "inviteUrl": "https://discord.gg/furryfemboy",
         "iconUrl": "./discord-cache/89bc1baf02452a65.png",
         "bannerUrl": "./discord-cache/1ab806fa435f5d3c.png",
-        "memberCount": 21756,
-        "onlineCount": 6581,
+        "memberCount": 21757,
+        "onlineCount": 5915,
         "description": "Уютное и дружелюбно место чтобы, найти новых друзей и хорошо провести время. Мы тебя ждем!",
         "index": 10
       }
@@ -1262,7 +1262,7 @@
       {
         "key": "2026-10",
         "label": "Окт 26",
-        "count": 230
+        "count": 229
       },
       {
         "key": "2026-11",
